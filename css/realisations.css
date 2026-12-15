@@ -759,3 +759,191 @@ main { position: relative; z-index: 1; margin-top: -40px; }
     .barre-ligne .barre-piste { grid-column: 1 / -1; grid-row: 2; }
     .figures { grid-template-columns: 1fr; }
 }
+
+/* ---------- Articles : chapô, sommaire, méthode, architecture, lexique ---------- */
+.fiche .chapeau {
+    margin: 22px 0 6px;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--texte);
+    padding-left: 14px;
+    border-left: 3px solid var(--or);
+}
+
+.sommaire-fiche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 16px 0 4px;
+    font-size: .8rem;
+}
+.sommaire-fiche > span { color: var(--texte-3); margin-right: 4px; }
+.sommaire-fiche a {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(159, 220, 255, .3);
+    color: var(--cyan-clair);
+    text-decoration: none;
+}
+.sommaire-fiche a:hover, .sommaire-fiche a:focus-visible { background: rgba(90, 184, 255, .15); }
+
+.fiche h4 { margin: 20px 0 8px; font-size: .95rem; color: var(--cyan-clair); }
+
+.idees { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 6px; }
+.idee {
+    position: relative;
+    padding: 14px 14px 12px 50px;
+    border-radius: 10px;
+    background: #0b0f17;
+    border: 1px solid rgba(185, 228, 255, .14);
+}
+.idee .num {
+    position: absolute;
+    left: 12px;
+    top: 13px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 700 .8rem 'Montserrat', sans-serif;
+    color: #07090e;
+    background: var(--or);
+}
+.idee b { display: block; margin-bottom: 6px; font-size: .95rem; }
+.idee p { margin: 0; font-size: .9rem; line-height: 1.5; color: #cbd7ea; }
+
+.table-defile { overflow-x: auto; }
+.composants { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.composants th, .composants td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid rgba(185, 228, 255, .1); }
+.composants thead th { color: var(--texte-3); font-weight: 500; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.composants tbody th { color: var(--texte); white-space: nowrap; }
+.composants td { color: #cbd7ea; }
+.composants td:last-child { color: var(--cyan-clair); white-space: nowrap; }
+
+.lexique { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 18px; margin: 6px 0 0; }
+.lexique > div { padding: 10px 12px; border-radius: 8px; background: rgba(255, 255, 255, .03); }
+.lexique dt { font-weight: 700; color: var(--or); font-size: .9rem; }
+.lexique dd { margin: 4px 0 0; font-size: .86rem; color: #cbd7ea; line-height: 1.45; }
+
+/* Figure : en-tête + bouton « Ouvrir en grand » */
+.fig-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.agrandir {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(159, 220, 255, .3);
+    background: transparent;
+    color: var(--cyan-clair);
+    font-size: .76rem;
+    cursor: pointer;
+}
+.agrandir:hover, .agrandir:focus-visible { background: rgba(90, 184, 255, .15); }
+.fig-image { cursor: zoom-in; }
+
+/* Schéma d'architecture */
+.schema-archi { display: flex; flex-direction: column; align-items: stretch; }
+.schema-archi .couche {
+    padding: 10px 12px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .025);
+    border: 1px solid rgba(185, 228, 255, .16);
+}
+.schema-archi .couche.boucle { border-style: dashed; border-color: rgba(185, 166, 255, .55); background: rgba(185, 166, 255, .05); }
+.schema-archi .couche-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.schema-archi .couche-tete .num {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 .72rem 'Montserrat', sans-serif; color: #07090e; background: var(--cyan);
+}
+.schema-archi .couche-tete b { font-size: .9rem; }
+.schema-archi .repete { font-size: .76rem; color: #c9bcff; padding: 2px 8px; border-radius: 999px; background: rgba(185, 166, 255, .14); }
+.schema-archi .couche-note { margin: -2px 0 8px; font-size: .8rem; color: var(--texte-3); }
+.schema-archi .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.schema-archi .bloc {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 8px 10px; border-radius: 8px;
+    background: rgba(90, 184, 255, .08); border: 1px solid rgba(90, 184, 255, .45);
+}
+.schema-archi .bloc b { font-size: .84rem; }
+.schema-archi .bloc .detail { font-size: .75rem; color: var(--texte-2); line-height: 1.35; }
+.schema-archi .bloc .ou { margin-top: auto; padding-top: 3px; font-size: .7rem; color: var(--cyan-clair); }
+.schema-archi .bloc .ou::before { content: '▸ '; }
+.schema-archi .g-entree { background: rgba(255, 255, 255, .05); border-color: rgba(220, 230, 245, .4); }
+.schema-archi .g-ia { background: rgba(185, 166, 255, .12); border-color: rgba(185, 166, 255, .6); }
+.schema-archi .g-calcul, .schema-archi .g-outil { background: rgba(90, 184, 255, .08); border-color: rgba(90, 184, 255, .45); }
+.schema-archi .g-controle { background: rgba(111, 227, 168, .1); border-color: rgba(111, 227, 168, .55); }
+.schema-archi .g-sortie { background: rgba(255, 196, 107, .12); border-color: rgba(255, 196, 107, .6); }
+.schema-archi .g-memoire { background: rgba(255, 122, 122, .08); border-color: rgba(255, 122, 122, .45); }
+.schema-archi .g-alerte { background: rgba(255, 122, 122, .12); border-color: rgba(255, 122, 122, .6); }
+.schema-archi .lien { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 0; }
+.schema-archi .lien .fleche { color: var(--cyan); font-size: 1.15rem; line-height: 1; }
+.schema-archi .lien .vers { font-size: .76rem; color: var(--texte-2); font-style: italic; }
+.schema-chaine .g-calcul { background: rgba(90, 184, 255, .08); border-color: rgba(90, 184, 255, .45); }
+.schema-chaine .g-memoire { background: rgba(255, 122, 122, .08); border-color: rgba(255, 122, 122, .45); }
+
+/* Visionneuse plein écran */
+.visionneuse {
+    position: fixed; inset: 0; z-index: 200;
+    display: none; overflow-y: auto;
+    padding: 3vh 2vw;
+    background: rgba(2, 3, 6, .92);
+}
+.visionneuse.ouverte { display: block; }
+.vision-boite {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 26px 24px;
+    border-radius: 14px;
+    background: var(--fond-2);
+    box-shadow: var(--ombre);
+}
+.vision-boite h3 { margin: 0 46px 14px 0; font-size: 1.15rem; }
+.vision-contenu { font-size: 1.08rem; }
+.vision-contenu .schema-archi .bloc b { font-size: .98rem; }
+.vision-contenu .schema-archi .bloc .detail { font-size: .88rem; }
+.vision-contenu .schema-chaine .maillon { max-width: 280px; }
+.vision-image .vision-contenu img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; margin: 0 auto; border-radius: 8px; background: #000; }
+.vision-legende { margin: 14px 0 0; font-size: .92rem; color: var(--texte-2); line-height: 1.5; }
+.fermer-vision {
+    position: absolute; top: 12px; right: 12px;
+    width: 38px; height: 38px; border-radius: 50%; border: none;
+    background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.45rem; line-height: 1; cursor: pointer;
+}
+
+/* Lecteur pour une vidéo horizontale */
+.haut-modale.paysage { grid-template-columns: minmax(0, 1fr); }
+.haut-modale.paysage .lecteur { width: min(100%, 900px, 93vh); max-height: 70vh; }
+
+/* Article « Comment ça marche » */
+.sommaire-principe { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: ch; }
+.sommaire-principe li { counter-increment: ch; }
+.sommaire-principe a {
+    display: inline-block; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(159, 220, 255, .3); color: var(--cyan-clair); text-decoration: none; font-size: .84rem;
+}
+.sommaire-principe a::before { content: counter(ch) '. '; color: var(--or); }
+.sommaire-principe a:hover, .sommaire-principe a:focus-visible { background: rgba(90, 184, 255, .15); }
+.chapitre { margin: 30px 0 0; max-width: 1060px; scroll-margin-top: 80px; }
+.chapitre h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.12rem; }
+.chapitre h3 .num {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 .82rem 'Montserrat', sans-serif; color: #07090e; background: var(--or);
+}
+.chapitre p { margin: 0 0 10px; color: #d3dff2; line-height: 1.62; max-width: 900px; }
+.principe .titre-bloc { margin: 30px 0 12px; font-size: 1.08rem; color: var(--cyan-clair); }
+
+@media (max-width: 860px) {
+    .idees, .lexique { grid-template-columns: 1fr; }
+    .schema-archi .blocs { grid-template-columns: 1fr 1fr; }
+    .composants tbody th, .composants td:last-child { white-space: normal; }
+    .vision-boite { padding: 18px 14px; }
+    .agrandir-txt { display: none; }
+}
+@media (max-width: 420px) {
+    .schema-archi .blocs { grid-template-columns: 1fr; }
+}

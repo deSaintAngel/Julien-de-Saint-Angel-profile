@@ -33,7 +33,6 @@
 
     function metaLigne(v) {
         var bouts = [];
-        if (v.date) bouts.push(t(v.date));
         if (v.duree) bouts.push(t(v.duree));
         if (v.format) bouts.push(t(v.format));
         if (v.calcul) bouts.push(t(v.calcul));
@@ -79,7 +78,14 @@
             v.src = srcTete;
             var p = v.play(); if (p && p.catch) p.catch(function () {});
         }
-        $('#son-tete').setAttribute('aria-label', t(D.page.textes.son));
+        majBoutonSon();
+    }
+
+    function majBoutonSon() {
+        var v = $('#video-tete'), b = $('#son-tete');
+        b.textContent = v.muted ? '🔇' : '🔊';
+        b.setAttribute('aria-label', t(D.page.textes[v.muted ? 'son_on' : 'son_off']));
+        b.setAttribute('title', t(D.page.textes[v.muted ? 'son_on' : 'son_off']));
     }
 
     // ---------- Rangées ----------
@@ -152,7 +158,9 @@
 
     // ---------- Comment ça marche ----------
     function remplirPrincipe() {
-        $('#principe-intro').textContent = t(D.principe.intro);
+        var P = D.principe;
+        if (P.chapitres) { remplirArticlePrincipe(P); return; }
+        $('#principe-intro').textContent = t(P.intro);
         var ol = $('#chaine');
         ol.innerHTML = '';
         D.principe.etapes.forEach(function (e) {
@@ -172,6 +180,46 @@
             pr.appendChild(references(D.principe.references));
         }
         $('#pied-texte').textContent = t(D.page.textes.pied);
+    }
+
+    // Article « Comment ça marche » : chapitres, schémas, lexique, références
+    function remplirArticlePrincipe(P) {
+        if (P.titre) $('#titre-principe').textContent = t(P.titre);
+        $('#principe-intro').textContent = t(P.intro);
+        var ol = $('#chaine');
+        ol.innerHTML = '';
+        ol.className = 'sommaire-principe';
+        P.chapitres.forEach(function (ch, i) {
+            ol.appendChild(el('li', null, [el('a', { href: '#chapitre-' + (i + 1), texte: t(ch.titre) })]));
+        });
+        var pf = $('#principe-figures');
+        pf.innerHTML = '';
+        P.chapitres.forEach(function (ch, i) {
+            var a = el('article', { classe: 'chapitre', id: 'chapitre-' + (i + 1) });
+            a.appendChild(el('h3', null, [el('span', { classe: 'num', texte: String(i + 1) }), t(ch.titre)]));
+            (ch.texte || []).forEach(function (p) { a.appendChild(el('p', { texte: t(p) })); });
+            if (ch.figures && ch.figures.length) a.appendChild(grilleFigures(ch.figures));
+            pf.appendChild(a);
+        });
+        if (P.lexique && P.lexique.length) {
+            pf.appendChild(el('h3', { classe: 'titre-bloc', texte: tx('f_lexique') }));
+            pf.appendChild(lexique(P.lexique));
+        }
+        var pr = $('#principe-refs');
+        pr.innerHTML = '';
+        if (P.references && P.references.length) {
+            pr.appendChild(el('h3', { texte: tx('principe_refs') }));
+            pr.appendChild(references(P.references));
+        }
+        $('#pied-texte').textContent = t(D.page.textes.pied);
+    }
+
+    function lexique(L) {
+        var dl = el('dl', { classe: 'lexique' });
+        L.forEach(function (x) {
+            dl.appendChild(el('div', null, [el('dt', { texte: t(x.mot) }), el('dd', { texte: t(x.def) })]));
+        });
+        return dl;
     }
 
     // ---------- Schémas, illustrations, références ----------
@@ -275,8 +323,38 @@
         return bloc;
     }
 
+    // Architecture : couches lues de haut en bas, blocs par couche, ce qui circule entre deux couches
+    function schemaArchi(s) {
+        var bloc = el('div', { classe: 'schema-archi' });
+        var cs = s.couches || [];
+        cs.forEach(function (c, i) {
+            var tete = el('div', { classe: 'couche-tete' }, [
+                el('span', { classe: 'num', texte: String(i + 1) }),
+                el('b', { texte: t(c.titre) }),
+                c.repete ? el('span', { classe: 'repete', texte: '↻ ' + t(c.repete) }) : null
+            ]);
+            var blocs = el('div', { classe: 'blocs' });
+            (c.blocs || []).forEach(function (b) {
+                blocs.appendChild(el('div', { classe: 'bloc' + (b.genre ? ' g-' + b.genre : '') }, [
+                    el('b', { texte: t(b.nom) }),
+                    b.detail ? el('span', { classe: 'detail', texte: t(b.detail) }) : null,
+                    b.ou ? el('span', { classe: 'ou', texte: t(b.ou) }) : null
+                ]));
+            });
+            bloc.appendChild(el('div', { classe: 'couche' + (c.repete ? ' boucle' : '') }, [
+                tete, c.note ? el('p', { classe: 'couche-note', texte: t(c.note) }) : null, blocs
+            ]));
+            if (i < cs.length - 1) bloc.appendChild(el('div', { classe: 'lien' }, [
+                el('span', { classe: 'fleche', 'aria-hidden': 'true', texte: '↓' }),
+                c.vers ? el('span', { classe: 'vers', texte: t(c.vers) }) : null
+            ]));
+        });
+        return bloc;
+    }
+
     function rendreSchema(s) {
         switch (s.type) {
+            case 'archi': return schemaArchi(s);
             case 'chaine': return schemaChaine(s);
             case 'fenetres': return schemaFenetres(s);
             case 'barres': return schemaBarres(s);
@@ -286,18 +364,58 @@
         }
     }
 
+    function contenuFigure(f) {
+        if (f.genre === 'image' && f.src) return el('img', { src: f.src, alt: t(f.alt || f.legende), loading: 'lazy' });
+        if (f.genre === 'schema' && f.schema) return rendreSchema(f.schema);
+        return null;
+    }
+
     function figure(f) {
-        var fig = el('figure', { classe: 'figure' + (f.large ? ' large' : '') + (f.genre === 'schema' ? ' fig-schema' : '') });
-        if (f.titre) fig.appendChild(el('div', { classe: 'fig-titre', texte: t(f.titre) }));
-        if (f.genre === 'image' && f.src) {
-            fig.appendChild(el('a', { href: f.src, target: '_blank', rel: 'noopener', classe: 'fig-image', title: tx('agrandir') }, [
-                el('img', { src: f.src, alt: t(f.alt || f.legende), loading: 'lazy' })
-            ]));
-        } else if (f.genre === 'schema' && f.schema) {
-            fig.appendChild(rendreSchema(f.schema));
+        var fig = el('figure', { classe: 'figure' + (f.large ? ' large' : '') + (f.genre === 'schema' ? ' fig-schema' : '') + (f.schema && f.schema.type === 'archi' ? ' fig-archi' : '') });
+        var agr = el('button', { type: 'button', classe: 'agrandir', title: tx('agrandir'), 'aria-label': tx('agrandir') + ' : ' + t(f.titre || f.legende) }, [
+            el('span', { 'aria-hidden': 'true', texte: '⤢' }), el('span', { classe: 'agrandir-txt', texte: tx('agrandir') })
+        ]);
+        agr.addEventListener('click', function () { visionner(f); });
+        fig.appendChild(el('div', { classe: 'fig-tete' }, [f.titre ? el('div', { classe: 'fig-titre', texte: t(f.titre) }) : el('span'), agr]));
+        var c = contenuFigure(f);
+        if (c) {
+            var zone = el('div', { classe: f.genre === 'image' ? 'fig-image' : 'fig-zone' }, [c]);
+            if (f.genre === 'image') { zone.addEventListener('click', function () { visionner(f); }); zone.setAttribute('role', 'presentation'); }
+            fig.appendChild(zone);
         }
         if (f.legende) fig.appendChild(el('figcaption', { texte: t(f.legende) }));
         return fig;
+    }
+
+    // Visionneuse : une figure (image ou schéma) en plein écran
+    var visionneuse = null, focusAvantVision = null;
+    function visionner(f) {
+        if (!visionneuse) {
+            visionneuse = el('div', { classe: 'visionneuse', id: 'visionneuse', role: 'dialog', 'aria-modal': 'true' });
+            visionneuse.addEventListener('click', function (e) { if (e.target === visionneuse) fermerVision(); });
+            document.body.appendChild(visionneuse);
+        }
+        focusAvantVision = document.activeElement;
+        visionneuse.innerHTML = '';
+        var ferme = el('button', { type: 'button', classe: 'fermer-vision', 'aria-label': tx('fermer'), texte: '×' });
+        ferme.addEventListener('click', fermerVision);
+        var c = contenuFigure(f);
+        if (c && c.tagName === 'IMG') c.removeAttribute('loading');
+        visionneuse.appendChild(el('div', { classe: 'vision-boite' + (f.genre === 'image' ? ' vision-image' : '') }, [
+            ferme,
+            f.titre ? el('h3', { texte: t(f.titre) }) : null,
+            el('div', { classe: 'vision-contenu' }, [c]),
+            f.legende ? el('p', { classe: 'vision-legende', texte: t(f.legende) }) : null
+        ]));
+        visionneuse.classList.add('ouverte');
+        ferme.focus();
+    }
+    function fermerVision() {
+        if (!visionneuse || !visionneuse.classList.contains('ouverte')) return false;
+        visionneuse.classList.remove('ouverte');
+        visionneuse.innerHTML = '';
+        if (focusAvantVision && focusAvantVision.focus) focusAvantVision.focus();
+        return true;
     }
 
     function grilleFigures(liste) {
@@ -321,10 +439,24 @@
     }
 
     // ---------- Fenêtre : lecture + fiche ----------
-    function section(titre, contenu) {
+    var sommaire = null;
+    function section(titre, contenu, ancre) {
         var f = $('#fiche');
-        f.appendChild(el('h3', { texte: t(titre) }));
-        contenu.forEach(function (c) { f.appendChild(c); });
+        var h = el('h3', { texte: t(titre) });
+        if (ancre) {
+            h.id = 'f-' + ancre;
+            if (sommaire) {
+                var a = el('a', { href: '#f-' + ancre, texte: t(titre) });
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var m = $('#modale');
+                    m.scrollTo({ top: h.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 16, behavior: 'smooth' });
+                });
+                sommaire.appendChild(a);
+            }
+        }
+        f.appendChild(h);
+        contenu.forEach(function (c) { if (c) f.appendChild(c); });
     }
 
     function lecteur(v, src) {
@@ -374,10 +506,48 @@
             });
         }
 
+        var hm = document.querySelector('.haut-modale');
+        hm.classList.toggle('paysage', !!v.paysage);
+        $('#lecteur').style.aspectRatio = v.ratio || '';
+
         var f = $('#fiche');
         f.innerHTML = '';
-        if (F.demande) section(D.page.textes.f_demande, [el('p', { texte: t(F.demande) })]);
-        if (F.depart) section(D.page.textes.f_depart, [el('p', { texte: t(F.depart) })]);
+        var TX = D.page.textes;
+        if (F.chapeau) f.appendChild(el('p', { classe: 'chapeau', texte: t(F.chapeau) }));
+        sommaire = el('nav', { classe: 'sommaire-fiche', 'aria-label': tx('sommaire') }, [el('span', { texte: tx('sommaire') })]);
+        f.appendChild(sommaire);
+        if (F.demande) section(TX.f_demande, [el('p', { texte: t(F.demande) })], 'demande');
+        if (F.depart) section(TX.f_depart, [el('p', { texte: t(F.depart) })]);
+        if (F.methode) {
+            var idees = el('div', { classe: 'idees' });
+            (F.methode.idees || []).forEach(function (x, i) {
+                idees.appendChild(el('div', { classe: 'idee' }, [
+                    el('span', { classe: 'num', texte: String(i + 1) }),
+                    el('b', { texte: t(x.titre) }),
+                    el('p', { texte: t(x.texte) })
+                ]));
+            });
+            section(TX.f_methode, [F.methode.intro ? el('p', { texte: t(F.methode.intro) }) : null, idees], 'methode');
+        }
+        if (F.architecture) {
+            var A = F.architecture, contenu = [];
+            if (A.intro) contenu.push(el('p', { texte: t(A.intro) }));
+            if (A.schemas && A.schemas.length) contenu.push(grilleFigures(A.schemas.map(function (s) { return Object.assign({ large: true }, s); })));
+            if (A.composants && A.composants.length) {
+                var tb = el('table', { classe: 'composants' });
+                tb.appendChild(el('thead', null, [el('tr', null, [
+                    el('th', { scope: 'col', texte: tx('col_composant') }), el('th', { scope: 'col', texte: tx('col_role') }), el('th', { scope: 'col', texte: tx('col_ou') })
+                ])]));
+                var tbody = el('tbody');
+                A.composants.forEach(function (c) {
+                    tbody.appendChild(el('tr', null, [el('th', { scope: 'row', texte: t(c.nom) }), el('td', { texte: t(c.role) }), el('td', { texte: t(c.ou) })]));
+                });
+                tb.appendChild(tbody);
+                contenu.push(el('h4', { texte: tx('f_composants') }));
+                contenu.push(el('div', { classe: 'table-defile' }, [tb]));
+            }
+            section(TX.f_architecture, contenu, 'architecture');
+        }
         if (F.etapes && F.etapes.length) {
             var ol = el('ol', { classe: 'etapes' });
             F.etapes.forEach(function (e) {
@@ -391,9 +561,9 @@
                     (e.figures && e.figures.length) ? grilleFigures(e.figures) : null
                 ]));
             });
-            section(D.page.textes.f_etapes, [ol]);
+            section(D.page.textes.f_etapes, [ol], 'etapes');
         }
-        if (F.figures && F.figures.length) section(D.page.textes.f_figures, [grilleFigures(F.figures)]);
+        if (F.figures && F.figures.length) section(D.page.textes.f_figures, [grilleFigures(F.figures)], 'figures');
         if (F.problemes && F.problemes.length) {
             var g = el('div', { classe: 'problemes' });
             F.problemes.forEach(function (p) {
@@ -402,7 +572,7 @@
                     el('span', { classe: 'r', texte: t(p.r) })
                 ]));
             });
-            section(D.page.textes.f_problemes, [g]);
+            section(D.page.textes.f_problemes, [g], 'problemes');
         }
         if (F.chiffres && F.chiffres.length) {
             var ch = el('div', { classe: 'chiffres' });
@@ -411,7 +581,8 @@
             });
             section(D.page.textes.f_chiffres, [ch]);
         }
-        if (F.resultat) section(D.page.textes.f_resultat, [el('p', { texte: t(F.resultat) })]);
+        if (F.resultat) section(D.page.textes.f_resultat, [el('p', { texte: t(F.resultat) })], 'resultat');
+        if (F.lexique && F.lexique.length) section(TX.f_lexique, [lexique(F.lexique)], 'lexique');
         if (F.outils && F.outils.length) {
             var po = el('div', { classe: 'etapes' });
             var w = el('div', { classe: 'outils', style: 'display:flex;flex-wrap:wrap;gap:6px' });
@@ -419,7 +590,9 @@
             po.appendChild(w);
             section(D.page.textes.f_outils, [po]);
         }
-        if (F.references && F.references.length) section(D.page.textes.f_references, [references(F.references)]);
+        if (F.references && F.references.length) section(D.page.textes.f_references, [references(F.references)], 'references');
+        if (sommaire.children.length < 3) sommaire.remove();
+        sommaire = null;
         if (F.note) f.appendChild(el('p', { classe: 'note-droits', texte: t(F.note) }));
 
         var m = $('#modale');
@@ -465,14 +638,21 @@
     $('#regarder-tete').addEventListener('click', function () { ouvrir(tete.id, false, true); });
     $('#fiche-tete').addEventListener('click', function () { ouvrir(tete.id, true); });
     $('#son-tete').addEventListener('click', function () {
-        // Le son de la tête : on ouvre la vraie vidéo, avec ses commandes
-        ouvrir(tete.id, false, true);
+        // Le son de la vidéo de tête : activer ou couper, sans quitter la page
+        var v = $('#video-tete');
+        v.muted = !v.muted;
+        if (!v.muted) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        majBoutonSon();
     });
     $('#fermer-modale').addEventListener('click', fermer);
     $('#modale').addEventListener('click', function (e) { if (e.target === $('#modale')) fermer(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!fermerVision()) fermer(); } });
     window.addEventListener('scroll', function () { $('#barre').classList.toggle('pleine', window.scrollY > 40); }, { passive: true });
 
     tout();
     if (location.hash.length > 1 && video(location.hash.slice(1))) ouvrir(location.hash.slice(1));
+    window.addEventListener('hashchange', function () {
+        var id = location.hash.slice(1);
+        if (id && video(id)) ouvrir(id);
+    });
 })();
