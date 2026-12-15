@@ -224,7 +224,7 @@ h1, h2, h3, .marque { font-family: 'Montserrat', 'Roboto', sans-serif; font-weig
 }
 
 /* ---------- Rangées d'affiches ---------- */
-main { position: relative; z-index: 1; margin-top: -40px; }
+main { position: relative; z-index: 1; padding-top: 86px; }
 
 .rangee { padding: 8px 0 26px; }
 
@@ -418,7 +418,7 @@ main { position: relative; z-index: 1; margin-top: -40px; }
     z-index: 100;
     display: none;
     overflow-y: auto;
-    padding: 4vh 2vw;
+    padding: 0 2vw;   /* marge haute portée par .boite : la barre « Retour » colle alors au bord de l'écran */
     background: rgba(2, 3, 6, .82);
     backdrop-filter: blur(4px);
 }
@@ -428,18 +428,46 @@ main { position: relative; z-index: 1; margin-top: -40px; }
 .boite {
     position: relative;
     max-width: 1120px;
-    margin: 0 auto;
+    margin: 4vh auto;
     border-radius: 14px;
     overflow: hidden;
+    overflow: clip;   /* garde les coins arrondis sans empêcher la barre « Retour » de rester en haut */
     background: var(--fond-2);
     box-shadow: var(--ombre);
 }
 
+/* Barre du haut de la fiche : « ← Retour aux vidéos » et ×, toujours visible pendant la lecture de l'article */
+.barre-fiche {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(9, 12, 18, .94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(185, 228, 255, .1);
+}
+
+.retour-fiche {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(90, 184, 255, .45);
+    border-radius: 999px;
+    background: rgba(90, 184, 255, .12);
+    color: var(--texte);
+    font: 500 .95rem 'Roboto', sans-serif;
+    cursor: pointer;
+}
+
+.retour-fiche:hover, .retour-fiche:focus-visible { background: rgba(90, 184, 255, .25); }
+
 .fermer-modale {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 5;
+    flex: none;
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -611,7 +639,10 @@ main { position: relative; z-index: 1; margin-top: -40px; }
     .barre { gap: 10px; padding: 10px 14px; }
     .marque { flex: 1 1 auto; min-width: 0; white-space: normal; font-size: .9rem; line-height: 1.15; }
     .retour { padding: 4px 8px; font-size: .82rem; }
-    .tete { grid-template-columns: 1fr; padding-top: 90px; min-height: auto; }
+    main { padding-top: 72px; }
+    .modale { padding: 0; }
+    .boite { margin: 0; border-radius: 0; min-height: 100%; }
+    .retour-fiche { padding: 7px 13px; font-size: .9rem; }
     .ecran-vertical { width: min(70vw, 300px); order: -1; }
     .haut-modale { grid-template-columns: 1fr; padding: 18px; }
     .lecteur { width: min(100%, 380px); }

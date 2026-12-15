@@ -11,11 +11,11 @@
     <meta property="og:url" content="https://desaintangel.github.io/Julien-de-Saint-Angel-profile/realisations-ia.html">
     <link rel="icon" href="ico/icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/realisations.css?v=9">
+    <link rel="stylesheet" href="css/realisations.css?v=11">
 </head>
 <body>
     <header class="barre" id="barre">
-        <a class="marque" href="#haut">Julien de Saint Angel <span>· <span data-t="marque">Réalisations IA</span></span></a>
+        <a class="marque" href="#rangees">Julien de Saint Angel <span>· <span data-t="marque">Réalisations IA</span></span></a>
         <nav aria-label="Rubriques">
             <a href="#finales" data-t="nav_finales">Vidéos finales</a>
             <a href="#principe" data-t="nav_principe">Comment ça marche</a>
@@ -29,25 +29,8 @@
         </div>
     </header>
 
-    <section class="tete" id="haut" aria-labelledby="titre-tete">
-        <div class="tete-fond" id="tete-fond"></div>
-        <div>
-            <span class="surtitre" data-t="surtitre">Studio génératif · 100 % local</span>
-            <h1 id="titre-tete"></h1>
-            <div class="meta" id="meta-tete"></div>
-            <p class="pitch" id="pitch-tete"></p>
-            <ul class="puces" id="puces-tete"></ul>
-            <div class="boutons">
-                <button type="button" class="bouton principal" id="regarder-tete"><span aria-hidden="true">▶</span> <span data-t="regarder">Regarder</span></button>
-                <button type="button" class="bouton second" id="fiche-tete"><span aria-hidden="true">ⓘ</span> <span data-t="fiche">Fiche technique</span></button>
-            </div>
-        </div>
-        <div class="ecran-vertical" id="ecran-tete">
-            <video id="video-tete" muted loop playsinline autoplay preload="metadata"></video>
-            <button type="button" class="son" id="son-tete" aria-label="Activer le son" title="Activer le son">🔇</button>
-        </div>
-    </section>
 
+    <h1 class="visuellement-cache" data-t="page_titre">Réalisations : vidéos génératives</h1>
     <main id="rangees"></main>
 
     <section class="principe" id="principe" aria-labelledby="titre-principe">
@@ -65,7 +48,10 @@
 
     <div class="modale" id="modale" role="dialog" aria-modal="true" aria-labelledby="titre-modale">
         <div class="boite">
-            <button type="button" class="fermer-modale" id="fermer-modale" aria-label="Fermer">×</button>
+            <div class="barre-fiche">
+                <button type="button" class="retour-fiche" id="retour-fiche"><span aria-hidden="true">←</span> <span data-t="retour_fiche">Retour aux vidéos</span></button>
+                <button type="button" class="fermer-modale" id="fermer-modale" aria-label="Fermer">×</button>
+            </div>
             <div class="haut-modale">
                 <div class="lecteur" id="lecteur"></div>
                 <div class="resume-modale">
@@ -81,7 +67,7 @@
         </div>
     </div>
 
-    <script src="js/realisations-data.js?v=6"></script>
-    <script src="js/realisations.js?v=7"></script>
+    <script src="js/realisations-data.js?v=7"></script>
+    <script src="js/realisations.js?v=8"></script>
 </body>
 </html>

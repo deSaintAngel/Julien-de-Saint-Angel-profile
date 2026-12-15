@@ -58,6 +58,14 @@ window.REALISATIONS = {
     "fr": "Fermer",
     "en": "Close"
    },
+   "retour_fiche": {
+    "fr": "Retour aux vidéos",
+    "en": "Back to the videos"
+   },
+   "page_titre": {
+    "fr": "Réalisations : vidéos génératives",
+    "en": "Generative video work"
+   },
    "son": {
     "fr": "Regarder avec les commandes",
     "en": "Watch with controls"
@@ -186,8 +194,7 @@ window.REALISATIONS = {
     "fr": "Matériel : deux PC portables, l'un avec une carte NVIDIA RTX 5060 Laptop de 8 Go et 16 Go de mémoire vive (premiers défis), l'autre avec une RTX 3050 Laptop de 4 Go et 14 Go de mémoire vive. Tout est calculé en local, sans service en ligne. Les musiques et les vidéos d'origine appartiennent à leurs auteurs.",
     "en": "Hardware: two laptops, one with an NVIDIA RTX 5060 Laptop GPU (8 GB) and 16 GB of RAM (first challenges), the other with an RTX 3050 Laptop GPU (4 GB) and 14 GB of RAM. Everything is computed locally, with no online service. The music and the original videos belong to their authors."
    }
-  },
-  "tete": "orientale"
+  }
  },
  "rangees": [
   {
