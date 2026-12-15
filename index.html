@@ -25,7 +25,7 @@
     <script src="https://cdn.jsdelivr.net/npm/core-js-bundle/minified.js"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/style.css?v=7">
     
     <!-- Widget Chat Mia -->
     <link rel="stylesheet" href="chat-widget.css">
@@ -657,6 +657,7 @@
                                 <span class="projet-pitch">Produire images et vidéos par IA sur un PC ordinaire, sans service en ligne.</span>
                                 <span class="projet-tags"><span>PyTorch</span><span>diffusers</span><span>ComfyUI</span><span>Modèles de diffusion</span><span>LoRA</span><span>ControlNet</span><span>SAM</span><span>ffmpeg</span><span>Optimisation mémoire GPU</span></span>
                                 <button type="button" class="projet-galerie-btn" data-galerie="generatif"><i class="fas fa-images" aria-hidden="true"></i> Banque d'images · 13 images</button>
+                                <a class="projet-realisations-btn" href="realisations-ia.html"><i class="fas fa-film" aria-hidden="true"></i> Voir les réalisations</a>
                             </summary>
                             <ul>
                                 <li>Outil local (serveur Python + page web) : texte → image, texte / image → vidéo, transfert de style et de mouvement, synchronisation labiale, agrandissement et interpolation d'images.</li>
@@ -954,6 +955,7 @@
                                 <span class="projet-pitch">AI-generated images and videos on an ordinary PC, with no online service.</span>
                                 <span class="projet-tags"><span>PyTorch</span><span>diffusers</span><span>ComfyUI</span><span>Diffusion models</span><span>LoRA</span><span>ControlNet</span><span>SAM</span><span>ffmpeg</span><span>GPU memory optimisation</span></span>
                                 <button type="button" class="projet-galerie-btn" data-galerie="generatif"><i class="fas fa-images" aria-hidden="true"></i> Image gallery · 13 images</button>
+                                <a class="projet-realisations-btn" href="realisations-ia.html?lang=en"><i class="fas fa-film" aria-hidden="true"></i> See the videos made</a>
                             </summary>
                             <ul>
                                 <li>Local tool (Python server + web page): text → image, text / image → video, style and motion transfer, lip sync, upscaling and frame interpolation.</li>
@@ -1259,6 +1261,17 @@
     <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
     <script src="js/galeries-data.js?v=3"></script>
     <script src="js/galerie.js?v=2"></script>
+    <script>
+        // Retour depuis realisations-ia.html?lang=en : afficher le site en anglais
+        document.addEventListener('DOMContentLoaded', function () {
+            if (new URLSearchParams(location.search).get('lang') === 'en' && window.switchLanguage) {
+                window.switchLanguage('en');
+                if (window.miaHeroLang) window.miaHeroLang('en');
+                var cible = document.getElementById(location.hash.slice(1));
+                if (cible) setTimeout(function () { cible.scrollIntoView(); }, 50);
+            }
+        });
+    </script>
     <script src="js/main.js?v=2"></script>
 
     <!-- Widget Chat Mia -->

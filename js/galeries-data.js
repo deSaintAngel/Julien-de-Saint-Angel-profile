@@ -351,8 +351,8 @@ window.GALERIES = {
       "src": "assets/img/banque/generatif/08.jpg",
       "mini": "assets/img/banque/generatif/08_mini.jpg",
       "partie": "realise",
-      "titre_fr": "Une chatte qui danse dans un palais oriental",
-      "fr": "Quatre moments de la vidéo finale, au format téléphone. Le mouvement vient d'une vraie vidéo ; la chatte Mickey et le palais sont recréés par l'IA, sur le PC.",
+      "titre_fr": "Un chat qui danse dans un palais oriental",
+      "fr": "Quatre moments de la vidéo finale, au format téléphone. Le mouvement vient d'une vraie vidéo ; le chat Mickey et le palais sont recréés par l'IA, sur le PC.",
       "titre_en": "A cat dancing in an oriental palace",
       "en": "Four moments from the final video, in phone format. The motion comes from a real video; Mickey the cat and the palace are recreated by AI on the PC."
     },
@@ -360,9 +360,9 @@ window.GALERIES = {
       "src": "assets/img/banque/generatif/09.jpg",
       "mini": "assets/img/banque/generatif/09_mini.jpg",
       "partie": "realise",
-      "titre_fr": "Deux chattes au restaurant futuriste",
+      "titre_fr": "Mickey et Solange au restaurant futuriste",
       "fr": "Quatre moments d'une autre vidéo : Mickey et Solange à table, devant une mousse aux framboises, dans une salle aux néons roses.",
-      "titre_en": "Two cats at a futuristic restaurant",
+      "titre_en": "Mickey and Solange at a futuristic restaurant",
       "en": "Four moments from another video: Mickey and Solange at a table, with a raspberry mousse, in a pink-neon dining room."
     },
     {
@@ -379,9 +379,9 @@ window.GALERIES = {
       "mini": "assets/img/banque/generatif/11_mini.jpg",
       "partie": "realise",
       "titre_fr": "Le détourage automatique",
-      "fr": "À gauche, une vraie photo de la chatte détourée automatiquement ; à droite, sa silhouette calculée. Ce couple montre au logiciel quel animal redessiner dans la vidéo.",
+      "fr": "À gauche, une vraie photo de Mickey détourée automatiquement ; à droite, sa silhouette calculée. Ce couple montre au logiciel quel chat redessiner dans la vidéo.",
       "titre_en": "Automatic cut-out",
-      "en": "Left, a real photo of the cat cut out automatically; right, its computed silhouette. This pair tells the software which animal to redraw in the video."
+      "en": "Left, a real photo of Mickey cut out automatically; right, its computed silhouette. This pair tells the software which animal to redraw in the video."
     },
     {
       "src": "assets/img/banque/generatif/12.jpg",

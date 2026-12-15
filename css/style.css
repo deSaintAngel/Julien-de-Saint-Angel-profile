@@ -1490,6 +1490,30 @@ body.high-contrast .projet-tags span {
     color: #fff;
 }
 
+/* Bouton « Voir les réalisations » (fiche du studio génératif) */
+.projet-realisations-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    margin-left: 6px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffe9c4;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #ffc46b;
+    background: linear-gradient(135deg, rgba(255,196,107,.30), rgba(255,122,122,.12));
+}
+
+.projet-realisations-btn:hover,
+.projet-realisations-btn:focus-visible {
+    background: linear-gradient(135deg, rgba(255,214,150,.45), rgba(255,255,255,.14));
+    color: #fff;
+}
+
+
 .galerie-fenetre {
     display: none;
     position: fixed;
