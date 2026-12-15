@@ -1349,4 +1349,119 @@ box-shadow: 0 0 10px rgba(52, 152, 219, 0.5) !important;
     color: var(--primary-blue);
 }
 
+/* ===== Projets & Réalisations (cartes dépliables, 15/12/2026) ===== */
+.projets-intro {
+    margin: 0 0 8px;
+}
 
+.projet-card {
+    background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.16);
+    border-left: 4px solid #5ab8ff;
+    border-radius: 12px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.projet-card:hover {
+    background: linear-gradient(160deg, rgba(130,200,255,.16), rgba(255,255,255,.05));
+    border-left-color: #00dfd8;
+}
+
+.projet-card summary {
+    cursor: pointer;
+    list-style: none;
+    display: block;
+}
+
+.projet-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.projet-titre {
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: #7fd0ff;
+}
+
+.projet-titre::before {
+    content: "\25B8\00a0";
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.projet-card details[open] .projet-titre::before {
+    content: "\25BE\00a0";
+}
+
+.projet-statut {
+    float: right;
+    font-size: 0.85rem;
+    color: #93a3c2;
+    margin-left: 10px;
+}
+
+.projet-pitch {
+    display: block;
+    clear: both;
+    margin: 4px 0 2px;
+    color: #dbe6fa;
+}
+
+.projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.projet-tags span {
+    background: linear-gradient(135deg, rgba(160,210,255,.18), rgba(160,210,255,.06));
+    color: #dce8ff;
+    border: 1px solid rgba(160,210,255,.3);
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.projet-contexte {
+    font-style: italic;
+    margin: 10px 0 4px;
+    color: #c3d0e6;
+}
+
+.projet-card details ul {
+    margin-top: 8px;
+}
+
+.projet-card details li {
+    margin-bottom: 4px;
+}
+
+body.high-contrast .projet-card {
+    background: #000000 !important;
+    color: #ffff00 !important;
+    border-left: 4px solid #ffff00 !important;
+}
+
+body.high-contrast .projet-titre,
+body.high-contrast .projet-statut,
+body.high-contrast .projet-statut a {
+    color: #ffff00 !important;
+}
+
+body.high-contrast .projet-tags span {
+    background: #000000 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+}
+
+@media (max-width: 600px) {
+    .projet-statut {
+        float: none;
+        display: block;
+        margin: 2px 0 0;
+    }
+}

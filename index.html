@@ -25,7 +25,7 @@
     <script src="https://cdn.jsdelivr.net/npm/core-js-bundle/minified.js"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
     
     <!-- Widget Chat Mia -->
     <link rel="stylesheet" href="chat-widget.css">
@@ -514,31 +514,190 @@
                     </a>
                 </section>
 
-                <section id="projets" class="fade-in" data-tags="ia vision signal">
-                    <h2><i class="fas fa-project-diagram icon"></i>Contributions & Projets</h2>
+                <section id="projets" class="fade-in" data-tags="ia vision signal llmrag">
+                    <h2><i class="fas fa-project-diagram icon"></i>Projets & Réalisations</h2>
+                    <p class="projets-intro">Une dizaine de projets personnels complets, que j'ai conçus, développés et mis en service de bout en bout. Cliquez sur un projet pour le détail ; les étiquettes résument les compétences mobilisées.</p>
+                    <p><a class="btn-thesis" href="assets/pdf/cv_julien_de_saint_angel_2026_complet.pdf" download><i class="fas fa-file-pdf"></i>&nbsp;CV complet avec projets détaillés (PDF, 3 pages)</a></p>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Komusik</span><span class="projet-statut">Logiciel local · open source</span>
+                                <span class="projet-pitch">Logiciel d'ingénierie du son et de création musicale assistée par IA.</span>
+                                <span class="projet-tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Web Audio</span><span>DSP</span><span>MIR</span><span>Modèles de diffusion</span><span>LoRA</span><span>Quantification int8</span><span>Ollama</span><span>pytest</span><span>AI Act</span></span>
+                            </summary>
+                            <p class="projet-contexte">Logiciel de bureau 100&nbsp;% local (code et modèles open source) : analyser le catalogue d'une pianiste-compositrice, retrouver des morceaux proches et créer de nouvelles pièces dans son style, avec son accord.</p>
+                            <ul>
+                                <li><strong>Analyse musicale automatique :</strong> séparation de sources (Mel-RoFormer, Spleeter), transcription du piano (Transkun, Basic Pitch, YourMT3+), tempo et temps forts (Beat This!) ; tonalité, accords et structure calculés par des règles explicables (chroma, NNLS, Viterbi).</li>
+                                <li><strong>Création :</strong> génération audio par diffusion (ACE-Step 1.5) guidée par une maquette MIDI calculée ; apprentissage du style de l'artiste par LoRA sur une carte graphique de 4&nbsp;Go (2,1&nbsp;Go utilisés, modèle quantifié en int8) ; détecteur anti-copie par empreintes.</li>
+                                <li><strong>Atelier de production (type DAW) :</strong> console de mixage, 76 effets audio écrits « maison », automation, export WAV / MP3, format de projet dédié ; assistant en langage naturel (LLM local) qui règle les choix sans composer.</li>
+                                <li><strong>IA responsable :</strong> filigrane audio (AudioSeal) et certificat C2PA sur chaque son généré (AI Act), registre de provenance et des droits ; plus de 330 tests automatisés ; validation par écoutes à l'aveugle avec l'artiste.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Présidentiable</span><span class="projet-statut"><a href="https://presidentiel.orbitalis.fr" target="_blank" rel="noopener">presidentiel.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Moteur de recherche sémantique « géométrique » : la pertinence devient une distance dans un espace de vecteurs.</span>
+                                <span class="projet-tags"><span>Embeddings</span><span>NLP</span><span>Recherche vectorielle</span><span>pgvector</span><span>RRF</span><span>MRR / P@10</span><span>FastAPI</span><span>Next.js</span><span>React Three Fiber</span><span>PostgreSQL</span><span>Docker</span></span>
+                            </summary>
+                            <p class="projet-contexte">Site civique neutre comparant les propositions des candidats à la présidentielle 2027, chaque affirmation étant sourcée. L'enjeu n'est pas de faire parler une IA, mais d'utiliser la vectorisation pour que le critère de recherche devienne un critère géométrique.</p>
+                            <ul>
+                                <li><strong>Vectorisation :</strong> propositions, questions et articles sont projetés dans un espace sémantique (embeddings multilingues, ONNX sur CPU) ; chercher = trouver les vecteurs les plus proches (distance cosinus, PostgreSQL + pgvector) : « salaire minimum » trouve « SMIC à 1 700 € » sans aucun mot commun.</li>
+                                <li><strong>Recherche par couches sémantiques :</strong> sens (vecteurs), mots exacts (plein texte français) et thème fusionnés par Reciprocal Rank Fusion, seuils de similarité calibrés ; une question libre est rattachée à l'une des 71 questions-types — aucune génération de texte, chaque réponse est un document sourcé.</li>
+                                <li><strong>Évaluation :</strong> banc d'essai sur 224 propositions réelles, 7 modèles comparés ; MRR de 0,655 (mots-clés) à 0,967 (modèle retenu : 0,24&nbsp;Go, 8&nbsp;ms par requête).</li>
+                                <li><strong>Plateforme :</strong> plateau 3D interactif, comparateur, calendrier, veille d'actualité automatisée respectueuse du droit (robots.txt RFC 9309, TDMRep, droit voisin), déploiement Docker.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Jobora (JobScope)</span><span class="projet-statut"><a href="https://jobscope.orbitalis.fr" target="_blank" rel="noopener">jobscope.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Plateforme web d'aide à la recherche d'emploi par IA, en production.</span>
+                                <span class="projet-tags"><span>Python</span><span>Flask</span><span>LLM (Groq, Ollama)</span><span>Embeddings bge-m3</span><span>ATS</span><span>Extension navigateur</span><span>DuckDB</span><span>Linux VPS</span><span>Nginx</span><span>RGPD</span></span>
+                            </summary>
+                            <p class="projet-contexte">Trouver les offres, mesurer l'adéquation avec son CV, préparer des candidatures ciblées — pour plusieurs comptes utilisateurs.</p>
+                            <ul>
+                                <li><strong>Collecte :</strong> offres par API publiques (France Travail) et extension de navigateur, dans le respect des CGU et des robots.txt ; tableau de suivi des candidatures.</li>
+                                <li><strong>IA appliquée :</strong> analyse ATS d'une offre face au CV (LLM), CV ciblé généré pour chaque offre (PDF), aide à la lettre de motivation ; calcul IA possible sur le poste de l'utilisateur (Ollama local).</li>
+                                <li><strong>Candidature spontanée :</strong> bases officielles SIRENE et ROME ; recherche sémantique des métiers hybride (plein texte + embeddings, RRF) : rappel@5 de 14&nbsp;% à 95,5&nbsp;% sur 178 requêtes vérifiées.</li>
+                                <li><strong>Conformité :</strong> RGPD (AIPD, registre, purge automatique), consentement explicite pour les données de santé, marquage des textes générés par IA (AI Act, art. 50).</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Agent 3D</span><span class="projet-statut">Logiciel local</span>
+                                <span class="projet-pitch">Logiciel d'architecture 3D, de CAO et de photogrammétrie, avec visites en réalité virtuelle.</span>
+                                <span class="projet-tags"><span>Python</span><span>TypeScript</span><span>Three.js / WebGL</span><span>WebXR</span><span>OpenCascade</span><span>build123d</span><span>COLMAP</span><span>OpenMVS</span><span>Vision par ordinateur</span><span>glTF / STEP</span><span>Profilage GPU</span></span>
+                            </summary>
+                            <p class="projet-contexte">Dessiner une maison « comme dans les Sims » mais réaliste, la meubler et la visiter, jusqu'au casque de réalité virtuelle.</p>
+                            <ul>
+                                <li><strong>Mode Architecte :</strong> plans 2D → bâtiment 3D (murs, ouvertures, escaliers, toits), lecture automatique d'un plan en image (squelette et graphe des murs), bibliothèque de meubles réalistes issus de banques libres.</li>
+                                <li><strong>Scanner &amp; CAO :</strong> reconstruction 3D à partir de photos (photogrammétrie COLMAP + OpenMVS) ; modeleur CAO paramétrique (OpenCascade, build123d) ; assistant IA local qui voit tout le projet.</li>
+                                <li><strong>Visites &amp; exports :</strong> visite autonome dans un seul fichier HTML (marche, plan à étages, téléportation), réalité virtuelle (WebXR, Meta Quest 3) ; exports glTF (Unreal Engine) et STEP (Fusion 360).</li>
+                                <li><strong>Performance :</strong> rendu temps réel optimisé pour une carte de 4&nbsp;Go (instanciation, niveaux de détail, lumière précalculée par 88 000 sondes, occlusion ambiante, relief par parallaxe) : de 73 à 16&nbsp;ms par image ; château gothique de 151 pièces et 2 676 meubles ; plus de 3 400 tests Python et 900 tests TypeScript.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Orbitalis</span><span class="projet-statut"><a href="https://orbitalis.fr" target="_blank" rel="noopener">orbitalis.fr</a></span>
+                                <span class="projet-pitch">Journal astronomique dynamique : ce qui est observable, où et quand.</span>
+                                <span class="projet-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Skyfield</span><span>Mécanique céleste</span><span>Ingestion de données</span><span>LLM</span><span>Nginx</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>Calcul scientifique :</strong> carte du ciel en temps réel selon le lieu et l'heure (temps sidéral, coordonnées horizontales, catalogues d'étoiles) ; prévision des transits de l'ISS et des satellites devant le Soleil et la Lune (TLE CelesTrak + Skyfield), avec un taux de centrage.</li>
+                                <li><strong>Contenus :</strong> agrégation d'actualités (API NASA / ESA, flux RSS, Telegram) résumées et vulgarisées par LLM ; galerie d'astrophotographie et forum.</li>
+                                <li><strong><a href="https://orbitalis.fr/astrolabe-gothique" target="_blank" rel="noopener">Astrolabe gothique</a> :</strong> 45 pièces imprimables en 3D calculées pour une latitude donnée, aperçu 3D interactif adapté au téléphone, notice et histoire illustrées.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">StreamOrbitalis</span><span class="projet-statut"><a href="https://stream.orbitalis.fr" target="_blank" rel="noopener">stream.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Diffusion en direct des images transmises par le télescope.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>Express</span><span>WebSocket</span><span>PWA</span><span>Android</span><span>Temps réel</span><span>Nginx</span><span>PM2</span></span>
+                            </summary>
+                            <ul>
+                                <li>Images du télescope connecté (Seestar S50) captées par un téléphone Android, poussées au serveur et diffusées en direct à tous les spectateurs (WebSocket) ; relais serveur à serveur.</li>
+                                <li>Application web installable (PWA) ; mode « classe » pour observer en groupe (10 à 50 personnes) avec chat en direct.</li>
+                                <li>Sécurité : jetons d'accès, limitation de débit, validation des images, en-têtes défensifs ; déploiement PM2 + Nginx.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Voyages en 360°</span><span class="projet-statut"><a href="https://singapore360.orbitalis.fr" target="_blank" rel="noopener">Singapour</a> · <a href="https://lisboa360.orbitalis.fr" target="_blank" rel="noopener">Lisbonne</a> · <a href="https://chongqing360.orbitalis.fr" target="_blank" rel="noopener">Chongqing</a></span>
+                                <span class="projet-pitch">Trois sites immersifs construits sur la même chaîne de traitement d'images.</span>
+                                <span class="projet-tags"><span>Traitement d'image</span><span>Python</span><span>NumPy</span><span>OpenCV</span><span>RAW</span><span>Projection sphérique</span><span>WebGL</span><span>WebXR</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>Chaîne d'images « maison » :</strong> photos d'une caméra 360° (Insta360 X3) : développement des RAW (DNG), débruitage, couture des deux objectifs fisheye (ligne de couture choisie, fondu étroit), projection équirectangulaire.</li>
+                                <li><strong>Sites :</strong> visionneuse panoramique, mode casque VR, trilingue (fr / en / zh), musique originale composée avec Komusik ; Chongqing : 57 panoramas et 846 photos.</li>
+                                <li><strong>Qualité :</strong> comparaisons à l'aveugle (A/B, plusieurs juges) avant chaque mise en ligne.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Lis-moi</span><span class="projet-statut">Application Android</span>
+                                <span class="projet-pitch">Lecture vocale des messages pour les personnes non lectrices.</span>
+                                <span class="projet-tags"><span>Kotlin</span><span>Android Accessibility Service</span><span>Synthèse vocale</span><span>Accessibilité</span><span>Conception inclusive</span><span>Étude de marché</span></span>
+                            </summary>
+                            <ul>
+                                <li>Lit à voix haute les messages reçus (WhatsApp, Messenger, Instagram) pour les personnes en situation d'illettrisme ou de handicap intellectuel ; activation guidée, pause et reprise.</li>
+                                <li>Service d'accessibilité Android et synthèse vocale, une seule permission (vibration) ; application compagnon « Démo écran » qui filme l'écran et la voix pour les démonstrations.</li>
+                                <li>Recherche bibliographique, étude de marché et modèle économique ; prototype testé sur Android 15.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Studio d'images et de vidéos génératives</span><span class="projet-statut">Logiciel local</span>
+                                <span class="projet-pitch">Produire images et vidéos par IA sur un PC ordinaire, sans service en ligne.</span>
+                                <span class="projet-tags"><span>PyTorch</span><span>diffusers</span><span>ComfyUI</span><span>Modèles de diffusion</span><span>LoRA</span><span>ControlNet</span><span>SAM</span><span>ffmpeg</span><span>Optimisation mémoire GPU</span></span>
+                            </summary>
+                            <ul>
+                                <li>Outil local (serveur Python + page web) : texte → image, texte / image → vidéo, transfert de style et de mouvement, synchronisation labiale, agrandissement et interpolation d'images.</li>
+                                <li>Modèles de diffusion (Stable Diffusion, AnimateDiff, Wan / VACE, SCAIL), ControlNet, IP-Adapter, LoRA ; segmentation (SAM) et recomposition ; adapté à des cartes de 4 à 8&nbsp;Go (déchargement, quantification NF4, tuiles).</li>
+                                <li>Manuel pédagogique de 13 chapitres et bibliographie de 1 535 références vérifiées.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Boutique en ligne d'un artiste</span><span class="projet-statut">Plateforme e-commerce</span>
+                                <span class="projet-pitch">Vente d'œuvres artisanales : pastels, papillons en papier, photographies.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>Express</span><span>EJS</span><span>SQLite</span><span>Stripe</span><span>API transporteurs</span><span>Sécurité web</span><span>RGPD</span></span>
+                            </summary>
+                            <ul>
+                                <li>Galerie filtrable, panier et tunnel de vente, paiement par carte (Stripe), frais de port calculés (Colissimo, Mondial Relay), courriels de confirmation.</li>
+                                <li>Espace administrateur : œuvres et stock, suivi des commandes, statistiques, exports CSV / PDF, alertes.</li>
+                                <li>Sécurité : protection CSRF, mots de passe hachés (bcrypt), Helmet, limitation de débit, validation des entrées, RGPD.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">MIA &amp; Nova</span><span class="projet-statut"><a href="https://rentime.orbitalis.fr" target="_blank" rel="noopener">rentime.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Agents conversationnels : MIA (l'assistante de ce site) et Nova (assistant vocal).</span>
+                                <span class="projet-tags"><span>LLM</span><span>RAG</span><span>Embeddings</span><span>Synthèse vocale</span><span>Agents</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>MIA :</strong> agent conversationnel (LLM + RAG) qui répond sur mon parcours et mes recherches à partir de mes documents.</li>
+                                <li><strong>Nova :</strong> assistant IA vocal (prise de rendez-vous, brouillons de courriels, veille IA automatisée avec alertes).</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <h3>Recherche (thèse)</h3>
                     <ul>
-                        <li><strong>MIA :</strong> agent conversationnel
-                            <button class="info-btn" onclick="openProjectInfo('mia')">+info</button>
-                        </li>
-                        <li><strong>JobScope :</strong> Outil intelligent de gestion des annonces d’emploi
-                            <button class="info-btn" onclick="openProjectInfo('jobscope')">+info</button>
-                            (projet en construction)
-                        </li>
-                        <li><strong>Orbitalis :</strong> journal dynamique astro extrayant des médias les informations sur les événements observables pour les amateurs — <a href="https://orbitalis.fr" target="_blank" rel="noopener">orbitalis.fr</a></li>
-                        <li><strong>Singapore360 :</strong> site personnel de visualisation VR 360° de photos de Singapour — <a href="https://singapore360.orbitalis.fr" target="_blank" rel="noopener">singapore360.orbitalis.fr</a></li>
-    <!-- Modale Projet Info -->
-    <div id="modal-project-info" class="modal" style="display:none;">
-        <div class="modal-content modal-info">
-            <button class="close-modal" onclick="closeProjectInfo()">&times;</button>
-            <h3 id="project-info-title"></h3>
-            <p id="project-info-text"></p>
-        </div>
-    </div>
                         <li><strong>Deep M-SPH SVDD :</strong> méthode multi-sphères hypersphériques pour la détection d'anomalies</li>
                         <li><strong>Méthode d'initialisation :</strong> amélioration de la convergence et de la stabilité des réseaux neuronaux hypersphériques</li>
                         <li><strong>Applications :</strong> marégraphe visuel automatisé, suivi du geste sportif, détection d'anomalies</li>
                     </ul>
-                    
+
                     <h3>Vidéo de soutenance de thèse:</h3>
                     <iframe src="https://videos.univ-lr.fr/video/3472-these-de-julien-de-saint-angel/?is_iframe=true" allowfullscreen title="Thèse de Julien DE SAINT ANGEL"></iframe>
                 </section>
@@ -585,7 +744,7 @@
 
                 <section id="langues-interets" class="fade-in">
                     <h2><i class="fas fa-globe icon"></i>Langues & Centres d'intérêt</h2>
-                    <p>Français (natif), Anglais (B2 – courant), Espagnol & Roumain (B1)</p>
+                    <p>Français (natif), Anglais (B2 écrit), Espagnol & Roumain (B1)</p>
                     <p>Vulgarisation scientifique, astrophotographie, ornithophotographie, modélisation 3D, animation vidéo</p>
                 </section>
             </div>
@@ -648,14 +807,190 @@
                     </a>
                 </section>
 
-                <section id="projects-en" class="fade-in" data-tags="ia vision signal">
-                    <h2><i class="fas fa-project-diagram icon"></i>Contributions & Projects</h2>
+                <section id="projects-en" class="fade-in" data-tags="ia vision signal llmrag">
+                    <h2><i class="fas fa-project-diagram icon"></i>Projects & Achievements</h2>
+                    <p class="projets-intro">About ten complete personal projects that I designed, built and put into service end to end. Click a project for details; the labels sum up the skills involved.</p>
+                    <p><a class="btn-thesis" href="assets/pdf/cv_julien_de_saint_angel_2026_complet.pdf" download><i class="fas fa-file-pdf"></i>&nbsp;Full CV with detailed projects (PDF, 3 pages, in French)</a></p>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Komusik</span><span class="projet-statut">Desktop software · open source</span>
+                                <span class="projet-pitch">Sound-engineering and AI-assisted music creation software.</span>
+                                <span class="projet-tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Web Audio</span><span>DSP</span><span>MIR</span><span>Diffusion models</span><span>LoRA</span><span>int8 quantization</span><span>Ollama</span><span>pytest</span><span>AI Act</span></span>
+                            </summary>
+                            <p class="projet-contexte">Fully local desktop software (open-source code and models): analyse a pianist-composer's catalogue, find similar pieces and create new ones in her style, with her consent.</p>
+                            <ul>
+                                <li><strong>Automatic music analysis:</strong> source separation (Mel-RoFormer, Spleeter), piano transcription (Transkun, Basic Pitch, YourMT3+), tempo and beats (Beat This!); key, chords and structure computed by explainable rules (chroma, NNLS, Viterbi).</li>
+                                <li><strong>Creation:</strong> diffusion-based audio generation (ACE-Step 1.5) guided by a computed MIDI sketch; learning the artist's style with LoRA on a 4&nbsp;GB graphics card (2.1&nbsp;GB used, int8-quantized model); fingerprint-based anti-copy detector.</li>
+                                <li><strong>Production workshop (DAW-like):</strong> mixing console, 76 in-house audio effects, automation, WAV / MP3 export, dedicated project format; natural-language assistant (local LLM) that sets the options without composing.</li>
+                                <li><strong>Responsible AI:</strong> audio watermark (AudioSeal) and C2PA certificate on every generated sound (AI Act), provenance and rights register; 330+ automated tests; blind listening tests with the artist.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Présidentiable</span><span class="projet-statut"><a href="https://presidentiel.orbitalis.fr" target="_blank" rel="noopener">presidentiel.orbitalis.fr</a></span>
+                                <span class="projet-pitch">A "geometric" semantic search engine: relevance becomes a distance in a vector space.</span>
+                                <span class="projet-tags"><span>Embeddings</span><span>NLP</span><span>Vector search</span><span>pgvector</span><span>RRF</span><span>MRR / P@10</span><span>FastAPI</span><span>Next.js</span><span>React Three Fiber</span><span>PostgreSQL</span><span>Docker</span></span>
+                            </summary>
+                            <p class="projet-contexte">Neutral civic website comparing the 2027 French presidential candidates' proposals, every claim being sourced. The point is not to make an AI talk, but to use vectorization so that the search criterion becomes a geometric criterion.</p>
+                            <ul>
+                                <li><strong>Vectorization:</strong> proposals, questions and articles are projected into a semantic space (multilingual embeddings, ONNX on CPU); searching = finding the nearest vectors (cosine distance, PostgreSQL + pgvector): "minimum wage" finds "SMIC at €1,700" without any shared word.</li>
+                                <li><strong>Search by semantic layers:</strong> meaning (vectors), exact words (French full text) and theme merged by Reciprocal Rank Fusion, calibrated similarity thresholds; a free question is matched to one of 71 reference questions — no text generation, every answer is a sourced document.</li>
+                                <li><strong>Evaluation:</strong> benchmark on 224 real proposals, 7 models compared; MRR from 0.655 (keywords) to 0.967 (selected model: 0.24&nbsp;GB, 8&nbsp;ms per query).</li>
+                                <li><strong>Platform:</strong> interactive 3D stage, comparator, calendar, automated news monitoring that respects the law (robots.txt RFC 9309, TDMRep, neighbouring rights), Docker deployment.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Jobora (JobScope)</span><span class="projet-statut"><a href="https://jobscope.orbitalis.fr" target="_blank" rel="noopener">jobscope.orbitalis.fr</a></span>
+                                <span class="projet-pitch">AI-powered job-search web platform, in production.</span>
+                                <span class="projet-tags"><span>Python</span><span>Flask</span><span>LLM (Groq, Ollama)</span><span>bge-m3 embeddings</span><span>ATS</span><span>Browser extension</span><span>DuckDB</span><span>Linux VPS</span><span>Nginx</span><span>GDPR</span></span>
+                            </summary>
+                            <p class="projet-contexte">Find job offers, measure the fit with one's CV, prepare targeted applications — for several user accounts.</p>
+                            <ul>
+                                <li><strong>Collection:</strong> offers through public APIs (France Travail) and a browser extension, respecting terms of use and robots.txt; application tracking board.</li>
+                                <li><strong>Applied AI:</strong> ATS analysis of an offer against the CV (LLM), tailored CV generated for each offer (PDF), cover-letter assistance; AI can run on the user's own machine (local Ollama).</li>
+                                <li><strong>Unsolicited applications:</strong> official SIRENE and ROME databases; hybrid semantic job search (full text + embeddings, RRF): recall@5 from 14&nbsp;% to 95.5&nbsp;% on 178 verified queries.</li>
+                                <li><strong>Compliance:</strong> GDPR (DPIA, register, automatic purge), explicit consent for health data, labelling of AI-generated texts (AI Act, art. 50).</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Agent 3D</span><span class="projet-statut">Desktop software</span>
+                                <span class="projet-pitch">3D architecture, CAD and photogrammetry software, with virtual-reality tours.</span>
+                                <span class="projet-tags"><span>Python</span><span>TypeScript</span><span>Three.js / WebGL</span><span>WebXR</span><span>OpenCascade</span><span>build123d</span><span>COLMAP</span><span>OpenMVS</span><span>Computer vision</span><span>glTF / STEP</span><span>GPU profiling</span></span>
+                            </summary>
+                            <p class="projet-contexte">Draw a house "like in The Sims" but realistic, furnish it and walk through it, up to a virtual-reality headset.</p>
+                            <ul>
+                                <li><strong>Architect mode:</strong> 2D plans → 3D building (walls, openings, stairs, roofs), automatic reading of a floor plan image (wall skeleton and graph), library of realistic furniture from free asset banks.</li>
+                                <li><strong>Scanner &amp; CAD:</strong> 3D reconstruction from photos (COLMAP + OpenMVS photogrammetry); parametric CAD modeller (OpenCascade, build123d); local AI assistant aware of the whole project.</li>
+                                <li><strong>Tours &amp; exports:</strong> stand-alone tour in a single HTML file (walking, multi-level map, teleportation), virtual reality (WebXR, Meta Quest 3); glTF (Unreal Engine) and STEP (Fusion 360) exports.</li>
+                                <li><strong>Performance:</strong> real-time rendering tuned for a 4&nbsp;GB card (instancing, levels of detail, light baked into 88,000 probes, ambient occlusion, parallax relief): from 73 to 16&nbsp;ms per frame; gothic castle with 151 rooms and 2,676 pieces of furniture; 3,400+ Python and 900 TypeScript tests.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Orbitalis</span><span class="projet-statut"><a href="https://orbitalis.fr" target="_blank" rel="noopener">orbitalis.fr</a></span>
+                                <span class="projet-pitch">Dynamic astronomy journal: what can be observed, where and when.</span>
+                                <span class="projet-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Skyfield</span><span>Celestial mechanics</span><span>Data ingestion</span><span>LLM</span><span>Nginx</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>Scientific computing:</strong> real-time sky map for any place and time (sidereal time, horizontal coordinates, star catalogues); predictions of ISS and satellite transits across the Sun and Moon (CelesTrak TLE + Skyfield), with a centring score.</li>
+                                <li><strong>Content:</strong> news aggregation (NASA / ESA APIs, RSS feeds, Telegram) summarised and popularised by an LLM; astrophotography gallery and forum.</li>
+                                <li><strong><a href="https://orbitalis.fr/astrolabe-gothique" target="_blank" rel="noopener">Gothic astrolabe</a>:</strong> 45 3D-printable parts computed for a given latitude, interactive 3D preview that works on phones, illustrated guide and history.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">StreamOrbitalis</span><span class="projet-statut"><a href="https://stream.orbitalis.fr" target="_blank" rel="noopener">stream.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Live broadcasting of the images sent by the telescope.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>Express</span><span>WebSocket</span><span>PWA</span><span>Android</span><span>Real time</span><span>Nginx</span><span>PM2</span></span>
+                            </summary>
+                            <ul>
+                                <li>Images from the connected telescope (Seestar S50) are captured by an Android phone, pushed to the server and broadcast live to every viewer (WebSocket); server-to-server relay.</li>
+                                <li>Installable web app (PWA); "classroom" mode for group observing (10 to 50 people) with live chat.</li>
+                                <li>Security: access tokens, rate limiting, image validation, defensive headers; PM2 + Nginx deployment.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">360° travel sites</span><span class="projet-statut"><a href="https://singapore360.orbitalis.fr" target="_blank" rel="noopener">Singapore</a> · <a href="https://lisboa360.orbitalis.fr" target="_blank" rel="noopener">Lisbon</a> · <a href="https://chongqing360.orbitalis.fr" target="_blank" rel="noopener">Chongqing</a></span>
+                                <span class="projet-pitch">Three immersive websites built on the same image-processing pipeline.</span>
+                                <span class="projet-tags"><span>Image processing</span><span>Python</span><span>NumPy</span><span>OpenCV</span><span>RAW</span><span>Spherical projection</span><span>WebGL</span><span>WebXR</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>In-house image pipeline:</strong> photos from a 360° camera (Insta360 X3): RAW (DNG) development, denoising, stitching of the two fisheye lenses (chosen seam line, narrow blend), equirectangular projection.</li>
+                                <li><strong>Websites:</strong> panorama viewer, VR headset mode, three languages (fr / en / zh), original music composed with Komusik; Chongqing: 57 panoramas and 846 photos.</li>
+                                <li><strong>Quality:</strong> blind A/B comparisons (several judges) before each release.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Lis-moi</span><span class="projet-statut">Android app</span>
+                                <span class="projet-pitch">Reads messages aloud for people who cannot read.</span>
+                                <span class="projet-tags"><span>Kotlin</span><span>Android Accessibility Service</span><span>Text-to-speech</span><span>Accessibility</span><span>Inclusive design</span><span>Market study</span></span>
+                            </summary>
+                            <ul>
+                                <li>Reads incoming messages aloud (WhatsApp, Messenger, Instagram) for people with literacy difficulties or intellectual disabilities; guided activation, pause and resume.</li>
+                                <li>Android accessibility service and text-to-speech, a single permission (vibration); companion app "Démo écran" that records the screen and voice for demonstrations.</li>
+                                <li>Literature review, market study and business model; prototype tested on Android 15.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Generative image &amp; video studio</span><span class="projet-statut">Desktop software</span>
+                                <span class="projet-pitch">AI-generated images and videos on an ordinary PC, with no online service.</span>
+                                <span class="projet-tags"><span>PyTorch</span><span>diffusers</span><span>ComfyUI</span><span>Diffusion models</span><span>LoRA</span><span>ControlNet</span><span>SAM</span><span>ffmpeg</span><span>GPU memory optimisation</span></span>
+                            </summary>
+                            <ul>
+                                <li>Local tool (Python server + web page): text → image, text / image → video, style and motion transfer, lip sync, upscaling and frame interpolation.</li>
+                                <li>Diffusion models (Stable Diffusion, AnimateDiff, Wan / VACE, SCAIL), ControlNet, IP-Adapter, LoRA; segmentation (SAM) and compositing; adapted to 4–8&nbsp;GB cards (offloading, NF4 quantization, tiling).</li>
+                                <li>13-chapter teaching manual and a bibliography of 1,535 verified references.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Online shop for an artist</span><span class="projet-statut">E-commerce platform</span>
+                                <span class="projet-pitch">Selling handcrafted works: pastels, paper butterflies, photographs.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>Express</span><span>EJS</span><span>SQLite</span><span>Stripe</span><span>Carrier APIs</span><span>Web security</span><span>GDPR</span></span>
+                            </summary>
+                            <ul>
+                                <li>Filterable gallery, cart and checkout, card payment (Stripe), computed shipping costs (Colissimo, Mondial Relay), confirmation e-mails.</li>
+                                <li>Admin area: works and stock, order tracking, statistics, CSV / PDF exports, alerts.</li>
+                                <li>Security: CSRF protection, hashed passwords (bcrypt), Helmet, rate limiting, input validation, GDPR.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">MIA &amp; Nova</span><span class="projet-statut"><a href="https://rentime.orbitalis.fr" target="_blank" rel="noopener">rentime.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Conversational agents: MIA (this site's assistant) and Nova (voice assistant).</span>
+                                <span class="projet-tags"><span>LLM</span><span>RAG</span><span>Embeddings</span><span>Text-to-speech</span><span>Agents</span></span>
+                            </summary>
+                            <ul>
+                                <li><strong>MIA:</strong> conversational agent (LLM + RAG) answering questions about my background and research from my own documents.</li>
+                                <li><strong>Nova:</strong> AI voice assistant (appointment booking, e-mail drafts, automated AI news monitoring with alerts).</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <h3>Research (PhD)</h3>
                     <ul>
                         <li><strong>Deep M-SPH SVDD:</strong> Multi-sphere hyperspherical method for anomaly detection in time series and industrial datasets</li>
                         <li><strong>Initialization method:</strong> Improved convergence and stability of hyperspherical neural networks</li>
                         <li><strong>Applications:</strong> Visual tide gauge automation, sports motion tracking, anomaly detection</li>
                     </ul>
-                    
+
                     <h3>Thesis defense video:</h3>
                     <iframe src="https://videos.univ-lr.fr/video/3472-these-de-julien-de-saint-angel/?is_iframe=true" allowfullscreen title="Thèse de Julien DE SAINT ANGEL"></iframe>
                 </section>
@@ -702,7 +1037,7 @@
 
                 <section id="languages-interests-en" class="fade-in">
                     <h2><i class="fas fa-globe icon"></i>Languages & Interests</h2>
-                    <p>French (native), English (B2 – fluent), Spanish & Romanian (B1)</p>
+                    <p>French (native), English (B2 written), Spanish & Romanian (B1)</p>
                     <p>Science outreach, astrophotography, bird photography, 3D modeling, video animation</p>
                 </section>
             </div>
