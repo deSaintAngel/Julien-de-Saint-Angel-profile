@@ -1497,7 +1497,7 @@ body.high-contrast .projet-tags span {
     z-index: 2147483000;
     background: rgba(2,4,10,.97);
     grid-template-columns: 56px 1fr 56px;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     align-items: center;
 }
 
@@ -1509,9 +1509,49 @@ body.galerie-sans-defilement {
     overflow: hidden;
 }
 
+.galerie-entete {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 10px 64px 6px 18px;
+}
+
+.galerie-nom {
+    color: #EAF2FF;
+    font-size: 1.05rem;
+    letter-spacing: .02em;
+}
+
+.galerie-onglets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.galerie-onglets button {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(185,228,255,.35);
+    background: rgba(255,255,255,.06);
+    color: #c9d8f2;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.galerie-onglets button.active,
+.galerie-onglets button:hover {
+    color: #04121f;
+    background: #7fd0ff;
+    border-color: #7fd0ff;
+}
+
 .galerie-scene {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
     margin: 0;
     height: 100%;
     min-height: 0;
@@ -1519,40 +1559,70 @@ body.galerie-sans-defilement {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 46px 0 8px;
+    padding: 4px 0 6px;
 }
 
 .galerie-image {
     max-width: 100%;
-    max-height: calc(100% - 64px);
+    min-height: 0;
+    flex: 0 1 auto;
     object-fit: contain;
     border-radius: 6px;
     box-shadow: 0 12px 40px rgba(0,0,0,.6);
 }
 
 .galerie-scene figcaption {
+    flex: 0 0 auto;
     margin-top: 10px;
-    max-width: 900px;
+    max-width: 940px;
     text-align: center;
     color: #dbe6fa;
     font-size: 0.95rem;
-    line-height: 1.4;
+    line-height: 1.45;
 }
+
+.galerie-partie {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    vertical-align: 2px;
+    color: #04121f;
+    background: #7fd0ff;
+}
+
+.galerie-partie-realise { background: #ffc46b; }
+.galerie-partie-conception { background: #b9a6ff; }
 
 .galerie-titre {
     color: #7fd0ff;
+    margin-right: 4px;
 }
 
-.galerie-compteur {
+.galerie-bas {
     display: block;
-    margin-top: 2px;
+    margin-top: 4px;
     font-size: 0.8rem;
     color: #93a3c2;
 }
 
+.galerie-agrandir {
+    margin-left: 14px;
+    color: #9fdcff;
+    text-decoration: underline;
+}
+
+.galerie-agrandir:hover {
+    color: #fff;
+}
+
 .galerie-fermer {
     position: absolute;
-    top: 8px;
+    top: 6px;
     right: 14px;
     background: none;
     border: none;
@@ -1564,7 +1634,7 @@ body.galerie-sans-defilement {
 }
 
 .galerie-fleche {
-    grid-row: 1;
+    grid-row: 2;
     justify-self: center;
     width: 44px;
     height: 64px;
@@ -1588,12 +1658,35 @@ body.galerie-sans-defilement {
 
 .galerie-vignettes {
     grid-column: 1 / -1;
-    grid-row: 2;
+    grid-row: 3;
     display: flex;
+    align-items: stretch;
     gap: 8px;
-    justify-content: center;
+    justify-content: safe center;
     overflow-x: auto;
     padding: 8px 12px 14px;
+}
+
+.galerie-groupe {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+    padding: 0 4px;
+    border-left: 2px solid rgba(185,228,255,.35);
+    color: #93a3c2;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.galerie-groupe:first-child {
+    margin-left: 0;
+    border-left: none;
 }
 
 .galerie-vignette {
@@ -1624,13 +1717,19 @@ body.galerie-sans-defilement {
     .galerie-fenetre {
         grid-template-columns: 36px 1fr 36px;
     }
+    .galerie-entete {
+        padding: 8px 52px 4px 12px;
+        gap: 8px;
+    }
+    .galerie-scene figcaption {
+        font-size: 0.85rem;
+        max-height: 34vh;
+        overflow-y: auto;
+    }
     .galerie-fleche {
         width: 32px;
         height: 48px;
         font-size: 1.6rem;
-    }
-    .galerie-vignettes {
-        justify-content: flex-start;
     }
     .galerie-vignette img {
         width: 72px;
