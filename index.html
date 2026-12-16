@@ -574,6 +574,23 @@
                     <article class="projet-card">
                         <details>
                             <summary>
+                                <span class="projet-titre">Vetossimo</span><span class="projet-statut"><a href="https://vetossimo.orbitalis.fr" target="_blank" rel="noopener">vetossimo.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Carnet de santé numérique partagé pour chiens et chats, entre propriétaires et vétérinaires : prototype de démonstration en ligne.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>node:sqlite</span><span>JavaScript (modules ES)</span><span>PWA</span><span>QR code</span><span>Web Speech API</span><span>Sécurité web</span><span>Audit chaîné SHA-256</span><span>Statistiques anonymisées</span><span>RGPD</span><span>WCAG 2.2 / RGAA</span></span>
+                            </summary>
+                            <p class="projet-contexte">Prototype qui fonctionne sur une base de démonstration entièrement simulée ; il complète, sans les remplacer, le passeport européen et l'enregistrement I-CAD. Serveur Node.js sans dépendance à l'exécution (SQLite et cryptographie natives), interface en JavaScript sans framework, installable sur téléphone (PWA), carnets déjà consultés lisibles hors ligne.</p>
+                            <ul>
+                                <li><strong>Propriétaire et vétérinaire :</strong> carnet en onglets (vaccins, antiparasitaires, consultations, poids et croissance, traitements…), rappels classés par échéance, transfert du carnet ; le vétérinaire ouvre un carnet en scannant le QR code dans le navigateur, en saisissant ou en dictant l'identifiant (Web Speech API), crée un carnet et son code d'activation, et signe chaque acte (nom, numéro d'Ordre, clinique).</li>
+                                <li><strong>Partage contrôlé et traçabilité :</strong> QR code présenté par le propriétaire, valable 3 minutes et à usage unique (jeton de 128 bits conservé seulement sous forme d'empreinte SHA-256), doublé d'un code de secours à 6 chiffres ; accès pour une visite ou pour 12 mois, révocable ; ouverture réservée aux vétérinaires dont le numéro d'Ordre est vérifié ; accès d'urgence motivé, limité à une fiche réduite ; journal d'audit chaîné par hachage ; identifiant à clé ISO 7064 MOD 97-10 et réponses identiques face aux tentatives d'énumération.</li>
+                                <li><strong>Observatoire :</strong> statistiques publiques calculées sur les données simulées (pyramide des âges, races, longévité, couverture vaccinale, causes de décès, carte des régions…), filtrables par espèce, région et sexe, avec un tableau de données par graphique ; anonymisation : catégories de moins de 11 animaux masquées, effectifs arrondis à 5, au moins 3 cliniques et aucune au-delà de 85&nbsp;% ; 39 repères issus de 25 publications françaises (I-CAD, FACCO, écoles vétérinaires).</li>
+                                <li><strong>Recherche préalable et conformité :</strong> synthèse documentaire en 9 rapports sourcés (carnet et passeport européen, identification I-CAD, RGPD, droit vétérinaire), d'où un partage décidé par le propriétaire (secret professionnel vétérinaire) ; RGPD : export des données (JSON), suppression du compte, opposition à l'usage statistique, sauvegarde chiffrée (AES-256-GCM) ; mots de passe hachés (scrypt), CSP restrictive ; accessibilité visée : WCAG 2.2 AA et RGAA.</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
                                 <span class="projet-titre">Agent 3D</span><span class="projet-statut">Logiciel local</span>
                                 <span class="projet-pitch">Logiciel d'architecture 3D, de CAO et de photogrammétrie, avec visites en réalité virtuelle.</span>
                                 <span class="projet-tags"><span>Python</span><span>TypeScript</span><span>Three.js / WebGL</span><span>WebXR</span><span>OpenCascade</span><span>build123d</span><span>COLMAP</span><span>OpenMVS</span><span>Vision par ordinateur</span><span>glTF / STEP</span><span>Profilage GPU</span></span>
@@ -865,6 +882,23 @@
                                 <li><strong>Applied AI:</strong> ATS analysis of an offer against the CV (LLM), tailored CV generated for each offer (PDF), cover-letter assistance; AI can run on the user's own machine (local Ollama).</li>
                                 <li><strong>Unsolicited applications:</strong> official SIRENE and ROME databases; hybrid semantic job search (full text + embeddings, RRF): recall@5 from 14&nbsp;% to 95.5&nbsp;% on 178 verified queries.</li>
                                 <li><strong>Compliance:</strong> GDPR (DPIA, register, automatic purge), explicit consent for health data, labelling of AI-generated texts (AI Act, art. 50).</li>
+                            </ul>
+                        </details>
+                    </article>
+
+                    <article class="projet-card">
+                        <details>
+                            <summary>
+                                <span class="projet-titre">Vetossimo</span><span class="projet-statut"><a href="https://vetossimo.orbitalis.fr" target="_blank" rel="noopener">vetossimo.orbitalis.fr</a></span>
+                                <span class="projet-pitch">Shared digital health record for dogs and cats, linking owners and vets: a live demonstration prototype.</span>
+                                <span class="projet-tags"><span>Node.js</span><span>node:sqlite</span><span>JavaScript (ES modules)</span><span>PWA</span><span>QR code</span><span>Web Speech API</span><span>Web security</span><span>SHA-256 chained audit</span><span>Anonymised statistics</span><span>GDPR</span><span>WCAG 2.2 / RGAA</span></span>
+                            </summary>
+                            <p class="projet-contexte">Prototype running on a fully simulated demonstration database; it complements, without replacing, the EU pet passport and France's national I-CAD identification register. Node.js server with no runtime dependencies (built-in SQLite and cryptography), framework-free JavaScript front end, installable on phones (PWA), previously viewed records readable offline.</p>
+                            <ul>
+                                <li><strong>Owners and vets:</strong> tabbed record (vaccinations, parasite control, consultations, weight and growth, treatments…), reminders sorted by due date, record transfer; vets open a record by scanning the QR code in the browser, or by typing or dictating its ID (Web Speech API), create a record with its activation code, and sign every entry (name, veterinary council number, clinic).</li>
+                                <li><strong>Controlled sharing and traceability:</strong> QR code shown by the owner, valid for 3 minutes and single-use (128-bit token kept only as a SHA-256 hash), backed by a 6-digit fallback code; access for one visit or for 12 months, revocable; records open only to vets whose council number has been verified; justified emergency access limited to a reduced summary; hash-chained audit log; ID with ISO 7064 MOD 97-10 check digits and identical responses to enumeration attempts.</li>
+                                <li><strong>Observatory:</strong> public statistics computed on the simulated data (age pyramid, breeds, longevity, vaccination coverage, causes of death, regional map…), filterable by species, region and sex, with a data table for every chart; anonymisation: categories under 11 animals hidden, counts rounded to 5, at least 3 clinics and none above 85&nbsp;%; 39 benchmarks drawn from 25 French publications (I-CAD, FACCO, veterinary schools).</li>
+                                <li><strong>Preliminary research and compliance:</strong> desk research in 9 sourced reports (health record and EU pet passport, I-CAD identification, GDPR, veterinary law), hence sharing decided by the owner (veterinary professional secrecy); GDPR: data export (JSON), account deletion, opt-out from statistical use, encrypted backup (AES-256-GCM); passwords hashed with scrypt, restrictive CSP; accessibility target: WCAG 2.2 AA and RGAA.</li>
                             </ul>
                         </details>
                     </article>
