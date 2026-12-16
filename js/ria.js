@@ -203,7 +203,7 @@
         var tt = el('div', { 'class': 'tete-texte' }, tete);
         el('p', { 'class': 'surtitre' }, tt, 'Studio génératif · 100 % local');
         el('h1', { id: 'titre-page' }, tt, 'Six vidéos, un vrai chat, un PC portable <span>La méthode expliquée</span>');
-        el('p', { 'class': 'chapeau' }, tt, 'Mickey est un vrai chat tigré. Dans chacune de ces vidéos, il prend la place d\'un autre personnage, chat ou humain, et reprend ses gestes, parfois avec Solange, un autre chat. Rien n\'a été filmé avec lui : chaque image a été calculée par des modèles d\'IA, sur un PC portable, sans service en ligne.');
+        el('p', { 'class': 'chapeau' }, tt, 'Mickey est un vrai chat tigré. Dans chacune de ces vidéos, il prend la place d\'un autre personnage, chat ou humain, et reprend ses gestes, parfois avec sa partenaire, un autre chat. Rien n\'a été filmé avec lui : chaque image a été calculée par des modèles d\'IA, sur un PC portable, sans service en ligne.');
         el('p', null, tt, 'Cette page explique tout : la méthode de chaque vidéo étape par étape, un cours animé sur les grands principes, et un lexique illustré de tous les termes techniques. Les mots soulignés en pointillés ouvrent leur définition.');
         var cta = el('div', { 'class': 'tete-boutons' }, tt);
         el('a', { 'class': 'bouton bouton-plein', href: '#videos' }, cta, 'Voir les vidéos');

@@ -77,7 +77,7 @@
         blanc: { corps: '#f1f2f5', trait: '#b9bfcc', plastron: '#ffffff', pattes: '#ffffff', oreille: '#f4b8c4', rayure: null },
         mickey: { corps: '#86765f', trait: '#3b3127', plastron: '#e9dfcf', pattes: '#f4efe6', oreille: '#c99a8a', rayure: '#2e261e' },
         roux: { corps: '#e08b3c', trait: '#8a4a17', plastron: '#f6d3a6', pattes: '#f6d3a6', oreille: '#f0a77c', rayure: '#a55a1d' },
-        solange: { corps: '#f6f6f8', trait: '#b5bac6', plastron: '#ffffff', pattes: '#ffffff', oreille: '#f2b5c2', rayure: null },
+        partenaire: { corps: '#f6f6f8', trait: '#b5bac6', plastron: '#ffffff', pattes: '#ffffff', oreille: '#f2b5c2', rayure: null },
         masque: { corps: '#1f4dff', trait: '#1f4dff', plastron: '#1f4dff', pattes: '#1f4dff', oreille: '#1f4dff', rayure: null },
         gris: { corps: '#b9c2cf', trait: '#7d8796', plastron: '#d7dde6', pattes: '#e5e9ef', oreille: '#c7ced8', rayure: '#7d8796' },
         argent: { corps: '#c3c8cf', trait: '#6f7680', plastron: '#e8ebef', pattes: '#f2f4f6', oreille: '#d5b9bd', rayure: '#5d636b' },

@@ -223,8 +223,8 @@ window.REALISATIONS = {
    "en": "How an AI makes these videos, explained simply"
   },
   "intro": {
-   "fr": "Toutes les vidéos de cette page reposent sur la même idée : prendre une vraie vidéo où un personnage bouge, et remplacer ce personnage, sur chaque image, par le chat Mickey, un tigré gris-brun aux pattes blanches (parfois aussi par Solange, un chat blanc), en gardant exactement le même mouvement et le même cadrage. Le dessin est confié à un grand modèle de vidéo générative, SCAIL-2 14B, bâti sur Wan 2.1. Il part d'une neige aléatoire et la nettoie en quelques pas, guidé par la vidéo d'origine, une vraie photo de Mickey et une phrase qui décrit la scène. Autour de lui, une chaîne d'outils plus modestes repère le personnage, prépare les entrées, recolle le résultat et le retouche. Tout tourne en local sur un PC portable, sans service en ligne : les fichiers à charger pèsent environ 22,5 Go, plus de cinq fois la mémoire de la carte graphique de 4 Go du second PC. Cet article explique, chapitre par chapitre, comment ces modèles fonctionnent à l'intérieur, comment on les guide, et comment le studio a été organisé pour les faire tenir dans une machine ordinaire. Les termes techniques sont expliqués au fil du texte et dans le lexique.",
-   "en": "Every video on this page rests on the same idea: take a real video in which a character moves, and replace that character, in every frame, with Mickey the cat, a grey-brown tabby with white paws (sometimes also with Solange, a white cat), keeping exactly the same motion and framing. The drawing is handed to a large generative video model, SCAIL-2 14B, built on Wan 2.1. It starts from random noise and cleans it up in a few steps, guided by the original video, a real photo of Mickey and a sentence describing the scene. Around it, a chain of smaller tools finds the character, prepares the inputs, composites the result and touches it up. Everything runs locally on a laptop, with no online service: the files to load weigh about 22.5 GB, more than five times the memory of the 4 GB graphics card in the second laptop. This article explains, chapter by chapter, how these models work inside, how they are guided, and how the studio was organised to make them fit in an ordinary machine. Technical terms are explained along the way and in the glossary."
+   "fr": "Toutes les vidéos de cette page reposent sur la même idée : prendre une vraie vidéo où un personnage bouge, et remplacer ce personnage, sur chaque image, par le chat Mickey, un tigré gris-brun aux pattes blanches (parfois aussi par sa partenaire, un chat blanc), en gardant exactement le même mouvement et le même cadrage. Le dessin est confié à un grand modèle de vidéo générative, SCAIL-2 14B, bâti sur Wan 2.1. Il part d'une neige aléatoire et la nettoie en quelques pas, guidé par la vidéo d'origine, une vraie photo de Mickey et une phrase qui décrit la scène. Autour de lui, une chaîne d'outils plus modestes repère le personnage, prépare les entrées, recolle le résultat et le retouche. Tout tourne en local sur un PC portable, sans service en ligne : les fichiers à charger pèsent environ 22,5 Go, plus de cinq fois la mémoire de la carte graphique de 4 Go du second PC. Cet article explique, chapitre par chapitre, comment ces modèles fonctionnent à l'intérieur, comment on les guide, et comment le studio a été organisé pour les faire tenir dans une machine ordinaire. Les termes techniques sont expliqués au fil du texte et dans le lexique.",
+   "en": "Every video on this page rests on the same idea: take a real video in which a character moves, and replace that character, in every frame, with Mickey the cat, a grey-brown tabby with white paws (sometimes also with his partner, a white cat), keeping exactly the same motion and framing. The drawing is handed to a large generative video model, SCAIL-2 14B, built on Wan 2.1. It starts from random noise and cleans it up in a few steps, guided by the original video, a real photo of Mickey and a sentence describing the scene. Around it, a chain of smaller tools finds the character, prepares the inputs, composites the result and touches it up. Everything runs locally on a laptop, with no online service: the files to load weigh about 22.5 GB, more than five times the memory of the 4 GB graphics card in the second laptop. This article explains, chapter by chapter, how these models work inside, how they are guided, and how the studio was organised to make them fit in an ordinary machine. Technical terms are explained along the way and in the glossary."
   },
   "chapitres": [
    {
@@ -921,8 +921,8 @@ window.REALISATIONS = {
     },
     "texte": [
      {
-      "fr": "Le modèle reçoit plusieurs signaux de guidage : c'est le conditionnement. Le texte, écrit en anglais, passe d'abord par un encodeur de texte, umT5-XXL, un modèle de langage multilingue qui transforme la phrase en une suite de vecteurs, des listes de nombres qui en résument le sens. Le cœur la relit dans chacun de ses blocs. Le texte décrit un type, jamais un individu : « brown tabby » donnait un chat roux, et seule une description précise du pelage (« brown mackerel tabby, warm olive-brown fur with narrow black stripes ») tombait juste. Il faut aussi nommer tout ce que la vidéo montre : tant que le téléphone tenu par Solange n'était pas écrit, le modèle dessinait un téléphone flottant ou une main humaine.",
-      "en": "The model receives several guidance signals: this is conditioning. The text, written in English, first goes through a text encoder, umT5-XXL, a multilingual language model that turns the sentence into a sequence of vectors, lists of numbers that sum up its meaning. The core rereads it in each of its blocks. The text describes a type, never an individual: “brown tabby” gave a ginger cat, and only a precise description of the coat (“brown mackerel tabby, warm olive-brown fur with narrow black stripes”) got it right. Everything the video shows must also be named: as long as the phone held by Solange was not written down, the model drew a floating phone or a human hand."
+      "fr": "Le modèle reçoit plusieurs signaux de guidage : c'est le conditionnement. Le texte, écrit en anglais, passe d'abord par un encodeur de texte, umT5-XXL, un modèle de langage multilingue qui transforme la phrase en une suite de vecteurs, des listes de nombres qui en résument le sens. Le cœur la relit dans chacun de ses blocs. Le texte décrit un type, jamais un individu : « brown tabby » donnait un chat roux, et seule une description précise du pelage (« brown mackerel tabby, warm olive-brown fur with narrow black stripes ») tombait juste. Il faut aussi nommer tout ce que la vidéo montre : tant que le téléphone tenu par la partenaire de Mickey n'était pas écrit, le modèle dessinait un téléphone flottant ou une main humaine.",
+      "en": "The model receives several guidance signals: this is conditioning. The text, written in English, first goes through a text encoder, umT5-XXL, a multilingual language model that turns the sentence into a sequence of vectors, lists of numbers that sum up its meaning. The core rereads it in each of its blocks. The text describes a type, never an individual: “brown tabby” gave a ginger cat, and only a precise description of the coat (“brown mackerel tabby, warm olive-brown fur with narrow black stripes”) got it right. Everything the video shows must also be named: as long as the phone held by Mickey's partner was not written down, the model drew a floating phone or a human hand."
      },
      {
       "fr": "La photo de référence et la vidéo pilote, elles, ne passent pas par des mots. D'après l'article de SCAIL-2, elles sont compressées par le même VAE que la vidéo, puis leurs jetons sont placés bout à bout avec ceux de la vidéo à fabriquer, dans une seule longue suite : c'est le conditionnement « en contexte ». Des repères de position décalés indiquent au modèle quels jetons appartiennent à la photo, à la pilote ou au résultat. Des masques, ajoutés comme canaux supplémentaires, disent où se trouvent les personnages et d'où doit venir le décor : en mode remplacement, il vient de la vidéo pilote.",
@@ -1800,8 +1800,8 @@ window.REALISATIONS = {
             "en": "Photos of the cats"
            },
            "detail": {
-            "fr": "Vraies photos de Mickey et de Solange",
-            "en": "Real photos of Mickey and Solange"
+            "fr": "Vraies photos de Mickey et de sa partenaire",
+            "en": "Real photos of Mickey and his partner"
            },
            "ou": {
             "fr": "Disque",
@@ -5229,16 +5229,16 @@ window.REALISATIONS = {
   {
    "id": "resto",
    "titre": {
-    "fr": "Mickey et Solange au restaurant futuriste",
-    "en": "Mickey and Solange at the Futuristic Restaurant"
+    "fr": "Mickey et sa partenaire au restaurant futuriste",
+    "en": "Mickey and His Partner at the Futuristic Restaurant"
    },
    "titre_affiche": {
     "fr": "Restaurant futuriste",
     "en": "Futuristic restaurant"
    },
    "sous_affiche": {
-    "fr": "Mickey et Solange · mousse aux framboises",
-    "en": "Mickey and Solange · raspberry mousse"
+    "fr": "Mickey et sa partenaire · mousse aux framboises",
+    "en": "Mickey and his partner · raspberry mousse"
    },
    "etiquette": {
     "fr": "Vidéo finale",
@@ -5257,12 +5257,12 @@ window.REALISATIONS = {
     "en": "≈ 3 h 26 min of video generation"
    },
    "accroche": {
-    "fr": "Les deux chats d'une courte vidéo publiée par un tiers deviennent Mickey et Solange, attablés devant une mousse aux framboises dans un restaurant aux néons roses.",
-    "en": "The two cats in a short clip posted by a third party become Mickey and Solange, sharing a raspberry mousse in a pink-neon restaurant."
+    "fr": "Les deux chats d'une courte vidéo publiée par un tiers deviennent Mickey et sa partenaire, attablés devant une mousse aux framboises dans un restaurant aux néons roses.",
+    "en": "The two cats in a short clip posted by a third party become Mickey and his partner, sharing a raspberry mousse in a pink-neon restaurant."
    },
    "resume": {
-    "fr": "Dans la vidéo d'origine, un chat roux tend à la fourchette une bouchée de gâteau à un chat blanc. Le chat Mickey, tigré, prend la place du chat blanc qui mange ; Solange, chat blanc à calotte tigrée, celle du chat roux qui donne la bouchée. Le décor devient un restaurant futuriste aux néons roses et le cheesecake une mousse aux framboises, générée à part puis posée sur la table. Seuls les chats sont générés par le modèle vidéo SCAIL-2, puis recollés sur un décor fixe qui ne peut ni scintiller ni bouger. La vidéo présentée est la version finale, obtenue après quatre extraits de validation et un contrôle image par image.",
-    "en": "In the original clip, a ginger cat uses a fork to feed a bite of cake to a white cat. Mickey, a tabby, takes the place of the white cat who eats; Solange, a white cat with a tabby cap, takes the place of the ginger cat who serves. The setting becomes a futuristic restaurant lit by pink neon, and the cheesecake a raspberry mousse, generated separately and placed on the table. Only the cats are produced by the SCAIL-2 video model, then composited onto a fixed background that cannot flicker or drift. The video shown is the final version, reached after four validation clips and a frame-by-frame review."
+    "fr": "Dans la vidéo d'origine, un chat roux tend à la fourchette une bouchée de gâteau à un chat blanc. Le chat Mickey, tigré, prend la place du chat blanc qui mange ; sa partenaire, chat blanc à calotte tigrée, celle du chat roux qui donne la bouchée. Le décor devient un restaurant futuriste aux néons roses et le cheesecake une mousse aux framboises, générée à part puis posée sur la table. Seuls les chats sont générés par le modèle vidéo SCAIL-2, puis recollés sur un décor fixe qui ne peut ni scintiller ni bouger. La vidéo présentée est la version finale, obtenue après quatre extraits de validation et un contrôle image par image.",
+    "en": "In the original clip, a ginger cat uses a fork to feed a bite of cake to a white cat. Mickey, a tabby, takes the place of the white cat who eats; his partner, a white cat with a tabby cap, takes the place of the ginger cat who serves. The setting becomes a futuristic restaurant lit by pink neon, and the cheesecake a raspberry mousse, generated separately and placed on the table. Only the cats are produced by the SCAIL-2 video model, then composited onto a fixed background that cannot flicker or drift. The video shown is the final version, reached after four validation clips and a frame-by-frame review."
    },
    "puces": [
     {
@@ -5284,16 +5284,16 @@ window.REALISATIONS = {
    ],
    "fiche": {
     "chapeau": {
-     "fr": "Remplacer deux chats d'une vraie vidéo par deux chats précis, Mickey et Solange, sans que l'image tremble : c'est le défi de cette vidéo de 10,9 s. Un modèle vidéo sait recopier un mouvement, mais il redessine tout le cadre et invente des détails différents à chaque passage. La méthode sépare donc le travail. Le décor est une seule image fixe, repeinte une fois pour toutes. Chaque chat est généré à part par SCAIL-2, un modèle de 14 milliards de paramètres qui suit les gestes du chat d'origine et l'apparence d'une photo. Puis seul le chat généré est découpé et recollé sur le décor. Le tout tourne en local, sur un PC portable dont la carte graphique n'a que 4 Go de mémoire.",
-     "en": "Replacing two cats in real footage with two specific cats, Mickey and Solange, without the picture shaking: that is the challenge of this 10.9 s video. A video model can copy a movement, but it redraws the whole frame and invents different details each time. The method therefore splits the work. The background is a single still image, repainted once and for all. Each cat is generated separately by SCAIL-2, a 14-billion-parameter model that follows the original cat's movements and the appearance of a photo. Then only the generated cat is cut out and pasted onto the background. Everything runs locally, on a laptop whose graphics card has only 4 GB of memory."
+     "fr": "Remplacer deux chats d'une vraie vidéo par deux chats précis, Mickey et sa partenaire, sans que l'image tremble : c'est le défi de cette vidéo de 10,9 s. Un modèle vidéo sait recopier un mouvement, mais il redessine tout le cadre et invente des détails différents à chaque passage. La méthode sépare donc le travail. Le décor est une seule image fixe, repeinte une fois pour toutes. Chaque chat est généré à part par SCAIL-2, un modèle de 14 milliards de paramètres qui suit les gestes du chat d'origine et l'apparence d'une photo. Puis seul le chat généré est découpé et recollé sur le décor. Le tout tourne en local, sur un PC portable dont la carte graphique n'a que 4 Go de mémoire.",
+     "en": "Replacing two cats in real footage with two specific cats, Mickey and his partner, without the picture shaking: that is the challenge of this 10.9 s video. A video model can copy a movement, but it redraws the whole frame and invents different details each time. The method therefore splits the work. The background is a single still image, repainted once and for all. Each cat is generated separately by SCAIL-2, a 14-billion-parameter model that follows the original cat's movements and the appearance of a photo. Then only the generated cat is cut out and pasted onto the background. Everything runs locally, on a laptop whose graphics card has only 4 GB of memory."
     },
     "demande": {
-     "fr": "Remplacer les deux chats d'une courte vidéo par Mickey, celui qui mange la bouchée, et Solange ; changer le gâteau en mousse aux framboises et rendre le restaurant plus futuriste.",
-     "en": "Replace the two cats in a short clip with Mickey, the one who eats the bite, and Solange; turn the cake into a raspberry mousse and make the restaurant more futuristic."
+     "fr": "Remplacer les deux chats d'une courte vidéo par Mickey, celui qui mange la bouchée, et sa partenaire ; changer le gâteau en mousse aux framboises et rendre le restaurant plus futuriste.",
+     "en": "Replace the two cats in a short clip with Mickey, the one who eats the bite, and his partner; turn the cake into a raspberry mousse and make the restaurant more futuristic."
     },
     "depart": {
-     "fr": "Un enregistrement d'écran d'une vidéo publiée sur Instagram par un tiers : 864 × 1920, 25 images/s, 10,98 s, caméra fixe, sans coupe. Deux chats sont assis derrière une table laquée noire, devant une banquette et des murs boisés éclairés en orange : à gauche, un chat blanc tient une fourchette ; à droite, un chat roux pique une bouchée de cheesecake et la lui donne. S'y ajoutent une photo de Mickey, chat tigré gris-brun au plastron blanc, et une de Solange, chat blanc à calotte tigrée.",
-     "en": "A screen recording of a video posted on Instagram by a third party: 864 × 1920, 25 fps, 10.98 s, locked-off camera, no cuts. Two cats sit behind a black lacquered table, in front of a bench and wood-panelled walls lit in orange: on the left, a white cat holds a fork; on the right, a ginger cat spears a bite of cheesecake and hands it over. Added to this: one photo of Mickey, a grey-brown tabby with a white chest, and one of Solange, a white cat with a tabby cap."
+     "fr": "Un enregistrement d'écran d'une vidéo publiée sur Instagram par un tiers : 864 × 1920, 25 images/s, 10,98 s, caméra fixe, sans coupe. Deux chats sont assis derrière une table laquée noire, devant une banquette et des murs boisés éclairés en orange : à gauche, un chat blanc tient une fourchette ; à droite, un chat roux pique une bouchée de cheesecake et la lui donne. S'y ajoutent une photo de Mickey, chat tigré gris-brun au plastron blanc, et une de sa partenaire, chat blanc à calotte tigrée.",
+     "en": "A screen recording of a video posted on Instagram by a third party: 864 × 1920, 25 fps, 10.98 s, locked-off camera, no cuts. Two cats sit behind a black lacquered table, in front of a bench and wood-panelled walls lit in orange: on the left, a white cat holds a fork; on the right, a ginger cat spears a bite of cheesecake and hands it over. Added to this: one photo of Mickey, a grey-brown tabby with a white chest, and one of his partner, a white cat with a tabby cap."
     },
     "methode": {
      "intro": {
@@ -5307,8 +5307,8 @@ window.REALISATIONS = {
         "en": "Copy the motion, not the pixels"
        },
        "texte": {
-        "fr": "La vidéo d'origine ne sert que de « pilote » : elle donne au modèle les gestes, le rythme et la place de chaque chat. L'apparence vient d'une vraie photo de Mickey et d'une de Solange. SCAIL-2 lit directement les images de la pilote, sans squelette intermédiaire, et redessine le chat demandé dans la même pose. Comme un acteur doublure qui refait les gestes d'un autre, le chat généré reprend le mouvement mais pas l'apparence : aucun pixel des chats d'origine ne reste dans la vidéo finale.",
-        "en": "The original clip only serves as the 'driving video': it gives the model each cat's movements, rhythm and position. The appearance comes from a real photo of Mickey and one of Solange. SCAIL-2 reads the driving frames directly, with no intermediate skeleton, and redraws the requested cat in the same pose. Like a stand-in actor repeating someone else's moves, the generated cat takes over the motion but not the appearance: no pixel of the original cats remains in the final video."
+        "fr": "La vidéo d'origine ne sert que de « pilote » : elle donne au modèle les gestes, le rythme et la place de chaque chat. L'apparence vient d'une vraie photo de Mickey et d'une de sa partenaire. SCAIL-2 lit directement les images de la pilote, sans squelette intermédiaire, et redessine le chat demandé dans la même pose. Comme un acteur doublure qui refait les gestes d'un autre, le chat généré reprend le mouvement mais pas l'apparence : aucun pixel des chats d'origine ne reste dans la vidéo finale.",
+        "en": "The original clip only serves as the 'driving video': it gives the model each cat's movements, rhythm and position. The appearance comes from a real photo of Mickey and one of his partner. SCAIL-2 reads the driving frames directly, with no intermediate skeleton, and redraws the requested cat in the same pose. Like a stand-in actor repeating someone else's moves, the generated cat takes over the motion but not the appearance: no pixel of the original cats remains in the final video."
        }
       },
       {
@@ -5337,8 +5337,8 @@ window.REALISATIONS = {
         "en": "One cat at a time, in its own frame"
        },
        "texte": {
-        "fr": "Les deux chats sont générés l'un après l'autre, chacun dans un cadre fixe découpé autour de lui. Dans la pilote de Solange, Mickey est retiré et le chat roux passé en gris clair, pour que le modèle ne mélange pas les pelages. Le texte de Solange ne parle plus d'un autre chat tigré, et sa photo est réduite au buste : sans cela, elle prenait des rayures et se couchait. Deux passes séparées doublent le calcul, mais les identités ne se contaminent plus.",
-        "en": "The two cats are generated one after the other, each inside a fixed frame cut around it. In Solange's driving video, Mickey is removed and the ginger cat turned light grey, so that the model does not mix the coats. Solange's prompt no longer mentions another tabby cat, and her photo is cropped to head and chest: without this, she took on stripes and lay down. Two separate passes double the computation, but the identities no longer contaminate each other."
+        "fr": "Les deux chats sont générés l'un après l'autre, chacun dans un cadre fixe découpé autour de lui. Dans la pilote de sa partenaire, Mickey est retiré et le chat roux passé en gris clair, pour que le modèle ne mélange pas les pelages. Le texte de la partenaire ne parle plus d'un autre chat tigré, et sa photo est réduite au buste : sans cela, elle prenait des rayures et se couchait. Deux passes séparées doublent le calcul, mais les identités ne se contaminent plus.",
+        "en": "The two cats are generated one after the other, each inside a fixed frame cut around it. In his partner's driving video, Mickey is removed and the ginger cat turned light grey, so that the model does not mix the coats. The partner's prompt no longer mentions another tabby cat, and her photo is cropped to head and chest: without this, she took on stripes and lay down. Two separate passes double the computation, but the identities no longer contaminate each other."
        }
       },
       {
@@ -5414,8 +5414,8 @@ window.REALISATIONS = {
              "en": "Photos of the two cats"
             },
             "detail": {
-             "fr": "une photo de Mickey, une de Solange",
-             "en": "one photo of Mickey, one of Solange"
+             "fr": "une photo de Mickey, une de sa partenaire",
+             "en": "one photo of Mickey, one of his partner"
             },
             "ou": {
              "fr": "Disque",
@@ -5573,8 +5573,8 @@ window.REALISATIONS = {
            },
            {
             "nom": {
-             "fr": "Pilote de Solange",
-             "en": "Solange's driving video"
+             "fr": "Pilote de la partenaire",
+             "en": "The partner's driving video"
             },
             "detail": {
              "fr": "sans Mickey, chat roux passé en gris clair",
@@ -5996,8 +5996,8 @@ window.REALISATIONS = {
         "en": "Memory: a model far larger than the graphics card"
        },
        "legende": {
-        "fr": "Mesures relevées dans le journal de calcul d'une fenêtre (Solange, images 196 à 228). Même compressé, SCAIL-2 occupe environ 10,5 Go, auxquels s'ajoutent l'encodeur de texte et l'encodeur d'image. L'ensemble dépasse les 4 Go de la carte graphique et les 14 Go de mémoire vive : jusqu'à 5,7 Go débordent sur le disque, et chaque pas de calcul dure environ 86 s.",
-        "en": "Figures taken from the computation log of one window (Solange, frames 196 to 228). Even compressed, SCAIL-2 takes about 10.5 GB, plus the text encoder and the image encoder. Together they exceed the 4 GB of the graphics card and the 14 GB of RAM: up to 5.7 GB spill over to disk, and each step takes about 86 s."
+        "fr": "Mesures relevées dans le journal de calcul d'une fenêtre (la partenaire, images 196 à 228). Même compressé, SCAIL-2 occupe environ 10,5 Go, auxquels s'ajoutent l'encodeur de texte et l'encodeur d'image. L'ensemble dépasse les 4 Go de la carte graphique et les 14 Go de mémoire vive : jusqu'à 5,7 Go débordent sur le disque, et chaque pas de calcul dure environ 86 s.",
+        "en": "Figures taken from the computation log of one window (the partner, frames 196 to 228). Even compressed, SCAIL-2 takes about 10.5 GB, plus the text encoder and the image encoder. Together they exceed the 4 GB of the graphics card and the 14 GB of RAM: up to 5.7 GB spill over to disk, and each step takes about 86 s."
        },
        "schema": {
         "type": "barres",
@@ -6453,8 +6453,8 @@ window.REALISATIONS = {
          "en": "Earlier background and new plate"
         },
         "legende": {
-         "fr": "Image 140, partie de Solange. À gauche, une image de travail : les chats recollés sur l'ancien décor, où la mousse était peinte dans la forme du cheesecake d'origine et où un bloc gris-blanc restait à la place des icônes effacées. À droite, la même image avec l'assiette générée à part, posée à 640 pixels de large, qui recouvre la zone abîmée. La forme rose sur le poitrail de Solange est dessinée par le modèle vidéo lui-même : sa pilote montre encore la bouchée rose.",
-         "en": "Frame 140, Solange's area. Left, a working image: the cats composited onto the earlier background, where the mousse was painted in the shape of the original cheesecake and a grey-white block remained where the icons had been erased. Right, the same frame with the separately generated plate, placed at 640 pixels wide, covering the damaged area. The pink shape on Solange's chest is drawn by the video model itself: her driving video still shows the pink bite."
+         "fr": "Image 140, partie de la partenaire. À gauche, une image de travail : les chats recollés sur l'ancien décor, où la mousse était peinte dans la forme du cheesecake d'origine et où un bloc gris-blanc restait à la place des icônes effacées. À droite, la même image avec l'assiette générée à part, posée à 640 pixels de large, qui recouvre la zone abîmée. La forme rose sur le poitrail de la partenaire est dessinée par le modèle vidéo lui-même : sa pilote montre encore la bouchée rose.",
+         "en": "Frame 140, the partner's area. Left, a working image: the cats composited onto the earlier background, where the mousse was painted in the shape of the original cheesecake and a grey-white block remained where the icons had been erased. Right, the same frame with the separately generated plate, placed at 640 pixels wide, covering the damaged area. The pink shape on the partner's chest is drawn by the video model itself: her driving video still shows the pink bite."
         },
         "alt": {
          "fr": "Deux images d'un chat blanc : devant une part de gâteau rose terminée par un bloc gris, puis devant une mousse ronde couverte de framboises sur une assiette à liseré doré.",
@@ -6469,8 +6469,8 @@ window.REALISATIONS = {
        "en": "References and driving videos"
       },
       "texte": {
-       "fr": "Mickey vient d'une de ses photos, détourée sur fond noir ; Solange, d'une photo réduite au buste (tête et poitrail), pour garder la pose d'un chat assis derrière une table. Pour chaque chat, une vidéo pilote (celle qui donne le mouvement) est montée sur le nouveau décor, avec la bouchée passée en rose framboise. Dans celle de Solange, Mickey est retiré et le chat roux passé en gris clair, avec des noirs éclaircis, pour que ses pupilles ne deviennent pas des yeux noirs chez Solange.",
-       "en": "Mickey comes from one of his photos, cut out on black; Solange from a photo cropped to head and chest, so that the result keeps the pose of a cat sitting behind a table. For each cat, a driving video (the one that supplies the motion) is built on the new background, with the bite recoloured raspberry pink. In Solange's, Mickey is removed and the ginger cat turned light grey, with lifted blacks, so that its pupils do not become black eyes on Solange."
+       "fr": "Mickey vient d'une de ses photos, détourée sur fond noir ; sa partenaire, d'une photo réduite au buste (tête et poitrail), pour garder la pose d'un chat assis derrière une table. Pour chaque chat, une vidéo pilote (celle qui donne le mouvement) est montée sur le nouveau décor, avec la bouchée passée en rose framboise. Dans celle de sa partenaire, Mickey est retiré et le chat roux passé en gris clair, avec des noirs éclaircis, pour que ses pupilles ne deviennent pas des yeux noirs chez la partenaire.",
+       "en": "Mickey comes from one of his photos, cut out on black; his partner from a photo cropped to head and chest, so that the result keeps the pose of a cat sitting behind a table. For each cat, a driving video (the one that supplies the motion) is built on the new background, with the bite recoloured raspberry pink. In his partner's, Mickey is removed and the ginger cat turned light grey, with lifted blacks, so that its pupils do not become black eyes on the partner."
       },
       "reglages": {
        "fr": "Références en 512 × 896 ; ≈ 2 min pour les 273 images des deux pilotes",
@@ -6524,8 +6524,8 @@ window.REALISATIONS = {
         "genre": "schema",
         "large": true,
         "titre": {
-         "fr": "Passe de Solange : 10 fenêtres pour 273 images",
-         "en": "Solange's pass: 10 windows for 273 frames"
+         "fr": "Passe de la partenaire : 10 fenêtres pour 273 images",
+         "en": "The partner's pass: 10 windows for 273 frames"
         },
         "legende": {
          "fr": "SCAIL-2 ne calcule que 33 images à la fois (environ 1,3 s). Chaque fenêtre partage 5 images avec sa voisine, qui servent d'ancre et évitent les sauts ; la dernière ne compte que 21 images. Les deux fenêtres de l'extrait (images 84 à 144) sont calculées d'abord, les suivantes vers l'avant, les précédentes à rebours. Mickey n'en a que 8 : le chat blanc qu'il remplace sort du champ des images 197 à 238.",
@@ -6597,8 +6597,8 @@ window.REALISATIONS = {
          "en": "Defects in the third clip"
         },
         "legende": {
-         "fr": "Images 84 et 124, partie droite. Le flanc droit de Solange s'arrête net et laisse voir le décor, à l'emplacement de la colonne d'icônes de l'application ; le bout du gâteau est coupé, avec un bloc blanc et un tissu violet, dans la zone abîmée par l'effacement des icônes.",
-         "en": "Frames 84 and 124, right half. Solange's right flank stops abruptly and shows the background, where the app's column of icons used to be; the end of the cake is cut off, with a white block and a purple cloth, in the area damaged by erasing the icons."
+         "fr": "Images 84 et 124, partie droite. Le flanc droit de la partenaire s'arrête net et laisse voir le décor, à l'emplacement de la colonne d'icônes de l'application ; le bout du gâteau est coupé, avec un bloc blanc et un tissu violet, dans la zone abîmée par l'effacement des icônes.",
+         "en": "Frames 84 and 124, right half. The partner's right flank stops abruptly and shows the background, where the app's column of icons used to be; the end of the cake is cut off, with a white block and a purple cloth, in the area damaged by erasing the icons."
         },
         "alt": {
          "fr": "Deux vues d'un chat blanc derrière une part de gâteau rose dont le bout droit est coupé par un bloc blanc.",
@@ -6614,8 +6614,8 @@ window.REALISATIONS = {
          "en": "The same frame in the third clip, the fourth and the final video"
         },
         "legende": {
-         "fr": "Image 86, partie droite. À gauche, le troisième extrait : flanc droit de Solange coupé net là où se trouvaient les icônes, moustaches presque absentes, bout du gâteau coupé avec un bloc blanc. Au centre, le quatrième extrait, avec les mêmes chats générés : nouvelle assiette, flanc entier, moustaches visibles. À droite, la vidéo finale, dont le recollage est refait.",
-         "en": "Frame 86, right half. Left, the third clip: Solange's right flank cut off where the icons used to be, whiskers almost missing, end of the cake cut off with a white block. Centre, the fourth clip, with the same generated cats: new plate, whole flank, visible whiskers. Right, the final video, whose compositing is redone."
+         "fr": "Image 86, partie droite. À gauche, le troisième extrait : flanc droit de la partenaire coupé net là où se trouvaient les icônes, moustaches presque absentes, bout du gâteau coupé avec un bloc blanc. Au centre, le quatrième extrait, avec les mêmes chats générés : nouvelle assiette, flanc entier, moustaches visibles. À droite, la vidéo finale, dont le recollage est refait.",
+         "en": "Frame 86, right half. Left, the third clip: the partner's right flank cut off where the icons used to be, whiskers almost missing, end of the cake cut off with a white block. Centre, the fourth clip, with the same generated cats: new plate, whole flank, visible whiskers. Right, the final video, whose compositing is redone."
         },
         "alt": {
          "fr": "Trois vues d'un chat blanc derrière un dessert : une part de gâteau rose coupée, puis deux fois une mousse ronde couverte de framboises.",
@@ -6668,8 +6668,8 @@ window.REALISATIONS = {
          "en": "Masking: settings of the first version and the final one"
         },
         "legende": {
-         "fr": "Dans la première version complète, les points « pas le chat », qui indiquent à SAM 2.1 où le chat n'est pas, étaient tirés à 10-20 pixels du chat d'origine, le premier juste au-dessus de sa tête, là où pointent les oreilles plus hautes de Mickey et de Solange ; le détourage était limité à 40 pixels autour du chat d'origine. La version finale éloigne les points à 60-80 pixels et double cette marge.",
-         "en": "In the first full version, the 'not the cat' points, which tell SAM 2.1 where the cat is not, were placed 10–20 pixels from the original cat, the first one just above its head, where Mickey's and Solange's taller ears stick up; the mask was limited to 40 pixels around the original cat. The final version moves the points out to 60–80 pixels and doubles that margin."
+         "fr": "Dans la première version complète, les points « pas le chat », qui indiquent à SAM 2.1 où le chat n'est pas, étaient tirés à 10-20 pixels du chat d'origine, le premier juste au-dessus de sa tête, là où pointent les oreilles plus hautes de Mickey et de sa partenaire ; le détourage était limité à 40 pixels autour du chat d'origine. La version finale éloigne les points à 60-80 pixels et double cette marge.",
+         "en": "In the first full version, the 'not the cat' points, which tell SAM 2.1 where the cat is not, were placed 10–20 pixels from the original cat, the first one just above its head, where Mickey's and his partner's taller ears stick up; the mask was limited to 40 pixels around the original cat. The final version moves the points out to 60–80 pixels and doubles that margin."
         },
         "schema": {
          "type": "barres",
@@ -6792,8 +6792,8 @@ window.REALISATIONS = {
          "en": "Three fixes in the final version"
         },
         "legende": {
-         "fr": "Trois défauts de la première version complète (v1) et leur correction dans la version finale (v2), à partir des mêmes images générées. En haut à gauche, le haut de l'oreille de Solange perdu par le détourage, dont il ne reste qu'un liseré blanc (image 200) ; en haut à droite, oreille de Mickey coupée à la fin (image 264) ; en bas, pointe de l'oreille de Mickey tranchée (image 164). Dans la version finale, le détourage est élargi, guidé par des points « pas le chat » plus éloignés, lissé dans le temps et, à la fin, calculé d'après Mickey lui-même. La tache grise floue contre le ventre de Mickey est un défaut restant dessiné par le modèle.",
-         "en": "Three defects of the first full version (v1) and their fix in the final version (v2), from the same generated frames. Top left, the upper part of Solange's ear lost by the mask, leaving only a white outline (frame 200); top right, Mickey's ear clipped at the end (frame 264); bottom, tip of Mickey's ear sliced off (frame 164). In the final version, the mask is wider, guided by 'not the cat' points placed further away, smoothed over time and, at the end, computed from Mickey himself. The blurry grey patch against Mickey's belly is a remaining defect drawn by the model."
+         "fr": "Trois défauts de la première version complète (v1) et leur correction dans la version finale (v2), à partir des mêmes images générées. En haut à gauche, le haut de l'oreille de la partenaire perdu par le détourage, dont il ne reste qu'un liseré blanc (image 200) ; en haut à droite, oreille de Mickey coupée à la fin (image 264) ; en bas, pointe de l'oreille de Mickey tranchée (image 164). Dans la version finale, le détourage est élargi, guidé par des points « pas le chat » plus éloignés, lissé dans le temps et, à la fin, calculé d'après Mickey lui-même. La tache grise floue contre le ventre de Mickey est un défaut restant dessiné par le modèle.",
+         "en": "Three defects of the first full version (v1) and their fix in the final version (v2), from the same generated frames. Top left, the upper part of the partner's ear lost by the mask, leaving only a white outline (frame 200); top right, Mickey's ear clipped at the end (frame 264); bottom, tip of Mickey's ear sliced off (frame 164). In the final version, the mask is wider, guided by 'not the cat' points placed further away, smoothed over time and, at the end, computed from Mickey himself. The blurry grey patch against Mickey's belly is a remaining defect drawn by the model."
         },
         "alt": {
          "fr": "Trois paires d'images marquées v1 et v2 : oreille blanche réduite à un liseré puis entière, chat tigré à l'oreille coupée puis entière, gros plan d'un chat tigré à l'oreille tranchée puis complète.",
@@ -6813,8 +6813,8 @@ window.REALISATIONS = {
        "en": "The final video in six frames"
       },
       "legende": {
-       "fr": "Six images de la vidéo finale (numéro de l'image en haut à gauche, de 0 à 272). Au début (30), chaque chat tient sa fourchette ; Mickey, à gauche, reçoit ensuite la bouchée que Solange lui tend (100 et 120), la savoure (160), sort du champ comme le chat blanc d'origine (200), puis revient en gros plan (264). Seuls les deux chats sont générés : le décor reste identique d'une image à l'autre. À l'image 264, la fourchette garnie de Solange, qu'aucune patte ne tient, est un défaut restant dessiné par le modèle.",
-       "en": "Six frames from the final video (frame number top left, from 0 to 272). At the start (30), each cat holds a fork; Mickey, on the left, then takes the bite Solange holds out to him (100 and 120), savours it (160), leaves the frame like the original white cat (200), then comes back in close-up (264). Only the two cats are generated: the background is identical from one frame to the next. In frame 264, Solange's loaded fork, held by no paw, is a remaining defect drawn by the model."
+       "fr": "Six images de la vidéo finale (numéro de l'image en haut à gauche, de 0 à 272). Au début (30), chaque chat tient sa fourchette ; Mickey, à gauche, reçoit ensuite la bouchée que sa partenaire lui tend (100 et 120), la savoure (160), sort du champ comme le chat blanc d'origine (200), puis revient en gros plan (264). Seuls les deux chats sont générés : le décor reste identique d'une image à l'autre. À l'image 264, la fourchette garnie de la partenaire, qu'aucune patte ne tient, est un défaut restant dessiné par le modèle.",
+       "en": "Six frames from the final video (frame number top left, from 0 to 272). At the start (30), each cat holds a fork; Mickey, on the left, then takes the bite his partner holds out to him (100 and 120), savours it (160), leaves the frame like the original white cat (200), then comes back in close-up (264). Only the two cats are generated: the background is identical from one frame to the next. In frame 264, the partner's loaded fork, held by no paw, is a remaining defect drawn by the model."
       },
       "alt": {
        "fr": "Six images d'une vidéo : un chat tigré et un chat blanc attablés devant une mousse aux framboises, dans un restaurant aux néons roses.",
@@ -6845,8 +6845,8 @@ window.REALISATIONS = {
           "en": "Request"
          },
          "quoi": {
-          "fr": "Mickey et Solange à la place des deux chats, mousse aux framboises, décor futuriste",
-          "en": "Mickey and Solange in place of the two cats, raspberry mousse, futuristic setting"
+          "fr": "Mickey et sa partenaire à la place des deux chats, mousse aux framboises, décor futuriste",
+          "en": "Mickey and his partner in place of the two cats, raspberry mousse, futuristic setting"
          }
         },
         {
@@ -6865,8 +6865,8 @@ window.REALISATIONS = {
           "en": "Clip 1"
          },
          "quoi": {
-          "fr": "Solange prend des rayures tigrées et se couche",
-          "en": "Solange takes on tabby stripes and lies down"
+          "fr": "La partenaire prend des rayures tigrées et se couche",
+          "en": "The partner takes on tabby stripes and lies down"
          },
          "genre": "alerte"
         },
@@ -6876,8 +6876,8 @@ window.REALISATIONS = {
           "en": "Clip 2"
          },
          "quoi": {
-          "fr": "Yeux et truffe noirs chez Solange, morceau rose sur la fourchette de Mickey",
-          "en": "Black eyes and nose on Solange, pink piece on Mickey's fork"
+          "fr": "Yeux et truffe noirs chez la partenaire, morceau rose sur la fourchette de Mickey",
+          "en": "Black eyes and nose on the partner, pink piece on Mickey's fork"
          },
          "genre": "alerte"
         },
@@ -6887,8 +6887,8 @@ window.REALISATIONS = {
           "en": "Clip 3"
          },
          "quoi": {
-          "fr": "Flanc de Solange transparent, bout du gâteau coupé",
-          "en": "Solange's flank see-through, end of the cake cut off"
+          "fr": "Flanc de la partenaire transparent, bout du gâteau coupé",
+          "en": "The partner's flank see-through, end of the cake cut off"
          },
          "genre": "alerte"
         },
@@ -6918,8 +6918,8 @@ window.REALISATIONS = {
           "en": "Version 1"
          },
          "quoi": {
-          "fr": "Deux fourchettes pour Mickey, oreilles coupées, trous chez Solange",
-          "en": "Two forks for Mickey, clipped ears, holes in Solange"
+          "fr": "Deux fourchettes pour Mickey, oreilles coupées, trous chez sa partenaire",
+          "en": "Two forks for Mickey, clipped ears, holes in his partner"
          },
          "genre": "alerte"
         },
@@ -6961,18 +6961,18 @@ window.REALISATIONS = {
      },
      {
       "p": {
-       "fr": "Premier extrait : Solange prenait des rayures tigrées et se couchait, patte levée.",
-       "en": "First clip: Solange took on tabby stripes and lay down with a raised paw."
+       "fr": "Premier extrait : la partenaire prenait des rayures tigrées et se couchait, patte levée.",
+       "en": "First clip: the partner took on tabby stripes and lay down with a raised paw."
       },
       "r": {
-       "fr": "Texte sans mention de l'autre chat tigré, référence réduite au buste, pilote de Solange sans Mickey.",
-       "en": "Prompt no longer mentions the other tabby cat, reference cropped to head and chest, Solange's driving video without Mickey."
+       "fr": "Texte sans mention de l'autre chat tigré, référence réduite au buste, pilote de la partenaire sans Mickey.",
+       "en": "Prompt no longer mentions the other tabby cat, reference cropped to head and chest, the partner's driving video without Mickey."
       }
      },
      {
       "p": {
-       "fr": "Deuxième extrait : yeux et truffe noirs chez Solange, morceau rose ajouté sur la fourchette de Mickey.",
-       "en": "Second clip: black eyes and nose on Solange, a pink piece added on Mickey's fork."
+       "fr": "Deuxième extrait : yeux et truffe noirs chez la partenaire, morceau rose ajouté sur la fourchette de Mickey.",
+       "en": "Second clip: black eyes and nose on the partner, a pink piece added on Mickey's fork."
       },
       "r": {
        "fr": "Gris de la pilote recalculé, noirs éclaircis et plus de relief ; textes décrivant une fourchette « vide », car « holding a fork » faisait dessiner une fourchette même là où il n'y en a pas.",
@@ -6981,8 +6981,8 @@ window.REALISATIONS = {
      },
      {
       "p": {
-       "fr": "Troisième extrait : flanc de Solange transparent et bout du gâteau coupé net, là où se trouvaient les icônes de l'application.",
-       "en": "Third clip: Solange's flank turned see-through and the end of the cake was cut off, where the app icons used to be."
+       "fr": "Troisième extrait : flanc de la partenaire transparent et bout du gâteau coupé net, là où se trouvaient les icônes de l'application.",
+       "en": "Third clip: the partner's flank turned see-through and the end of the cake was cut off, where the app icons used to be."
       },
       "r": {
        "fr": "Assiette et mousse générées à part et posées plus grandes ; le détourage récupère ce qui diffère nettement du fond.",
@@ -7021,8 +7021,8 @@ window.REALISATIONS = {
      },
      {
       "p": {
-       "fr": "Première version complète : deux fourchettes pour Mickey, oreilles coupées, trous transparents chez Solange.",
-       "en": "First full version: two forks for Mickey, clipped ears, see-through holes in Solange."
+       "fr": "Première version complète : deux fourchettes pour Mickey, oreilles coupées, trous transparents chez sa partenaire.",
+       "en": "First full version: two forks for Mickey, clipped ears, see-through holes in his partner."
       },
       "r": {
        "fr": "Plus aucun collage depuis la vidéo d'origine, points « pas le chat » éloignés, détourage élargi et lissé dans le temps ; la version finale est refaite sans nouveau calcul vidéo.",
@@ -7037,8 +7037,8 @@ window.REALISATIONS = {
        "en": "18"
       },
       "k": {
-       "fr": "fenêtres gardées : 8 pour Mickey, 10 pour Solange (de 21 à 33 images)",
-       "en": "windows kept: 8 for Mickey, 10 for Solange (21 to 33 frames each)"
+       "fr": "fenêtres gardées : 8 pour Mickey, 10 pour sa partenaire (de 21 à 33 images)",
+       "en": "windows kept: 8 for Mickey, 10 for his partner (21 to 33 frames each)"
       }
      },
      {
@@ -7113,8 +7113,8 @@ window.REALISATIONS = {
      }
     ],
     "resultat": {
-     "fr": "La vidéo finale dure 10,9 s, en 1080 × 1890. Les trois défauts relevés sur la première version complète sont corrigés partout : une seule fourchette pour Mickey, oreilles entières, plus de trous chez Solange. Restent des défauts dessinés par le modèle lui-même : une bouchée rose et une fourchette sans patte près de Solange (images 136 à 160 et 262 à 272), une fourchette rendue comme un bloc blanc (images 8 à 13), un tube néon cassé près d'une oreille de Solange et une tache grise floue sur le ventre de Mickey à la fin. Mickey est absent des images 189 à 239, comme le chat blanc d'origine qui sort du champ. Le correctif de fond, une pilote de Solange sans bouchée puis un nouveau calcul de ses fenêtres, n'a pas été fait.",
-     "en": "The final video lasts 10.9 s, at 1080 × 1890. The three defects found in the first full version are fixed throughout: a single fork for Mickey, intact ears, no more holes in Solange. Some defects drawn by the model itself remain: a pink bite and a fork without a paw near Solange (frames 136–160 and 262–272), a fork rendered as a white block (frames 8–13), a broken neon tube near one of Solange's ears and a blurry grey patch on Mickey's belly at the end. Mickey is absent from frames 189 to 239, like the original white cat, who leaves the frame. The underlying fix, a driving video for Solange without the bite followed by a new render of her windows, was not carried out."
+     "fr": "La vidéo finale dure 10,9 s, en 1080 × 1890. Les trois défauts relevés sur la première version complète sont corrigés partout : une seule fourchette pour Mickey, oreilles entières, plus de trous chez sa partenaire. Restent des défauts dessinés par le modèle lui-même : une bouchée rose et une fourchette sans patte près de la partenaire (images 136 à 160 et 262 à 272), une fourchette rendue comme un bloc blanc (images 8 à 13), un tube néon cassé près d'une oreille de la partenaire et une tache grise floue sur le ventre de Mickey à la fin. Mickey est absent des images 189 à 239, comme le chat blanc d'origine qui sort du champ. Le correctif de fond, une pilote de la partenaire sans bouchée puis un nouveau calcul de ses fenêtres, n'a pas été fait.",
+     "en": "The final video lasts 10.9 s, at 1080 × 1890. The three defects found in the first full version are fixed throughout: a single fork for Mickey, intact ears, no more holes in his partner. Some defects drawn by the model itself remain: a pink bite and a fork without a paw near the partner (frames 136–160 and 262–272), a fork rendered as a white block (frames 8–13), a broken neon tube near one of the partner's ears and a blurry grey patch on Mickey's belly at the end. Mickey is absent from frames 189 to 239, like the original white cat, who leaves the frame. The underlying fix, a driving video for the partner without the bite followed by a new render of her windows, was not carried out."
     },
     "outils": [
      "SCAIL-2 14B",
@@ -7279,8 +7279,8 @@ window.REALISATIONS = {
       "lieu": "arXiv:2606.10804",
       "lien": "https://arxiv.org/abs/2606.10804",
       "role": {
-       "fr": "Le modèle vidéo qui redessine Mickey et Solange en suivant les gestes des chats d'origine ; l'article décrit aussi le DPO « Bias-Aware », d'où vient le LoRA DPO utilisé ici.",
-       "en": "The video model that redraws Mickey and Solange following the original cats' movements; the paper also describes Bias-Aware DPO, the source of the DPO LoRA used here."
+       "fr": "Le modèle vidéo qui redessine Mickey et sa partenaire en suivant les gestes des chats d'origine ; l'article décrit aussi le DPO « Bias-Aware », d'où vient le LoRA DPO utilisé ici.",
+       "en": "The video model that redraws Mickey and his partner following the original cats' movements; the paper also describes Bias-Aware DPO, the source of the DPO LoRA used here."
       }
      },
      {
@@ -7491,8 +7491,8 @@ window.REALISATIONS = {
     "en": "The dancing cat"
    },
    "sous_affiche": {
-    "fr": "Premier défi · Mickey et Solange",
-    "en": "First challenge · Mickey and Solange"
+    "fr": "Premier défi · Mickey et sa partenaire",
+    "en": "First challenge · Mickey and his partner"
    },
    "etiquette": {
     "fr": "Vidéo finale · premier défi",
@@ -7512,12 +7512,12 @@ window.REALISATIONS = {
     "en": "≈ 1 h 15 of SCAIL-2 computation, tests included"
    },
    "accroche": {
-    "fr": "Le défi fondateur : le chat Mickey et Solange prennent la place de deux Maine Coons grâce à un grand modèle vidéo, une photo par chat et le mouvement réel de la vidéo d'origine.",
-    "en": "The founding challenge: Mickey the cat and Solange take the place of two Maine Coons thanks to a large video model, one photo per cat and the real movement of the original video."
+    "fr": "Le défi fondateur : le chat Mickey et sa partenaire prennent la place de deux Maine Coons grâce à un grand modèle vidéo, une photo par chat et le mouvement réel de la vidéo d'origine.",
+    "en": "The founding challenge: Mickey the cat and his partner take the place of two Maine Coons thanks to a large video model, one photo per cat and the real movement of the original video."
    },
    "resume": {
-    "fr": "Premier défi de génération vidéo du studio, et celui où a été trouvée la méthode reprise dans les vidéos suivantes. Dans une vidéo de deux Maine Coons, Mickey remplace le chat qui danse sur ses pattes arrière, et Solange celui qui le filme au téléphone. Après cinq pistes écartées, la solution retenue confie la séquence à un seul grand modèle vidéo, SCAIL-2 14B, guidé par le mouvement d'origine et une vraie photo de chaque chat. Les deux chats sont remplacés l'un après l'autre, puis posés dans un salon généré qui reprend la géométrie du couloir d'origine. La danse est prolongée en aller-retour sur 27 s.",
-    "en": "The studio's first video generation challenge, and the one where the method reused in the following videos was found. In a video of two Maine Coons, Mickey replaces the cat dancing on its hind legs, and Solange the one filming it with a phone. After five approaches were set aside, the chosen solution hands the sequence to a single large video model, SCAIL-2 14B, guided by the original movement and a real photo of each cat. The two cats are replaced one after the other, then placed in a generated living room that keeps the geometry of the original hallway. The dance is extended into a forward-backward loop lasting 27 s."
+    "fr": "Premier défi de génération vidéo du studio, et celui où a été trouvée la méthode reprise dans les vidéos suivantes. Dans une vidéo de deux Maine Coons, Mickey remplace le chat qui danse sur ses pattes arrière, et sa partenaire celui qui le filme au téléphone. Après cinq pistes écartées, la solution retenue confie la séquence à un seul grand modèle vidéo, SCAIL-2 14B, guidé par le mouvement d'origine et une vraie photo de chaque chat. Les deux chats sont remplacés l'un après l'autre, puis posés dans un salon généré qui reprend la géométrie du couloir d'origine. La danse est prolongée en aller-retour sur 27 s.",
+    "en": "The studio's first video generation challenge, and the one where the method reused in the following videos was found. In a video of two Maine Coons, Mickey replaces the cat dancing on its hind legs, and his partner the one filming it with a phone. After five approaches were set aside, the chosen solution hands the sequence to a single large video model, SCAIL-2 14B, guided by the original movement and a real photo of each cat. The two cats are replaced one after the other, then placed in a generated living room that keeps the geometry of the original hallway. The dance is extended into a forward-backward loop lasting 27 s."
    },
    "puces": [
     {
@@ -7529,8 +7529,8 @@ window.REALISATIONS = {
      "en": "SCAIL-2 14B, one photo per cat"
     },
     {
-     "fr": "Deux passages : Mickey, puis Solange",
-     "en": "Two passes: Mickey, then Solange"
+     "fr": "Deux passages : Mickey, puis sa partenaire",
+     "en": "Two passes: Mickey, then his partner"
     },
     {
      "fr": "Salon généré à la géométrie du couloir",
@@ -7543,16 +7543,16 @@ window.REALISATIONS = {
    ],
    "fiche": {
     "chapeau": {
-     "fr": "Dans une vidéo issue d'une tendance des réseaux sociaux, un Maine Coon danse debout dans un couloir pendant qu'un second le filme au téléphone. Ici, le chat Mickey prend la place du danseur et Solange celle du chat qui filme. Deux difficultés se posent : un modèle d'IA ne connaît ni Mickey ni Solange, et retoucher une vidéo image par image la fait scintiller. Après cinq pistes écartées, la solution confie toute la séquence à un grand modèle vidéo, SCAIL-2 14B. Il calcule des blocs d'environ 5 s d'un seul coup, à partir du vrai mouvement et d'une vraie photo de chaque chat. Les deux chats sont ensuite posés dans un salon généré. Cette méthode a servi de base aux vidéos suivantes.",
-     "en": "In a video from a social media trend, a Maine Coon dances upright in a hallway while a second one films it with a phone. Here, Mickey the cat takes the dancer's place and Solange takes the place of the cat filming. Two difficulties arise: an AI model knows neither Mickey nor Solange, and editing a video frame by frame makes it flicker. After five approaches were set aside, the solution hands the whole sequence to a large video model, SCAIL-2 14B. It computes blocks of about 5 s in one go, from the real movement and a real photo of each cat. The two cats are then placed in a generated living room. This method became the basis of the following videos."
+     "fr": "Dans une vidéo issue d'une tendance des réseaux sociaux, un Maine Coon danse debout dans un couloir pendant qu'un second le filme au téléphone. Ici, le chat Mickey prend la place du danseur et sa partenaire celle du chat qui filme. Deux difficultés se posent : un modèle d'IA ne connaît ni Mickey ni sa partenaire, et retoucher une vidéo image par image la fait scintiller. Après cinq pistes écartées, la solution confie toute la séquence à un grand modèle vidéo, SCAIL-2 14B. Il calcule des blocs d'environ 5 s d'un seul coup, à partir du vrai mouvement et d'une vraie photo de chaque chat. Les deux chats sont ensuite posés dans un salon généré. Cette méthode a servi de base aux vidéos suivantes.",
+     "en": "In a video from a social media trend, a Maine Coon dances upright in a hallway while a second one films it with a phone. Here, Mickey the cat takes the dancer's place and his partner takes the place of the cat filming. Two difficulties arise: an AI model knows neither Mickey nor his partner, and editing a video frame by frame makes it flicker. After five approaches were set aside, the solution hands the whole sequence to a large video model, SCAIL-2 14B. It computes blocks of about 5 s in one go, from the real movement and a real photo of each cat. The two cats are then placed in a generated living room. This method became the basis of the following videos."
     },
     "demande": {
-     "fr": "Faire danser Mickey à la place du chat danseur et remplacer par Solange le chat qui filme, pour éprouver la génération vidéo sur un vrai mouvement. En cours de route se sont ajoutés : valider d'abord une seule image avant toute vidéo, rallonger la vidéo à environ 25 s en la jouant à l'envers à la suite, prolonger la musique sans la couper, changer de décor pour un salon, puis poser le morceau « Viejo Mundo » à partir de 1 min 20 s du morceau.",
-     "en": "Make Mickey dance in place of the dancing cat and replace the filming cat with Solange, to test video generation on a real movement. Along the way, further requests were added: approve a single frame before any video, extend the video to about 25 s by playing it backwards right after, extend the music without cutting it, change the setting to a living room, then lay the track “Viejo Mundo” starting from 1 min 20 s into the track."
+     "fr": "Faire danser Mickey à la place du chat danseur et remplacer par sa partenaire le chat qui filme, pour éprouver la génération vidéo sur un vrai mouvement. En cours de route se sont ajoutés : valider d'abord une seule image avant toute vidéo, rallonger la vidéo à environ 25 s en la jouant à l'envers à la suite, prolonger la musique sans la couper, changer de décor pour un salon, puis poser le morceau « Viejo Mundo » à partir de 1 min 20 s du morceau.",
+     "en": "Make Mickey dance in place of the dancing cat and replace the filming cat with his partner, to test video generation on a real movement. Along the way, further requests were added: approve a single frame before any video, extend the video to about 25 s by playing it backwards right after, extend the music without cutting it, change the setting to a living room, then lay the track “Viejo Mundo” starting from 1 min 20 s into the track."
     },
     "depart": {
-     "fr": "Une vidéo verticale d'un tiers, en 720 × 1280 à 30 images/s, de 13,9 s, ouverte par un carton de titre. Dans un couloir éclairé en orange, un Maine Coon à poil long danse debout sur ses pattes arrière, tandis qu'un second, assis, le filme avec un téléphone. Des photos des deux chats, dont une seule par chat sert de référence au rendu final. Mickey est un tigré brun à fines rayures noires, au menton, au plastron, au ventre et aux pattes blancs, aux yeux verts. Solange est un chat blanc à calotte tigrée gris-brun entre les oreilles, à la queue sombre rayée. Tous deux ont le poil ras et une silhouette fine : leur corps diffère nettement de celui des Maine Coons.",
-     "en": "A third-party vertical video, 720 × 1280 at 30 fps, 13.9 s long, opening with a title card. In a hallway lit in orange, a long-haired Maine Coon dances upright on its hind legs while a second one, sitting, films it with a phone. Photos of both cats, only one per cat being used as the reference for the final render. Mickey is a brown tabby with thin black stripes, with a white chin, chest, belly and paws, and green eyes. Solange is a white cat with a grey-brown tabby cap between the ears and a dark striped tail. Both are short-haired and slender: their bodies differ clearly from those of the Maine Coons."
+     "fr": "Une vidéo verticale d'un tiers, en 720 × 1280 à 30 images/s, de 13,9 s, ouverte par un carton de titre. Dans un couloir éclairé en orange, un Maine Coon à poil long danse debout sur ses pattes arrière, tandis qu'un second, assis, le filme avec un téléphone. Des photos des deux chats, dont une seule par chat sert de référence au rendu final. Mickey est un tigré brun à fines rayures noires, au menton, au plastron, au ventre et aux pattes blancs, aux yeux verts. Sa partenaire est un chat blanc à calotte tigrée gris-brun entre les oreilles, à la queue sombre rayée. Tous deux ont le poil ras et une silhouette fine : leur corps diffère nettement de celui des Maine Coons.",
+     "en": "A third-party vertical video, 720 × 1280 at 30 fps, 13.9 s long, opening with a title card. In a hallway lit in orange, a long-haired Maine Coon dances upright on its hind legs while a second one, sitting, films it with a phone. Photos of both cats, only one per cat being used as the reference for the final render. Mickey is a brown tabby with thin black stripes, with a white chin, chest, belly and paws, and green eyes. His partner is a white cat with a grey-brown tabby cap between the ears and a dark striped tail. Both are short-haired and slender: their bodies differ clearly from those of the Maine Coons."
     },
     "methode": {
      "intro": {
@@ -7606,8 +7606,8 @@ window.REALISATIONS = {
         "en": "Paste back only the cat, one cat at a time"
        },
        "texte": {
-        "fr": "SCAIL-2 redessine tout le cadre qu'il reçoit, y compris l'autre chat et le couloir. Seule la zone du chat remplacé est recollée sur l'image d'origine, avec un bord adouci : le reste reste la vraie vidéo, qui ne peut pas scintiller. Les deux chats sont traités l'un après l'autre. Solange est calculée sur la vidéo où Mickey est déjà en place. Comme sa queue dépasse la silhouette du Maine Coon, le chat généré est lui aussi détouré, et l'union des deux silhouettes est recollée.",
-        "en": "SCAIL-2 redraws the whole frame it receives, including the other cat and the hallway. Only the replaced cat's area is pasted back onto the original frame, with a feathered edge: everything else remains the real video, which cannot flicker. The two cats are handled one after the other. Solange is computed on the video where Mickey is already in place. Since her tail extends beyond the Maine Coon's silhouette, the generated cat is cut out as well, and the union of the two silhouettes is pasted back."
+        "fr": "SCAIL-2 redessine tout le cadre qu'il reçoit, y compris l'autre chat et le couloir. Seule la zone du chat remplacé est recollée sur l'image d'origine, avec un bord adouci : le reste reste la vraie vidéo, qui ne peut pas scintiller. Les deux chats sont traités l'un après l'autre. La partenaire est calculée sur la vidéo où Mickey est déjà en place. Comme sa queue dépasse la silhouette du Maine Coon, le chat généré est lui aussi détouré, et l'union des deux silhouettes est recollée.",
+        "en": "SCAIL-2 redraws the whole frame it receives, including the other cat and the hallway. Only the replaced cat's area is pasted back onto the original frame, with a feathered edge: everything else remains the real video, which cannot flicker. The two cats are handled one after the other. The partner is computed on the video where Mickey is already in place. Since her tail extends beyond the Maine Coon's silhouette, the generated cat is cut out as well, and the union of the two silhouettes is pasted back."
        }
       },
       {
@@ -7640,8 +7640,8 @@ window.REALISATIONS = {
         "en": "Read from top to bottom: from the source video to the final video. Each block is a separate program that loads at most one model and then exits; the note at the bottom of each block says where the computation runs. The two cats are replaced in two successive passes, and each result is checked before moving on."
        },
        "alt": {
-        "fr": "Schéma en six couches : données de départ, préparation, passage de Mickey, passage de Solange, décor et montage, vidéo finale.",
-        "en": "Six-layer diagram: starting data, preparation, Mickey's pass, Solange's pass, setting and editing, final video."
+        "fr": "Schéma en six couches : données de départ, préparation, passage de Mickey, passage de sa partenaire, décor et montage, vidéo finale.",
+        "en": "Six-layer diagram: starting data, preparation, Mickey's pass, his partner's pass, setting and editing, final video."
        },
        "schema": {
         "type": "archi",
@@ -7688,8 +7688,8 @@ window.REALISATIONS = {
            },
            {
             "nom": {
-             "fr": "Photo de Solange",
-             "en": "Photo of Solange"
+             "fr": "Photo de la partenaire",
+             "en": "Photo of the partner"
             },
             "detail": {
              "fr": "une seule photo, préparée de la même façon",
@@ -7834,8 +7834,8 @@ window.REALISATIONS = {
          },
          {
           "titre": {
-           "fr": "4. Passage 2 : Solange",
-           "en": "4. Pass 2: Solange"
+           "fr": "4. Passage 2 : la partenaire",
+           "en": "4. Pass 2: the partner"
           },
           "repete": {
            "fr": "3 fenêtres ancrées, sur la vidéo du passage 1",
@@ -8050,8 +8050,8 @@ window.REALISATIONS = {
              "en": "Prompt"
             },
             "detail": {
-             "fr": "décrit le chat à dessiner ; pour Solange, nomme aussi le téléphone",
-             "en": "describes the cat to draw; for Solange, also names the phone"
+             "fr": "décrit le chat à dessiner ; pour la partenaire, nomme aussi le téléphone",
+             "en": "describes the cat to draw; for the partner, also names the phone"
             },
             "genre": "entree"
            },
@@ -8393,8 +8393,8 @@ window.REALISATIONS = {
       {
        "nom": "SCAIL-2 14B",
        "role": {
-        "fr": "Le cœur : redessine le cadre en remplaçant un chat par Mickey ou Solange, d'après la vraie vidéo, le masque et la photo.",
-        "en": "The core: redraws the frame, replacing a cat with Mickey or Solange, from the real video, the mask and the photo."
+        "fr": "Le cœur : redessine le cadre en remplaçant un chat par Mickey ou sa partenaire, d'après la vraie vidéo, le masque et la photo.",
+        "en": "The core: redraws the frame, replacing a cat with Mickey or his partner, from the real video, the mask and the photo."
        },
        "ou": {
         "fr": "Carte 8 Go + mémoire vive, dans ComfyUI",
@@ -8641,8 +8641,8 @@ window.REALISATIONS = {
           },
           {
            "label": {
-            "fr": "SCAIL-2 14B : Solange",
-            "en": "SCAIL-2 14B: Solange"
+            "fr": "SCAIL-2 14B : la partenaire",
+            "en": "SCAIL-2 14B: the partner"
            },
            "detail": {
             "fr": "second passage sur la vidéo où Mickey est en place",
@@ -8795,8 +8795,8 @@ window.REALISATIONS = {
          "en": "Mickey: 3 windows, 525 s + 920 s + 385 s of computation"
         },
         "legende": {
-         "fr": "Découpage du rendu de Mickey : le modèle ne calcule qu'environ 5 s à la fois. Les fenêtres couvrent les images 0 à 80, 76 à 156 et 152 à 216 (81, 81 puis 65 images, de la forme 4n + 1), et chacune commence par les 5 dernières images de la précédente. Solange suit le même découpage (525 s, 553 s puis 383 s).",
-         "en": "How Mickey's render is split: the model only computes about 5 s at a time. The windows cover frames 0 to 80, 76 to 156 and 152 to 216 (81, 81 then 65 frames, of the form 4n + 1), and each starts with the last 5 frames of the previous one. Solange follows the same split (525 s, 553 s then 383 s)."
+         "fr": "Découpage du rendu de Mickey : le modèle ne calcule qu'environ 5 s à la fois. Les fenêtres couvrent les images 0 à 80, 76 à 156 et 152 à 216 (81, 81 puis 65 images, de la forme 4n + 1), et chacune commence par les 5 dernières images de la précédente. Sa partenaire suit le même découpage (525 s, 553 s puis 383 s).",
+         "en": "How Mickey's render is split: the model only computes about 5 s at a time. The windows cover frames 0 to 80, 76 to 156 and 152 to 216 (81, 81 then 65 frames, of the form 4n + 1), and each starts with the last 5 frames of the previous one. His partner follows the same split (525 s, 553 s then 383 s)."
         },
         "alt": {
          "fr": "Trois barres qui se chevauchent sur une ligne de 217 images, avec 5 images d'ancrage à chaque raccord.",
@@ -8857,12 +8857,12 @@ window.REALISATIONS = {
      },
      {
       "nom": {
-       "fr": "Solange en second passage",
-       "en": "Solange in a second pass"
+       "fr": "La partenaire en second passage",
+       "en": "The partner in a second pass"
       },
       "texte": {
-       "fr": "SCAIL-2 repart de la vidéo où Mickey est déjà en place et remplace cette fois le chat qui filme, à partir d'une photo de Solange. Une étape nouvelle détoure aussi le chat généré, pour que sa queue sombre, qui dépasse la silhouette du Maine Coon, ne soit pas coupée. Le texte est corrigé : tête tournée vers le téléphone, dos blanc.",
-       "en": "SCAIL-2 starts again from the video where Mickey is already in place and this time replaces the filming cat, from a photo of Solange. A new stage also cuts out the generated cat, so that her dark tail, which extends beyond the Maine Coon's silhouette, is not clipped. The prompt is corrected: head turned towards the phone, white back."
+       "fr": "SCAIL-2 repart de la vidéo où Mickey est déjà en place et remplace cette fois le chat qui filme, à partir d'une photo de sa partenaire. Une étape nouvelle détoure aussi le chat généré, pour que sa queue sombre, qui dépasse la silhouette du Maine Coon, ne soit pas coupée. Le texte est corrigé : tête tournée vers le téléphone, dos blanc.",
+       "en": "SCAIL-2 starts again from the video where Mickey is already in place and this time replaces the filming cat, from a photo of his partner. A new stage also cuts out the generated cat, so that her dark tail, which extends beyond the Maine Coon's silhouette, is not clipped. The prompt is corrected: head turned towards the phone, white back."
       },
       "reglages": {
        "fr": "3 fenêtres ancrées, relight 1,0 ; complément de détourage par un écart de couleur CIEDE2000 supérieur à 12 (mesure de différence de couleur perçue) ; 525 s + 553 s + 383 s, soit 24 min 21 s de calcul",
@@ -8875,19 +8875,19 @@ window.REALISATIONS = {
       "figures": [
        {
         "genre": "image",
-        "src": "assets/img/realisations/danse/05_solange_second_passage.jpg",
+        "src": "assets/img/realisations/danse/05_partenaire_second_passage.jpg",
         "large": true,
         "titre": {
-         "fr": "Solange après le second passage",
-         "en": "Solange after the second pass"
+         "fr": "La partenaire après le second passage",
+         "en": "The partner after the second pass"
         },
         "legende": {
-         "fr": "Solange dans la vidéo finale (images 48 et 96). À gauche, la queue sombre et rayée, qui dépasse la silhouette du Maine Coon d'origine, reste entière grâce au détourage du chat généré ; une patte, en plein mouvement, y apparaît floue. À droite, le dos est entièrement blanc et la tête tournée vers le téléphone, comme le demande le texte corrigé.",
-         "en": "Solange in the final video (frames 48 and 96). Left: the dark striped tail, which extends beyond the original Maine Coon's silhouette, stays whole thanks to the cut-out of the generated cat; one paw, in full motion, appears blurred. Right: the back is entirely white and the head turned towards the phone, as the corrected prompt asks."
+         "fr": "La partenaire dans la vidéo finale (images 48 et 96). À gauche, la queue sombre et rayée, qui dépasse la silhouette du Maine Coon d'origine, reste entière grâce au détourage du chat généré ; une patte, en plein mouvement, y apparaît floue. À droite, le dos est entièrement blanc et la tête tournée vers le téléphone, comme le demande le texte corrigé.",
+         "en": "The partner in the final video (frames 48 and 96). Left: the dark striped tail, which extends beyond the original Maine Coon's silhouette, stays whole thanks to the cut-out of the generated cat; one paw, in full motion, appears blurred. Right: the back is entirely white and the head turned towards the phone, as the corrected prompt asks."
         },
         "alt": {
-         "fr": "Deux vues de dos de Solange, chat blanc à calotte tigrée, tenant un téléphone entre ses pattes avant ; dans la première, sa queue gris foncé rayée descend jusqu'au sol et une patte en mouvement est floue.",
-         "en": "Two rear views of Solange, a white cat with a tabby cap, holding a phone between her front paws; in the first, her dark grey striped tail reaches the floor and a moving paw is blurred."
+         "fr": "Deux vues de dos de la partenaire, chat blanc à calotte tigrée, tenant un téléphone entre ses pattes avant ; dans la première, sa queue gris foncé rayée descend jusqu'au sol et une patte en mouvement est floue.",
+         "en": "Two rear views of Mickey's partner, a white cat with a tabby cap, holding a phone between her front paws; in the first, her dark grey striped tail reaches the floor and a moving paw is blurred."
         }
        }
       ]
@@ -9116,12 +9116,12 @@ window.REALISATIONS = {
          "en": "The cats placed in the living room"
         },
         "legende": {
-         "fr": "Six images de la vidéo finale, de 0,4 s à 12,4 s : Mickey et Solange générés, posés sur le salon généré avec un détourage fin des poils, un accord de couleur et une ombre de contact ; le téléphone, suivi à part, est gardé avec eux. Les chats conservent une lumière plus chaude que celle du salon.",
-         "en": "Six frames from the final video, from 0.4 s to 12.4 s: the generated Mickey and Solange, placed on the generated living room with fine fur matting, colour matching and a contact shadow; the phone, tracked separately, is kept with them. The cats keep a warmer light than the living room's."
+         "fr": "Six images de la vidéo finale, de 0,4 s à 12,4 s : Mickey et sa partenaire générés, posés sur le salon généré avec un détourage fin des poils, un accord de couleur et une ombre de contact ; le téléphone, suivi à part, est gardé avec eux. Les chats conservent une lumière plus chaude que celle du salon.",
+         "en": "Six frames from the final video, from 0.4 s to 12.4 s: the generated Mickey and his partner, placed on the generated living room with fine fur matting, colour matching and a contact shadow; the phone, tracked separately, is kept with them. The cats keep a warmer light than the living room's."
         },
         "alt": {
-         "fr": "Six vues verticales : Mickey danse debout à gauche pendant que Solange, à droite, le filme avec un téléphone, dans un salon en lumière chaude.",
-         "en": "Six vertical views: Mickey dances upright on the left while Solange, on the right, films him with a phone, in a warmly lit living room."
+         "fr": "Six vues verticales : Mickey danse debout à gauche pendant que sa partenaire, à droite, le filme avec un téléphone, dans un salon en lumière chaude.",
+         "en": "Six vertical views: Mickey dances upright on the left while his partner, on the right, films him with a phone, in a warmly lit living room."
         }
        }
       ]
@@ -9215,8 +9215,8 @@ window.REALISATIONS = {
           "en": "Pass 2"
          },
          "quoi": {
-          "fr": "Solange sur la vidéo où Mickey est en place (24 min 21 s)",
-          "en": "Solange on the video with Mickey in place (24 min 21 s)"
+          "fr": "La partenaire sur la vidéo où Mickey est en place (24 min 21 s)",
+          "en": "The partner on the video with Mickey in place (24 min 21 s)"
          }
         },
         {
@@ -9303,8 +9303,8 @@ window.REALISATIONS = {
      },
      {
       "p": {
-       "fr": "La queue de Solange est coupée, avec une frange grise autour.",
-       "en": "Solange's tail is clipped, with a grey fringe around it."
+       "fr": "La queue de la partenaire est coupée, avec une frange grise autour.",
+       "en": "The partner's tail is clipped, with a grey fringe around it."
       },
       "r": {
        "fr": "Détourer aussi le chat généré et recoller l'union des deux silhouettes, complétée par les pixels qui diffèrent nettement de l'original.",
@@ -9313,12 +9313,12 @@ window.REALISATIONS = {
      },
      {
       "p": {
-       "fr": "Solange regarde la caméra et porte une tache brune sur le dos.",
-       "en": "Solange looks at the camera and has a brown patch on her back."
+       "fr": "La partenaire regarde la caméra et porte une tache brune sur le dos.",
+       "en": "The partner looks at the camera and has a brown patch on her back."
       },
       "r": {
-       "fr": "Texte corrigé : vue de côté, tête tournée vers le téléphone, dos entièrement blanc. La tache venait d'une erreur dans la description écrite de Solange.",
-       "en": "Corrected prompt: side view, head turned towards the phone, entirely white back. The patch came from a mistake in the written description of Solange."
+       "fr": "Texte corrigé : vue de côté, tête tournée vers le téléphone, dos entièrement blanc. La tache venait d'une erreur dans la description écrite de la partenaire.",
+       "en": "Corrected prompt: side view, head turned towards the phone, entirely white back. The patch came from a mistake in the written description of the partner."
       }
      },
      {
@@ -9389,8 +9389,8 @@ window.REALISATIONS = {
        "en": "30 min 30 s + 24 min 21 s"
       },
       "k": {
-       "fr": "de calcul pour Mickey, puis pour Solange",
-       "en": "of computation for Mickey, then for Solange"
+       "fr": "de calcul pour Mickey, puis pour sa partenaire",
+       "en": "of computation for Mickey, then for his partner"
       }
      },
      {
@@ -9425,8 +9425,8 @@ window.REALISATIONS = {
      }
     ],
     "resultat": {
-     "fr": "Une vidéo de 27 s, 13,5 s à l'endroit puis la même danse à l'envers, en 720 × 1280 à 16 images/s : Mickey danse debout dans un salon généré pendant que Solange le filme au téléphone. Le mouvement suit fidèlement la source, sans scintillement, et l'apparence de chaque chat a été validée à l'œil avant de passer à l'étape suivante. Défauts restants : la deuxième fenêtre de calcul (de 4,75 à 9,75 s, puis de nouveau au retour) est un peu plus grise ; les chats gardent la lumière orange du couloir d'origine, plus chaude que celle du salon ; le ventre et le dos de Mickey sont devinés par le modèle à partir d'une seule photo ; la cadence reste à 16 images/s.",
-     "en": "A 27 s video, 13.5 s forwards then the same dance backwards, at 720 × 1280 and 16 fps: Mickey dances upright in a generated living room while Solange films him with a phone. The movement follows the source faithfully, without flicker, and each cat's appearance was approved visually before moving to the next stage. Remaining flaws: the second computation window (from 4.75 to 9.75 s, and again on the way back) is slightly greyer; the cats keep the orange light of the original hallway, warmer than the living room's; Mickey's belly and back are guessed by the model from a single photo; the frame rate stays at 16 fps."
+     "fr": "Une vidéo de 27 s, 13,5 s à l'endroit puis la même danse à l'envers, en 720 × 1280 à 16 images/s : Mickey danse debout dans un salon généré pendant que sa partenaire le filme au téléphone. Le mouvement suit fidèlement la source, sans scintillement, et l'apparence de chaque chat a été validée à l'œil avant de passer à l'étape suivante. Défauts restants : la deuxième fenêtre de calcul (de 4,75 à 9,75 s, puis de nouveau au retour) est un peu plus grise ; les chats gardent la lumière orange du couloir d'origine, plus chaude que celle du salon ; le ventre et le dos de Mickey sont devinés par le modèle à partir d'une seule photo ; la cadence reste à 16 images/s.",
+     "en": "A 27 s video, 13.5 s forwards then the same dance backwards, at 720 × 1280 and 16 fps: Mickey dances upright in a generated living room while his partner films him with a phone. The movement follows the source faithfully, without flicker, and each cat's appearance was approved visually before moving to the next stage. Remaining flaws: the second computation window (from 4.75 to 9.75 s, and again on the way back) is slightly greyer; the cats keep the orange light of the original hallway, warmer than the living room's; Mickey's belly and back are guessed by the model from a single photo; the frame rate stays at 16 fps."
     },
     "outils": [
      "SCAIL-2 14B",
@@ -9696,8 +9696,8 @@ window.REALISATIONS = {
       "lieu": "arXiv:2106.09685",
       "lien": "https://arxiv.org/abs/2106.09685",
       "role": {
-       "fr": "Le principe des LoRA, petits modules ajoutés à un modèle : trois LoRA modifient SCAIL-2 ici (DPO, lightx2v, relight) ; les LoRA d'identité de Mickey et Solange, piste écartée, reposent sur le même principe.",
-       "en": "The LoRA principle, small modules added to a model: three LoRAs modify SCAIL-2 here (DPO, lightx2v, relight); the identity LoRAs of Mickey and Solange, a discarded approach, rely on the same principle."
+       "fr": "Le principe des LoRA, petits modules ajoutés à un modèle : trois LoRA modifient SCAIL-2 ici (DPO, lightx2v, relight) ; les LoRA d'identité de Mickey et sa partenaire, piste écartée, reposent sur le même principe.",
+       "en": "The LoRA principle, small modules added to a model: three LoRAs modify SCAIL-2 here (DPO, lightx2v, relight); the identity LoRAs of Mickey and his partner, a discarded approach, rely on the same principle."
       }
      },
      {
@@ -9773,8 +9773,8 @@ window.REALISATIONS = {
       "lieu": "ICLR 2025 · arXiv:2408.00714",
       "lien": "https://arxiv.org/abs/2408.00714",
       "role": {
-       "fr": "SAM 2.1 large, transformeur à mémoire d'images, détoure chaque chat et le suit sur les 220 images sans en manquer une ; il détoure aussi le chat généré, pour ne pas couper la queue de Solange, et suit le téléphone.",
-       "en": "SAM 2.1 large, a transformer with a memory of past frames, cuts out each cat and tracks it through all 220 frames without missing one; it also cuts out the generated cat, so that Solange's tail is not clipped, and tracks the phone."
+       "fr": "SAM 2.1 large, transformeur à mémoire d'images, détoure chaque chat et le suit sur les 220 images sans en manquer une ; il détoure aussi le chat généré, pour ne pas couper la queue de la partenaire de Mickey, et suit le téléphone.",
+       "en": "SAM 2.1 large, a transformer with a memory of past frames, cuts out each cat and tracks it through all 220 frames without missing one; it also cuts out the generated cat, so that the tail of Mickey's partner is not clipped, and tracks the phone."
       }
      },
      {
@@ -9828,8 +9828,8 @@ window.REALISATIONS = {
       "lieu": "Color Research & Application, 30(1), 21-30",
       "lien": "https://doi.org/10.1002/col.20070",
       "role": {
-       "fr": "Mesure de différence de couleur perçue : les pixels qui s'écartent de plus de 12 de la vidéo d'origine, au contact du chat, complètent la silhouette de Solange et récupèrent sa queue sombre.",
-       "en": "Measure of perceived colour difference: pixels that differ by more than 12 from the original video, in contact with the cat, complete Solange's silhouette and recover her dark tail."
+       "fr": "Mesure de différence de couleur perçue : les pixels qui s'écartent de plus de 12 de la vidéo d'origine, au contact du chat, complètent la silhouette de la partenaire et récupèrent sa queue sombre.",
+       "en": "Measure of perceived colour difference: pixels that differ by more than 12 from the original video, in contact with the cat, complete the silhouette of Mickey's partner and recover her dark tail."
       }
      },
      {
@@ -11880,16 +11880,16 @@ window.REALISATIONS = {
   {
    "id": "pulp",
    "titre": {
-    "fr": "Pulp Fiction : Solange et Mickey à la place de Mia et Vincent",
-    "en": "Pulp Fiction: Solange and Mickey in place of Mia and Vincent"
+    "fr": "Pulp Fiction : Mickey et sa partenaire à la place de Vincent et Mia",
+    "en": "Pulp Fiction: Mickey and his partner in place of Vincent and Mia"
    },
    "titre_affiche": {
     "fr": "Pulp Fiction",
     "en": "Pulp Fiction"
    },
    "sous_affiche": {
-    "fr": "Solange et Mickey · deux danseurs · premier plan",
-    "en": "Solange and Mickey · two dancers · first shot"
+    "fr": "Mickey et sa partenaire · deux danseurs · premier plan",
+    "en": "Mickey and his partner · two dancers · first shot"
    },
    "etiquette": {
     "fr": "Vidéo · premier plan de la danse",
@@ -11909,12 +11909,12 @@ window.REALISATIONS = {
     "en": "156 to 204 s of rendering per 33-frame segment"
    },
    "accroche": {
-    "fr": "Solange et Mickey reprennent la danse de « Pulp Fiction » : deux danseurs, de très longs plans et une caméra qui tourne autour d'eux.",
-    "en": "Solange and Mickey take over the “Pulp Fiction” dance: two dancers, very long takes and a camera circling around them."
+    "fr": "Mickey et sa partenaire reprennent la danse de « Pulp Fiction » : deux danseurs, de très longs plans et une caméra qui tourne autour d'eux.",
+    "en": "Mickey and his partner take over the “Pulp Fiction” dance: two dancers, very long takes and a camera circling around them."
    },
    "resume": {
-    "fr": "Le défi : reprendre 73 s de la danse du film « Pulp Fiction », Solange à la place de Mia et Mickey à la place de Vincent. Il est bien plus difficile que le Thriller : deux personnages à suivre sans jamais les échanger quand ils se croisent, cinq plans-séquences très longs et une caméra qui tourne autour d'eux. Un suivi dédié aux deux danseurs, un cadre qui accompagne chacun d'eux segment après segment, et des relances régulières contre la dérive ont été mis au point. Mais le modèle recopiait encore costumes, mains et bras humains depuis la vidéo d'origine. Le défi s'est arrêté après la troisième version, seules les 20 premières secondes étant jugées correctes. La vidéo présentée en garde le début : le premier plan-séquence de la danse, soit 26 s.",
-    "en": "The brief: recreate 73 s of the dance from the film “Pulp Fiction”, with Solange in place of Mia and Mickey in place of Vincent. It is much harder than Thriller: two characters to follow without ever swapping them when they cross, five very long takes and a camera circling around them. A tracker dedicated to the two dancers, a frame window that follows each of them segment after segment, and regular restarts against drift were developed. But the model still copied costumes, hands and human arms from the original video. The challenge stopped after the third version, with only the first 20 seconds judged acceptable. The video shown keeps its beginning: the first long take of the dance, 26 s in all."
+    "fr": "Le défi : reprendre 73 s de la danse du film « Pulp Fiction », Mickey à la place de Vincent et sa partenaire à la place de Mia. Il est bien plus difficile que le Thriller : deux personnages à suivre sans jamais les échanger quand ils se croisent, cinq plans-séquences très longs et une caméra qui tourne autour d'eux. Un suivi dédié aux deux danseurs, un cadre qui accompagne chacun d'eux segment après segment, et des relances régulières contre la dérive ont été mis au point. Mais le modèle recopiait encore costumes, mains et bras humains depuis la vidéo d'origine. Le défi s'est arrêté après la troisième version, seules les 20 premières secondes étant jugées correctes. La vidéo présentée en garde le début : le premier plan-séquence de la danse, soit 26 s.",
+    "en": "The brief: recreate 73 s of the dance from the film “Pulp Fiction”, with Mickey in place of Vincent and his partner in place of Mia. It is much harder than Thriller: two characters to follow without ever swapping them when they cross, five very long takes and a camera circling around them. A tracker dedicated to the two dancers, a frame window that follows each of them segment after segment, and regular restarts against drift were developed. But the model still copied costumes, hands and human arms from the original video. The challenge stopped after the third version, with only the first 20 seconds judged acceptable. The video shown keeps its beginning: the first long take of the dance, 26 s in all."
    },
    "puces": [
     {
@@ -11930,8 +11930,8 @@ window.REALISATIONS = {
      "en": "80 segments chained through a 5-frame anchor"
     },
     {
-     "fr": "Recollage en deux passes : Solange, puis Mickey",
-     "en": "Two-pass compositing: Solange, then Mickey"
+     "fr": "Recollage en deux passes : la partenaire, puis Mickey",
+     "en": "Two-pass compositing: the partner, then Mickey"
     },
     {
      "fr": "Défi non abouti : costumes et bras humains recopiés après 20 s",
@@ -11944,16 +11944,16 @@ window.REALISATIONS = {
    ],
    "fiche": {
     "chapeau": {
-     "fr": "Ce défi remplace les deux danseurs de la scène de « Pulp Fiction » par deux chats, Solange et Mickey. Après le Thriller, où un seul chanteur devait changer d'apparence, la difficulté change d'échelle. Il faut suivre deux personnes qui se croisent sans cesse, sans jamais les confondre. Les plans durent jusqu'à 27 secondes, alors que le rendu avance par segments d'environ 2 secondes. Et la caméra tourne autour du couple. La méthode suit les deux danseurs ensemble, découpe chaque plan en segments enchaînés, recalcule le cadre à chaque segment, puis recolle les deux chats l'un après l'autre. Le défi complet n'a pas abouti, mais il a établi plusieurs règles de travail ; la vidéo présentée en garde le premier plan-séquence.",
-     "en": "This challenge replaces the two dancers of the “Pulp Fiction” scene with two cats, Solange and Mickey. After Thriller, where a single singer had to change appearance, the difficulty changes scale. Two people who keep crossing paths must be followed without ever being confused. Shots last up to 27 seconds, while rendering proceeds in segments of about 2 seconds. And the camera circles around the couple. The method tracks both dancers together, splits each shot into chained segments, recomputes the frame window for each segment, then composites the two cats one after the other. The full challenge did not succeed, but it established several working rules; the video shown keeps its first long take."
+     "fr": "Ce défi remplace les deux danseurs de la scène de « Pulp Fiction » par deux chats, Mickey et sa partenaire. Après le Thriller, où un seul chanteur devait changer d'apparence, la difficulté change d'échelle. Il faut suivre deux personnes qui se croisent sans cesse, sans jamais les confondre. Les plans durent jusqu'à 27 secondes, alors que le rendu avance par segments d'environ 2 secondes. Et la caméra tourne autour du couple. La méthode suit les deux danseurs ensemble, découpe chaque plan en segments enchaînés, recalcule le cadre à chaque segment, puis recolle les deux chats l'un après l'autre. Le défi complet n'a pas abouti, mais il a établi plusieurs règles de travail ; la vidéo présentée en garde le premier plan-séquence.",
+     "en": "This challenge replaces the two dancers of the “Pulp Fiction” scene with two cats, Mickey and his partner. After Thriller, where a single singer had to change appearance, the difficulty changes scale. Two people who keep crossing paths must be followed without ever being confused. Shots last up to 27 seconds, while rendering proceeds in segments of about 2 seconds. And the camera circles around the couple. The method tracks both dancers together, splits each shot into chained segments, recomputes the frame window for each segment, then composites the two cats one after the other. The full challenge did not succeed, but it established several working rules; the video shown keeps its first long take."
     },
     "demande": {
-     "fr": "Julien demande de reprendre une vidéo de la scène de danse, de 1 min 27 s à 2 min 40 s, et de remplacer Mia par Solange et Vincent par Mickey, ses deux chats. Consignes ajoutées en cours de route : Solange comme dans la première vidéo de danse, une queue entière, des pattes et non des mains.",
-     "en": "Julien asks to take a video of the dance scene, from 1 min 27 s to 2 min 40 s, and to replace Mia with Solange and Vincent with Mickey, his two cats. Instructions added along the way: Solange as in the first dance video, a complete tail, paws and not hands."
+     "fr": "Julien demande de reprendre une vidéo de la scène de danse, de 1 min 27 s à 2 min 40 s, et de remplacer Mia par la partenaire de Mickey et Vincent par Mickey, ses deux chats. Consignes ajoutées en cours de route : la partenaire comme dans la première vidéo de danse, une queue entière, des pattes et non des mains.",
+     "en": "Julien asks to take a video of the dance scene, from 1 min 27 s to 2 min 40 s, and to replace Mia with Mickey's partner and Vincent with Mickey, his two cats. Instructions added along the way: the partner as in the first dance video, a complete tail, paws and not hands."
     },
     "depart": {
-     "fr": "Une vidéo de la scène du film « Pulp Fiction » en 1280 × 720, avec bandes noires, sous-titres incrustés et un petit logo : 73 s traitées à 16 images/s, soit 1169 images. Elle compte cinq plans-séquences de 428, 387, 139, 52 et 163 images, filmés par une caméra qui tourne autour de deux danseurs qui se croisent. Pour les chats : les vraies photos de Solange, chat blanc à calotte tigrée et queue sombre, et la référence de Mickey construite pour le Thriller.",
-     "en": "A video of the scene from the film “Pulp Fiction” at 1280 × 720, with black bars, burned-in subtitles and a small logo: 73 s processed at 16 fps, i.e. 1,169 frames. It contains five long takes of 428, 387, 139, 52 and 163 frames, shot by a camera circling two dancers who keep crossing. For the cats: real photos of Solange, a white cat with a tabby cap and a dark tail, and Mickey's reference built for Thriller."
+     "fr": "Une vidéo de la scène du film « Pulp Fiction » en 1280 × 720, avec bandes noires, sous-titres incrustés et un petit logo : 73 s traitées à 16 images/s, soit 1169 images. Elle compte cinq plans-séquences de 428, 387, 139, 52 et 163 images, filmés par une caméra qui tourne autour de deux danseurs qui se croisent. Pour les chats : les vraies photos de la partenaire, chat blanc à calotte tigrée et queue sombre, et la référence de Mickey construite pour le Thriller.",
+     "en": "A video of the scene from the film “Pulp Fiction” at 1280 × 720, with black bars, burned-in subtitles and a small logo: 73 s processed at 16 fps, i.e. 1,169 frames. It contains five long takes of 428, 387, 139, 52 and 163 frames, shot by a camera circling two dancers who keep crossing. For the cats: real photos of the partner, a white cat with a tabby cap and a dark tail, and Mickey's reference built for Thriller."
     },
     "methode": {
      "intro": {
@@ -12017,8 +12017,8 @@ window.REALISATIONS = {
         "en": "Compositing in two passes"
        },
        "texte": {
-        "fr": "Chaque chat est rendu séparément, puis recollé sur la vidéo d'origine en deux passes, comme deux calques : Solange d'abord, puis Mickey par-dessus. À chaque passe, la silhouette de l'autre danseur est interdite, pour qu'un chat ne déborde pas sur l'autre, et les bandes noires du film sont protégées. Le décor reste l'original intact. Seules les images touchées par une correction sont recalculées, ce qui évite de tout refaire à chaque version.",
-        "en": "Each cat is rendered separately, then composited onto the original video in two passes, like two layers: Solange first, then Mickey on top. In each pass, the other dancer's silhouette is off-limits, so that one cat does not spill over the other, and the film's black bars are protected. The set remains the untouched original. Only the frames affected by a fix are recomputed, which avoids redoing everything for each version."
+        "fr": "Chaque chat est rendu séparément, puis recollé sur la vidéo d'origine en deux passes, comme deux calques : la partenaire d'abord, puis Mickey par-dessus. À chaque passe, la silhouette de l'autre danseur est interdite, pour qu'un chat ne déborde pas sur l'autre, et les bandes noires du film sont protégées. Le décor reste l'original intact. Seules les images touchées par une correction sont recalculées, ce qui évite de tout refaire à chaque version.",
+        "en": "Each cat is rendered separately, then composited onto the original video in two passes, like two layers: the partner first, then Mickey on top. In each pass, the other dancer's silhouette is off-limits, so that one cat does not spill over the other, and the film's black bars are protected. The set remains the untouched original. Only the frames affected by a fix are recomputed, which avoids redoing everything for each version."
        }
       }
      ]
@@ -12037,8 +12037,8 @@ window.REALISATIONS = {
         "en": "The system from end to end"
        },
        "legende": {
-        "fr": "De la vidéo de la scène aux deux chats recollés. Chaque bloc est un programme séparé qui passe le relais par des fichiers ; la mention en bas de bloc indique où il calcule. La partie « segment » est répétée 80 fois : 41 segments pour Solange, 39 pour Mickey.",
-        "en": "From the video of the scene to the two composited cats. Each block is a separate program that hands over through files; the note at the bottom of each block says where it computes. The “segment” part is repeated 80 times: 41 segments for Solange, 39 for Mickey."
+        "fr": "De la vidéo de la scène aux deux chats recollés. Chaque bloc est un programme séparé qui passe le relais par des fichiers ; la mention en bas de bloc indique où il calcule. La partie « segment » est répétée 80 fois : 41 segments pour la partenaire, 39 pour Mickey.",
+        "en": "From the video of the scene to the two composited cats. Each block is a separate program that hands over through files; the note at the bottom of each block says where it computes. The “segment” part is repeated 80 times: 41 segments for the partner, 39 for Mickey."
        },
        "schema": {
         "type": "archi",
@@ -12074,8 +12074,8 @@ window.REALISATIONS = {
              "en": "Cat references"
             },
             "detail": {
-             "fr": "Mickey du Thriller ; Solange debout, tirée d'un rendu réussi",
-             "en": "Mickey from Thriller; Solange standing, taken from a good render"
+             "fr": "Mickey du Thriller ; sa partenaire debout, tirée d'un rendu réussi",
+             "en": "Mickey from Thriller; his partner standing, taken from a good render"
             },
             "ou": {
              "fr": "Disque",
@@ -12276,8 +12276,8 @@ window.REALISATIONS = {
            },
            {
             "nom": {
-             "fr": "Passe 1 : Solange",
-             "en": "Pass 1: Solange"
+             "fr": "Passe 1 : la partenaire",
+             "en": "Pass 1: the partner"
             },
             "detail": {
              "fr": "collée sur l'original ; silhouette de Vincent interdite",
@@ -12391,8 +12391,8 @@ window.REALISATIONS = {
              "en": "Reference"
             },
             "detail": {
-             "fr": "qui dessiner : Solange ou Mickey, posé à la taille du danseur",
-             "en": "whom to draw: Solange or Mickey, placed at the dancer's size"
+             "fr": "qui dessiner : la partenaire ou Mickey, posé à la taille du danseur",
+             "en": "whom to draw: the partner or Mickey, placed at the dancer's size"
             },
             "genre": "entree"
            },
@@ -12850,8 +12850,8 @@ window.REALISATIONS = {
        "en": "Preparing the references"
       },
       "texte": {
-       "fr": "Mickey reprend la référence construite pour le Thriller, avec sa vraie tête et sa vraie queue. Pour Solange, une version debout fabriquée par retouche, avec le modèle d'image DreamShaper-8 et le LoRA de Solange, est refusée : un membre en trop. La référence couchée de la première vidéo de danse donnait, elle, un chat dansant à quatre pattes : la référence fixe aussi la pose par défaut. La version retenue est découpée, debout, dans un rendu réussi, par OWLv2 et SAM 2.1.",
-       "en": "Mickey reuses the reference built for Thriller, with his real head and real tail. For Solange, a standing version made by retouching, with the DreamShaper-8 image model and Solange's LoRA, is rejected: an extra limb. The lying-down reference from the first dance video, for its part, produced a cat dancing on all fours: the reference also sets the default pose. The version kept is cut out, standing, from a successful render, by OWLv2 and SAM 2.1."
+       "fr": "Mickey reprend la référence construite pour le Thriller, avec sa vraie tête et sa vraie queue. Pour sa partenaire, une version debout fabriquée par retouche, avec le modèle d'image DreamShaper-8 et le LoRA de la partenaire, est refusée : un membre en trop. La référence couchée de la première vidéo de danse donnait, elle, un chat dansant à quatre pattes : la référence fixe aussi la pose par défaut. La version retenue est découpée, debout, dans un rendu réussi, par OWLv2 et SAM 2.1.",
+       "en": "Mickey reuses the reference built for Thriller, with his real head and real tail. For his partner, a standing version made by retouching, with the DreamShaper-8 image model and the partner's LoRA, is rejected: an extra limb. The lying-down reference from the first dance video, for its part, produced a cat dancing on all fours: the reference also sets the default pose. The version kept is cut out, standing, from a successful render, by OWLv2 and SAM 2.1."
       },
       "reglages": {
        "fr": "Retouche essayée aux forces 0,55 à 0,85 ; référence retenue : 512 × 896, sur fond noir",
@@ -12867,14 +12867,14 @@ window.REALISATIONS = {
        {
         "genre": "image",
         "large": true,
-        "src": "assets/img/realisations/pulp/01_mickey_et_solange.jpg",
+        "src": "assets/img/realisations/pulp/01_mickey_et_sa_partenaire.jpg",
         "titre": {
-         "fr": "Mickey et Solange",
-         "en": "Mickey and Solange"
+         "fr": "Mickey et sa partenaire",
+         "en": "Mickey and his partner"
         },
         "legende": {
-         "fr": "À gauche, Mickey (photo 13), dont la tête a servi à la référence construite pour le Thriller et reprise ici. À droite, Solange, chat blanc à calotte tigrée et queue sombre, sur sa photo 03 : couchée, c'est la photo de la référence de la première vidéo de danse. Reprise telle quelle, cette référence faisait danser Solange à quatre pattes quand la danseuse bougeait peu, car la référence fixe aussi la pose par défaut ; une référence debout, découpée dans un rendu réussi, l'a remplacée. Photos recadrées.",
-         "en": "On the left, Mickey (photo 13), whose head was used for the reference built for Thriller and reused here. On the right, Solange, a white cat with a tabby cap and a dark tail, in her photo 03: lying down, this is the photo behind the reference of the first dance video. Reused as is, that reference made Solange dance on all fours whenever the dancer moved little, because the reference also sets the default pose; a standing reference, cut out from a successful render, replaced it. Photos cropped."
+         "fr": "À gauche, Mickey (photo 13), dont la tête a servi à la référence construite pour le Thriller et reprise ici. À droite, sa partenaire, chat blanc à calotte tigrée et queue sombre, sur sa photo 03 : couchée, c'est la photo de la référence de la première vidéo de danse. Reprise telle quelle, cette référence faisait danser la partenaire à quatre pattes quand la danseuse bougeait peu, car la référence fixe aussi la pose par défaut ; une référence debout, découpée dans un rendu réussi, l'a remplacée. Photos recadrées.",
+         "en": "On the left, Mickey (photo 13), whose head was used for the reference built for Thriller and reused here. On the right, his partner, a white cat with a tabby cap and a dark tail, in her photo 03: lying down, this is the photo behind the reference of the first dance video. Reused as is, that reference made the partner dance on all fours whenever the dancer moved little, because the reference also sets the default pose; a standing reference, cut out from a successful render, replaced it. Photos cropped."
         },
         "alt": {
          "fr": "Deux photos côte à côte : un jeune chat tigré gris-brun allongé qui regarde l'objectif, et un chat blanc à calotte tigrée couché sur une table, les yeux fermés, une patte sur une télécommande.",
@@ -12975,8 +12975,8 @@ window.REALISATIONS = {
        "en": "SCAIL-2 14B, a 14-billion-parameter video model derived from Wan 2.1, redraws each dancer as a cat from its reference, following the driving video. Rendering proceeds in 33-frame segments, about 2 s each. The last 5 frames of a segment anchor the next one; they are placed into the new frame window, with the background taken from the original video. The last segment of a shot is shorter. An already rendered segment is skipped, which makes it possible to resume after each crash without losing anything."
       },
       "reglages": {
-       "fr": "6 pas de débruitage (complément lightx2v), CFG 1, échantillonneur euler, décalage (shift) 5 ; segments de 33 images, recouvrement de 5, donc un nouveau segment toutes les 28 images ; dernier segment de 17 à 25 images ; 156 à 204 s par segment de 33 images, 25,7 à 30,9 s par pas ; 41 segments pour Solange, 39 pour Mickey",
-       "en": "6 denoising steps (lightx2v add-on), CFG 1, euler sampler, shift 5; 33-frame segments, 5-frame overlap, hence a new segment every 28 frames; last segment of 17 to 25 frames; 156 to 204 s per 33-frame segment, 25.7 to 30.9 s per step; 41 segments for Solange, 39 for Mickey"
+       "fr": "6 pas de débruitage (complément lightx2v), CFG 1, échantillonneur euler, décalage (shift) 5 ; segments de 33 images, recouvrement de 5, donc un nouveau segment toutes les 28 images ; dernier segment de 17 à 25 images ; 156 à 204 s par segment de 33 images, 25,7 à 30,9 s par pas ; 41 segments pour la partenaire, 39 pour Mickey",
+       "en": "6 denoising steps (lightx2v add-on), CFG 1, euler sampler, shift 5; 33-frame segments, 5-frame overlap, hence a new segment every 28 frames; last segment of 17 to 25 frames; 156 to 204 s per 33-frame segment, 25.7 to 30.9 s per step; 41 segments for the partner, 39 for Mickey"
       },
       "outils": [
        "SCAIL-2 14B",
@@ -13054,12 +13054,12 @@ window.REALISATIONS = {
        "en": "Cutting out and compositing in two passes"
       },
       "texte": {
-       "fr": "Chaque chat généré est détouré par OWLv2 et SAM 2.1, puis les deux chats sont recollés sur la vidéo d'origine en deux passes : Solange d'abord, puis Mickey par-dessus. La silhouette de l'autre danseur est interdite au recollage et les bandes noires sont protégées. Le détourage tourne un segment à la fois : en parallèle, la carte graphique saturait et tout ralentissait. Le recollage, qui ne demande que le processeur, se répartit au contraire sur 4 processus, et seules les images touchées par une correction sont recalculées.",
-       "en": "Each generated cat is cut out by OWLv2 and SAM 2.1, then the two cats are composited onto the original video in two passes: Solange first, then Mickey on top. The other dancer's silhouette is off-limits during compositing and the black bars are protected. Cut-out runs one segment at a time: in parallel, the graphics card saturated and everything slowed down. Compositing, which only needs the processor, is on the contrary spread over 4 processes, and only the frames affected by a fix are recomputed."
+       "fr": "Chaque chat généré est détouré par OWLv2 et SAM 2.1, puis les deux chats sont recollés sur la vidéo d'origine en deux passes : la partenaire d'abord, puis Mickey par-dessus. La silhouette de l'autre danseur est interdite au recollage et les bandes noires sont protégées. Le détourage tourne un segment à la fois : en parallèle, la carte graphique saturait et tout ralentissait. Le recollage, qui ne demande que le processeur, se répartit au contraire sur 4 processus, et seules les images touchées par une correction sont recalculées.",
+       "en": "Each generated cat is cut out by OWLv2 and SAM 2.1, then the two cats are composited onto the original video in two passes: the partner first, then Mickey on top. The other dancer's silhouette is off-limits during compositing and the black bars are protected. Cut-out runs one segment at a time: in parallel, the graphics card saturated and everything slowed down. Compositing, which only needs the processor, is on the contrary spread over 4 processes, and only the frames affected by a fix are recomputed."
       },
       "reglages": {
-       "fr": "Détourage ≈ 55 s par segment en série, contre ≈ 2,2 min à trois en parallèle ; recollage de 24 images : 102 s en série, 31 s sur 4 processus ; ≈ 90 images par minute pour Solange, ≈ 56 pour Mickey",
-       "en": "Cut-out ≈ 55 s per segment in series, versus ≈ 2.2 min with three in parallel; compositing 24 frames: 102 s in series, 31 s on 4 processes; ≈ 90 frames per minute for Solange, ≈ 56 for Mickey"
+       "fr": "Détourage ≈ 55 s par segment en série, contre ≈ 2,2 min à trois en parallèle ; recollage de 24 images : 102 s en série, 31 s sur 4 processus ; ≈ 90 images par minute pour la partenaire, ≈ 56 pour Mickey",
+       "en": "Cut-out ≈ 55 s per segment in series, versus ≈ 2.2 min with three in parallel; compositing 24 frames: 102 s in series, 31 s on 4 processes; ≈ 90 frames per minute for the partner, ≈ 56 for Mickey"
       },
       "outils": [
        "OWLv2",
@@ -13092,12 +13092,12 @@ window.REALISATIONS = {
        "en": "Versions, review and end of the challenge"
       },
       "texte": {
-       "fr": "Une première vidéo avec Solange seule, puis les deux chats (version 1). La version 2 efface l'autre danseur de la pilote et refait les têtes ; la version 3 remplace les mains à doigts par des pattes rondes sur un passage de 6 s. Un contrôle image par image relève 77 défauts, aucun grave avant 20 s. Causes communes : le cadre couvre tout l'écran à partir du deuxième plan et le modèle redessine sous-titres et bandes, les relances créent des sauts, bras et mains humains sont recopiés, certains masques sont incomplets. Une refonte du deuxième plan est commencée, puis le défi est arrêté.",
-       "en": "A first video with Solange alone, then the two cats (version 1). Version 2 erases the other dancer from the driving video and redoes the heads; version 3 replaces fingered hands with round paws over a 6-second passage. A frame-by-frame review finds 77 flaws, none serious before 20 s. Common causes: the frame window covers the whole screen from the second shot on and the model redraws subtitles and bars, the restarts create jumps, human arms and hands are copied, some masks are incomplete. A rebuild of the second shot is started, then the challenge is stopped."
+       "fr": "Une première vidéo avec la partenaire seule, puis les deux chats (version 1). La version 2 efface l'autre danseur de la pilote et refait les têtes ; la version 3 remplace les mains à doigts par des pattes rondes sur un passage de 6 s. Un contrôle image par image relève 77 défauts, aucun grave avant 20 s. Causes communes : le cadre couvre tout l'écran à partir du deuxième plan et le modèle redessine sous-titres et bandes, les relances créent des sauts, bras et mains humains sont recopiés, certains masques sont incomplets. Une refonte du deuxième plan est commencée, puis le défi est arrêté.",
+       "en": "A first video with the partner alone, then the two cats (version 1). Version 2 erases the other dancer from the driving video and redoes the heads; version 3 replaces fingered hands with round paws over a 6-second passage. A frame-by-frame review finds 77 flaws, none serious before 20 s. Common causes: the frame window covers the whole screen from the second shot on and the model redraws subtitles and bars, the restarts create jumps, human arms and hands are copied, some masks are incomplete. A rebuild of the second shot is started, then the challenge is stopped."
       },
       "reglages": {
-       "fr": "Version 2 : 439 images de Solange et 579 de Mickey recalculées ; version 3 : 124 images par passe ; H.264 CRF 14, versions légères en CRF 25",
-       "en": "Version 2: 439 Solange frames and 579 Mickey frames recomputed; version 3: 124 frames per pass; H.264 CRF 14, light versions at CRF 25"
+       "fr": "Version 2 : 439 images de la partenaire et 579 de Mickey recalculées ; version 3 : 124 images par passe ; H.264 CRF 14, versions légères en CRF 25",
+       "en": "Version 2: 439 partner frames and 579 Mickey frames recomputed; version 3: 124 frames per pass; H.264 CRF 14, light versions at CRF 25"
       },
       "outils": [
        "ffmpeg",
@@ -13114,8 +13114,8 @@ window.REALISATIONS = {
        "en": "The processing chain"
       },
       "legende": {
-       "fr": "La chaîne de traitement de Pulp Fiction : deux danseurs suivis ensemble, puis rendus et recollés l'un après l'autre, Solange d'abord, Mickey par-dessus.",
-       "en": "The Pulp Fiction processing chain: two dancers tracked together, then rendered and composited one after the other, Solange first, Mickey on top."
+       "fr": "La chaîne de traitement de Pulp Fiction : deux danseurs suivis ensemble, puis rendus et recollés l'un après l'autre, la partenaire d'abord, Mickey par-dessus.",
+       "en": "The Pulp Fiction processing chain: two dancers tracked together, then rendered and composited one after the other, the partner first, Mickey on top."
       },
       "schema": {
        "type": "chaine",
@@ -13159,8 +13159,8 @@ window.REALISATIONS = {
           "en": "Two references"
          },
          "detail": {
-          "fr": "Mickey du Thriller ; Solange debout, tirée d'un bon rendu",
-          "en": "Mickey from Thriller; Solange standing, taken from a good render"
+          "fr": "Mickey du Thriller ; sa partenaire debout, tirée d'un bon rendu",
+          "en": "Mickey from Thriller; his partner standing, taken from a good render"
          },
          "genre": "entree"
         },
@@ -13192,8 +13192,8 @@ window.REALISATIONS = {
           "en": "Two-pass compositing"
          },
          "detail": {
-          "fr": "Solange, puis Mickey ; bandes noires protégées",
-          "en": "Solange, then Mickey; black bars protected"
+          "fr": "la partenaire, puis Mickey ; bandes noires protégées",
+          "en": "the partner, then Mickey; black bars protected"
          },
          "genre": "calcul"
         },
@@ -13242,8 +13242,8 @@ window.REALISATIONS = {
           "en": "Request"
          },
          "quoi": {
-          "fr": "Solange à la place de Mia, Mickey à la place de Vincent",
-          "en": "Solange in place of Mia, Mickey in place of Vincent"
+          "fr": "Mickey à la place de Vincent, sa partenaire à la place de Mia",
+          "en": "Mickey in place of Vincent, his partner in place of Mia"
          }
         },
         {
@@ -13252,8 +13252,8 @@ window.REALISATIONS = {
           "en": "Attempt 1"
          },
          "quoi": {
-          "fr": "Solange refaite par retouche : un membre en trop ; référence de la première vidéo de danse reprise",
-          "en": "Solange remade by retouching: an extra limb; reference from the first dance video reused"
+          "fr": "La partenaire refaite par retouche : un membre en trop ; référence de la première vidéo de danse reprise",
+          "en": "The partner remade by retouching: an extra limb; reference from the first dance video reused"
          },
          "genre": "alerte"
         },
@@ -13263,8 +13263,8 @@ window.REALISATIONS = {
           "en": "Attempt 2"
          },
          "quoi": {
-          "fr": "Solange danse à quatre pattes : référence debout tirée d'un bon rendu",
-          "en": "Solange dances on all fours: standing reference taken from a good render"
+          "fr": "La partenaire danse à quatre pattes : référence debout tirée d'un bon rendu",
+          "en": "The partner dances on all fours: standing reference taken from a good render"
          },
          "genre": "alerte"
         },
@@ -13302,12 +13302,12 @@ window.REALISATIONS = {
         },
         {
          "quand": {
-          "fr": "Solange seule",
-          "en": "Solange alone"
+          "fr": "La partenaire seule",
+          "en": "The partner alone"
          },
          "quoi": {
-          "fr": "Première vidéo, avec Solange seulement",
-          "en": "First video, with Solange only"
+          "fr": "Première vidéo, avec la partenaire seulement",
+          "en": "First video, with the partner only"
          },
          "genre": "sortie"
         },
@@ -13467,8 +13467,8 @@ window.REALISATIONS = {
        "en": "80"
       },
       "k": {
-       "fr": "segments rendus (41 pour Solange, 39 pour Mickey)",
-       "en": "segments rendered (41 for Solange, 39 for Mickey)"
+       "fr": "segments rendus (41 pour la partenaire, 39 pour Mickey)",
+       "en": "segments rendered (41 for the partner, 39 for Mickey)"
       }
      },
      {
@@ -13778,8 +13778,8 @@ window.REALISATIONS = {
       "lieu": "Hugging Face",
       "lien": "https://huggingface.co/Lykon/dreamshaper-8",
       "role": {
-       "fr": "Le modèle d'image de la retouche qui devait fabriquer une Solange debout à partir d'un corps debout. Le résultat, qui avait un membre en trop, a été refusé.",
-       "en": "The image model for the retouch meant to produce a standing Solange from a standing body. The result, which had an extra limb, was rejected."
+       "fr": "Le modèle d'image de la retouche qui devait fabriquer une version debout de la partenaire de Mickey à partir d'un corps debout. Le résultat, qui avait un membre en trop, a été refusé.",
+       "en": "The image model for the retouch meant to produce a standing version of Mickey's partner from a standing body. The result, which had an extra limb, was rejected."
       }
      },
      {
@@ -13789,8 +13789,8 @@ window.REALISATIONS = {
       "lieu": "ICLR 2022 · arXiv:2108.01073",
       "lien": "https://arxiv.org/abs/2108.01073",
       "role": {
-       "fr": "Le principe de cette retouche img2img : aux fortes intensités essayées (0,55 à 0,85), le modèle repeint trop et a cassé l'anatomie de Solange.",
-       "en": "The principle behind this img2img retouch: at the high strengths tried (0.55 to 0.85), the model repaints too much and broke Solange's anatomy."
+       "fr": "Le principe de cette retouche img2img : aux fortes intensités essayées (0,55 à 0,85), le modèle repeint trop et a cassé l'anatomie de la partenaire de Mickey.",
+       "en": "The principle behind this img2img retouch: at the high strengths tried (0.55 to 0.85), the model repaints too much and broke the anatomy of Mickey's partner."
       }
      },
      {
@@ -13800,8 +13800,8 @@ window.REALISATIONS = {
       "lieu": "ICLR 2022 · arXiv:2106.09685",
       "lien": "https://arxiv.org/abs/2106.09685",
       "role": {
-       "fr": "Le principe des petits compléments de modèle : au rendu, les compléments lightx2v, DPO et relight sont des LoRA ; la retouche refusée de Solange employait aussi un LoRA appris sur ses photos.",
-       "en": "The principle behind small model add-ons: at render time, the lightx2v, DPO and relight add-ons are LoRAs; Solange's rejected retouch also used a LoRA trained on her photos."
+       "fr": "Le principe des petits compléments de modèle : au rendu, les compléments lightx2v, DPO et relight sont des LoRA ; la retouche refusée de la partenaire employait aussi un LoRA appris sur ses photos.",
+       "en": "The principle behind small model add-ons: at render time, the lightx2v, DPO and relight add-ons are LoRAs; the rejected retouch of Mickey's partner also used a LoRA trained on her photos."
       }
      },
      {

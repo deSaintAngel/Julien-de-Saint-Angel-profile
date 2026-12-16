@@ -360,10 +360,10 @@ window.GALERIES = {
       "src": "assets/img/banque/generatif/09.jpg",
       "mini": "assets/img/banque/generatif/09_mini.jpg",
       "partie": "realise",
-      "titre_fr": "Mickey et Solange au restaurant futuriste",
-      "fr": "Quatre moments d'une autre vidéo : Mickey et Solange à table, devant une mousse aux framboises, dans une salle aux néons roses.",
-      "titre_en": "Mickey and Solange at a futuristic restaurant",
-      "en": "Four moments from another video: Mickey and Solange at a table, with a raspberry mousse, in a pink-neon dining room."
+      "titre_fr": "Mickey et sa partenaire au restaurant futuriste",
+      "fr": "Quatre moments d'une autre vidéo : Mickey et sa partenaire à table, devant une mousse aux framboises, dans une salle aux néons roses.",
+      "titre_en": "Mickey and his partner at a futuristic restaurant",
+      "en": "Four moments from another video: Mickey and his partner at a table, with a raspberry mousse, in a pink-neon dining room."
     },
     {
       "src": "assets/img/banque/generatif/10.jpg",

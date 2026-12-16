@@ -204,7 +204,7 @@
         var tt = el('div', { 'class': 'tete-texte' }, tete);
         el('p', { 'class': 'surtitre' }, tt, 'Generative studio · 100% local');
         el('h1', { id: 'titre-page' }, tt, 'Six videos, one real cat, one laptop <span>The method explained</span>');
-        el('p', { 'class': 'chapeau' }, tt, 'Mickey is a real tabby cat. In each of these videos, he takes the place of another character, cat or human, and takes over their movements, sometimes with Solange, another cat. Nothing was filmed with him: every frame was computed by AI models, on a laptop, without any online service.');
+        el('p', { 'class': 'chapeau' }, tt, 'Mickey is a real tabby cat. In each of these videos, he takes the place of another character, cat or human, and takes over their movements, sometimes with his partner, another cat. Nothing was filmed with him: every frame was computed by AI models, on a laptop, without any online service.');
         el('p', null, tt, 'This page explains everything: the method behind each video step by step, an animated course on the main principles, and an illustrated glossary of all the technical terms. Words with a dotted underline open their definition.');
         var cta = el('div', { 'class': 'tete-boutons' }, tt);
         el('a', { 'class': 'bouton bouton-plein', href: '#videos' }, cta, 'Watch the videos');
