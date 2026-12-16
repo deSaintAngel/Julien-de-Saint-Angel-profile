@@ -11,8 +11,8 @@
     <meta property="og:url" content="https://desaintangel.github.io/Julien-de-Saint-Angel-profile/realisations-ia.html">
     <link rel="icon" href="ico/icon-192.png">
     <script>
-        /* Les visiteurs anglophones gardent la version anglaise de la page. */
-        if (/[?&]lang=en\b/.test(location.search)) location.replace('realisations-ia-en.html?lang=en');
+        /* Les visiteurs anglophones ont la version anglaise de la page. */
+        if (/[?&]lang=en\b/.test(location.search)) location.replace('realisations-ia-en.html' + location.hash);
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/ria-anim.css?v=15">
@@ -28,7 +28,7 @@
             <a href="#lexique">Lexique</a>
         </nav>
         <div class="droite">
-            <a class="langue-lien" href="realisations-ia-en.html?lang=en" hreflang="en" lang="en" title="English version">EN</a>
+            <a class="langue-lien" href="realisations-ia-en.html" hreflang="en" lang="en" title="English version">EN</a>
             <a class="retour" href="index.html#projets">← Profil</a>
         </div>
     </header>
@@ -50,6 +50,10 @@
     </aside>
     <div class="terme-voile" id="terme-voile" hidden></div>
 
+    <script>
+        /* Le changement de langue garde la rubrique en cours de lecture. */
+        document.querySelector('.langue-lien').addEventListener('click', function () { this.href = 'realisations-ia-en.html' + location.hash; });
+    </script>
     <script src="js/ria-anim-core.js?v=15"></script>
     <script src="js/ria-anim-1.js?v=15"></script>
     <script src="js/ria-anim-2.js?v=15"></script>
