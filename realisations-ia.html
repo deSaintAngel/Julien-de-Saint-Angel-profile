@@ -3,71 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Réalisations · vidéos génératives — Julien de Saint Angel</title>
-    <meta name="description" content="Les vidéos génératives réalisées par Julien de Saint Angel avec son chat Mickey, calculées sur un PC portable, avec un article technique vulgarisé pour chacune : méthode, architecture, schémas.">
+    <title>Réalisations · vidéos génératives, la méthode expliquée — Julien de Saint Angel</title>
+    <meta name="description" content="Six vidéos génératives de Mickey, un vrai chat, calculées sur un PC portable : la méthode complète de chacune, étape par étape, un cours illustré par des animations et un lexique de tous les termes techniques.">
     <meta name="author" content="Julien de Saint Angel">
-    <meta property="og:title" content="Réalisations · vidéos génératives — Julien de Saint Angel">
-    <meta property="og:description" content="Vidéos génératives calculées sur un PC portable, avec la fiche technique de chacune.">
+    <meta property="og:title" content="Réalisations · vidéos génératives, la méthode expliquée — Julien de Saint Angel">
+    <meta property="og:description" content="Six vidéos génératives calculées sur un PC portable, leur méthode pas à pas, un cours animé et un lexique illustré.">
     <meta property="og:url" content="https://desaintangel.github.io/Julien-de-Saint-Angel-profile/realisations-ia.html">
     <link rel="icon" href="ico/icon-192.png">
+    <script>
+        /* Les visiteurs anglophones gardent la version anglaise de la page. */
+        if (/[?&]lang=en\b/.test(location.search)) location.replace('realisations-ia-en.html?lang=en');
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/realisations.css?v=11">
+    <link rel="stylesheet" href="css/ria-anim.css?v=15">
+    <link rel="stylesheet" href="css/ria.css?v=15">
 </head>
 <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="barre" id="barre">
-        <a class="marque" href="#rangees">Julien de Saint Angel <span>· <span data-t="marque">Réalisations IA</span></span></a>
-        <nav aria-label="Rubriques">
-            <a href="#finales" data-t="nav_finales">Vidéos finales</a>
-            <a href="#principe" data-t="nav_principe">Comment ça marche</a>
+        <a class="marque" href="#accueil">Julien de Saint Angel <span>· Réalisations IA</span></a>
+        <nav class="barre-nav" aria-label="Rubriques">
+            <a href="#videos">Vidéos</a>
+            <a href="#comprendre">Comprendre</a>
+            <a href="#lexique">Lexique</a>
         </nav>
         <div class="droite">
-            <div class="langue" role="group" aria-label="Langue / Language">
-                <button type="button" data-langue="fr">FR</button>
-                <button type="button" data-langue="en">EN</button>
-            </div>
-            <a class="retour" href="index.html#projets" data-t="retour">← Profil</a>
+            <a class="langue-lien" href="realisations-ia-en.html?lang=en" hreflang="en" lang="en" title="English version">EN</a>
+            <a class="retour" href="index.html#projets">← Profil</a>
         </div>
     </header>
 
-
-    <h1 class="visuellement-cache" data-t="page_titre">Réalisations : vidéos génératives</h1>
-    <main id="rangees"></main>
-
-    <section class="principe" id="principe" aria-labelledby="titre-principe">
-        <h2 id="titre-principe" data-t="principe_titre">Comment ces vidéos sont fabriquées</h2>
-        <p id="principe-intro"></p>
-        <ol class="chaine" id="chaine"></ol>
-        <div id="principe-figures"></div>
-        <div class="references-bloc" id="principe-refs"></div>
-    </section>
+    <main id="contenu" tabindex="-1">
+        <div id="vue-accueil"></div>
+        <div id="vue-article" hidden></div>
+    </main>
 
     <footer class="pied">
-        <p id="pied-texte"></p>
-        <p><a href="index.html#projets" data-t="retour_long">← Revenir au profil de Julien de Saint Angel</a></p>
+        <p>Toutes les vidéos de cette page ont été calculées sur des PC portables, sans service en ligne. Les animations sont des schémas pédagogiques dessinés pour cette page ; les images d'illustration sont des images rendues par la chaîne, des masques, des photos de Mickey et de Solange et des décors générés.</p>
+        <p><a href="index.html#projets">← Revenir au profil de Julien de Saint Angel</a></p>
     </footer>
 
-    <div class="modale" id="modale" role="dialog" aria-modal="true" aria-labelledby="titre-modale">
-        <div class="boite">
-            <div class="barre-fiche">
-                <button type="button" class="retour-fiche" id="retour-fiche"><span aria-hidden="true">←</span> <span data-t="retour_fiche">Retour aux vidéos</span></button>
-                <button type="button" class="fermer-modale" id="fermer-modale" aria-label="Fermer">×</button>
-            </div>
-            <div class="haut-modale">
-                <div class="lecteur" id="lecteur"></div>
-                <div class="resume-modale">
-                    <span class="surtitre" id="surtitre-modale"></span>
-                    <h2 id="titre-modale"></h2>
-                    <div class="meta" id="meta-modale"></div>
-                    <div class="versions" id="versions-modale"></div>
-                    <p id="resume-modale"></p>
-                    <div class="citation" id="citation-modale" hidden></div>
-                </div>
-            </div>
-            <div class="fiche" id="fiche"></div>
-        </div>
-    </div>
+    <aside class="terme-panneau" id="terme-panneau" role="dialog" aria-modal="false" aria-labelledby="terme-titre" hidden>
+        <div class="terme-poignee" aria-hidden="true"></div>
+        <button type="button" class="terme-fermer" id="terme-fermer" aria-label="Fermer la définition">×</button>
+        <div class="terme-corps" id="terme-corps"></div>
+    </aside>
+    <div class="terme-voile" id="terme-voile" hidden></div>
 
-    <script src="js/realisations-data.js?v=7"></script>
-    <script src="js/realisations.js?v=8"></script>
+    <script src="js/ria-anim-core.js?v=15"></script>
+    <script src="js/ria-anim-1.js?v=15"></script>
+    <script src="js/ria-anim-2.js?v=15"></script>
+    <script src="js/ria-anim-3.js?v=15"></script>
+    <script src="js/ria-contenu.js?v=15"></script>
+    <script src="js/ria.js?v=15"></script>
 </body>
 </html>
