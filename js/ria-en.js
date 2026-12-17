@@ -17,6 +17,27 @@
     var vueArticle = document.getElementById('vue-article');
     var survol = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    /* ---------- notions (fiches complètes), références, liens automatiques : js/ria-notions*.js ---------- */
+    var N = window.RIA_NOTIONS || { refs: [], termes: {}, intro: null };
+    var TXT = {"badgeSchema": "Diagram", "references": "References", "toutesRefs": "All the references on this page →", "voirLexique": "View in the illustrated glossary", "coursLib": "Explained in the course: ", "ouLib": "Where it appears:", "etape": " · step ", "refFond": "Foundational reference", "refOutil": "Model, software or documentation", "refApport": "In these videos", "dp": ":", "lireSource": "Open the source", "notionsLiees": "Concepts:", "videosLiees": "Videos:", "voirBiblio": "View in the list of references", "fiche": "Full illustrated entry →", "vueEnsemble": "Overview", "refsTitre": "References", "refsIntro": " papers, models and tools the method is built on. Throughout the page, words with a dotted underline open the entry for that concept, with its diagram and its references; each reference below links back to the concepts it explains.", "refsFond": "Foundational references", "refsFondIntro": "The scientific papers behind the concepts and methods used.", "refsOutils": "Models, software and documentation", "refsOutilsIntro": "The model files, programs and documentation actually used.", "refsAutres": "Other", "coursRefs": "The sources of this course, and those of each video, are gathered in the list of <a href=\"#references\">references</a>.", "boutonRefs": "References", "ficheRef": "Reference entry"};
+    var REFS = {}, refParLien = {};
+    function normLien(u) { return String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/[\/#]+$/, '').toLowerCase(); }
+    (N.refs || []).forEach(function (r) { REFS[r.id] = r; refParLien[normLien(r.lien)] = r.id; });
+    /* Alias : formes exactes d'une notion ; leur première apparition dans chaque paragraphe devient un lien. */
+    var aliasId = {};
+    Object.keys(N.termes || {}).forEach(function (id) {
+        if (!LEX[id]) return;
+        (N.termes[id].alias || []).forEach(function (a) {
+            var exact = a && a.charAt(0) === '=';  /* « =forme » : telle quelle, sans variante à majuscule */
+            if (exact) a = a.slice(1);
+            if (!a || a.length < 2) return;
+            (exact ? [a] : [a, a.charAt(0).toUpperCase() + a.slice(1)]).forEach(function (f) { f = echap(f); if (!(f in aliasId)) aliasId[f] = id; });
+        });
+    });
+    var formes = Object.keys(aliasId).sort(function (a, b) { return b.length - a.length; });
+    var RX_ALIAS = formes.length ? new RegExp(formes.map(function (f) { return f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g') : null;
+    var LETTRE = /[0-9A-Za-zÀ-ÖØ-öø-ÿŒœ_]/;
+
     /* ---------- outils ---------- */
     function el(tag, attrs, parent, html) {
         var e = document.createElement(tag);
@@ -32,14 +53,40 @@
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
             .replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
     }
-    /* Texte balisé [[id|mot]] → liens vers la fiche du terme. */
-    function balise(s) {
-        return echap(s).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, function (m, id, mot) {
-            if (!LEX[id]) return mot;
-            return '<a class="terme" href="#t-' + id + '" data-terme="' + id + '">' + mot + '</a>';
+    /* Texte balisé → liens : [[id|mot]] fiche d'un terme, [[c:id|texte]] chapitre du cours, [[r:id|texte]] référence ;
+       puis liens automatiques (alias) sur la première apparition de chaque notion dans le paragraphe. */
+    var RX_BALISE = /\[\[(?:([a-z]):)?([a-z0-9-]+)\|([^\]]+)\]\]/g;
+    function lienBalise(p, id, mot) {
+        mot = echap(mot);
+        if (!p) return LEX[id] ? '<a class="terme" href="#t-' + id + '" data-terme="' + id + '">' + mot + '</a>' : mot;
+        if (p === 'c') return (chapParId[id] || id === 'intro') ? '<a class="lien-chap" href="#c-' + id + '">' + mot + '</a>' : mot;
+        if (p === 'r') return REFS[id] ? '<a class="lien-ref" href="#r-' + id + '" data-ref="' + id + '">' + mot + '</a>' : mot;
+        return mot;
+    }
+    function auto(h, deja) {
+        if (!RX_ALIAS || !h) return h;
+        return h.replace(RX_ALIAS, function (m, pos, tout) {
+            var id = aliasId[m];
+            if (!id || deja[id]) return m;
+            var av = tout.charAt(pos - 1), ap = tout.charAt(pos + m.length);
+            if ((av && LETTRE.test(av)) || (ap && LETTRE.test(ap)) || av === '-' || ap === '-') return m;
+            deja[id] = 1;
+            return '<a class="terme auto" href="#t-' + id + '" data-terme="' + id + '">' + m + '</a>';
         });
     }
-    function para(parent, texte, cls) { return el('p', cls ? { 'class': cls } : null, parent, balise(texte)); }
+    function balise(s, exclure) {
+        s = String(s == null ? '' : s);
+        var deja = {}, out = '', i = 0, m;
+        if (exclure) deja[exclure] = 1;
+        s.replace(RX_BALISE, function (x, p, id) { if (!p) deja[id] = 1; return x; });
+        RX_BALISE.lastIndex = 0;
+        while ((m = RX_BALISE.exec(s))) {
+            out += auto(echap(s.slice(i, m.index)), deja) + ((!m[1] && exclure && m[2] === exclure) ? echap(m[3]) : lienBalise(m[1], m[2], m[3]));
+            i = RX_BALISE.lastIndex;
+        }
+        return out + auto(echap(s.slice(i)), deja);
+    }
+    function para(parent, texte, cls, exclure) { return el('p', cls ? { 'class': cls } : null, parent, balise(texte, exclure)); }
     function titreAnim(v) {
         var d = ANIMS[v.anim];
         return (v.params && v.params.titre) || (d && d.titre) || 'Animation';
@@ -128,20 +175,74 @@
     var corps = document.getElementById('terme-corps');
     var voile = document.getElementById('terme-voile');
     var dernierFocus = null;
+    function schemaFig(parent, sc, exclure) {
+        var f = el('figure', { 'class': 'anim terme-schema' }, parent);
+        el('figcaption', { 'class': 'anim-tete' }, f, '<span class="anim-badge" aria-hidden="true">▣ ' + TXT.badgeSchema + '</span>' + (sc.titre ? '<strong>' + echap(sc.titre) + '</strong>' : ''));
+        el('div', { 'class': 'schema-svg' }, f, sc.svg);
+        if (sc.legende) el('p', { 'class': 'anim-legende' }, f, balise(sc.legende, exclure));
+        return f;
+    }
+    function metaRef(r) { return echap([r.auteurs, r.annee, r.lieu].filter(Boolean).join(' · ')); }
+    function refItem(ol, r, complet) {
+        var li = el('li', complet ? { id: 'r-' + r.id, 'class': 'ref-entree' } : null, ol);
+        el('p', { 'class': 'ref-titre' }, li, '<a href="' + echap(r.lien) + '" target="_blank" rel="noopener">' + echap(r.titre) + '</a> <span>' + metaRef(r) + '</span>');
+        if (r.resume) el('p', { 'class': 'ref-role' }, li, balise(r.resume));
+        if (complet && r.apport) el('p', { 'class': 'ref-apport' }, li, '<b>' + TXT.refApport + TXT.dp + '</b> ' + balise(r.apport));
+        if (complet) {
+            var ts = (r.termes || []).filter(function (id) { return LEX[id]; });
+            if (ts.length || (r.videos || []).length) {
+                var pz = el('p', { 'class': 'puces ref-puces' }, li);
+                if (ts.length) { el('span', { 'class': 'puces-lib' }, pz, TXT.notionsLiees); ts.forEach(function (id) { puceTerme(pz, id); }); }
+                (r.videos || []).forEach(function (v) { if (parId[v]) el('a', { href: '#v/' + v, 'class': 'puce-video' }, pz, echap(parId[v].titre)); });
+            }
+        }
+        return li;
+    }
+    function vider() {
+        if (window.RIA_demonter) window.RIA_demonter(corps);
+        corps.innerHTML = '';
+    }
+    function montrer() {
+        if (panneau.hidden) dernierFocus = document.activeElement;
+        panneau.hidden = false; voile.hidden = false;
+        document.body.classList.add('terme-ouvert');
+        requestAnimationFrame(function () { panneau.classList.add('ouvert'); });
+        panneau.scrollTop = 0; corps.scrollTop = 0;
+        document.getElementById('terme-fermer').focus({ preventScroll: true });
+        /* La fiche ouverte est visible : ses animations démarrent tout de suite, sans attendre le détecteur de visibilité. */
+        setTimeout(function () {
+            [].forEach.call(corps.querySelectorAll('.anim-place'), function (p) { if (attente) attente.unobserve(p); monterMaintenant(p); });
+        }, 0);
+    }
     function ouvrirTerme(id) {
         var t = LEX[id];
         if (!t) return;
-        if (window.RIA_demonter) window.RIA_demonter(corps);
-        corps.innerHTML = '';
+        var nt = (N.termes || {})[id] || {};
+        vider();
         el('span', { 'class': 'terme-famille' }, corps, echap(familleTitre[t.famille] || ''));
         el('h2', { id: 'terme-titre' }, corps, echap(t.mot));
-        para(corps, t.court, 'terme-court');
-        para(corps, t.long, 'terme-long');
+        para(corps, t.court, 'terme-court', id);
         if (t.anim) placeAnim(el('div', { 'class': 'terme-anim' }, corps), { anim: t.anim, params: t.params || {} });
+        if (nt.schema && nt.schema.svg) schemaFig(el('div', { 'class': 'terme-anim' }, corps), nt.schema, id);
+        var ex = el('div', { 'class': 'terme-explication' }, corps);
+        if (nt.explication && nt.explication.length) nt.explication.forEach(function (s) {
+            if (s.titre) el('h3', null, ex, echap(s.titre));
+            para(ex, s.texte, null, id);
+        });
+        else para(ex, t.long, 'terme-long', id);
+        if (nt.image && nt.image.image) figureImage(el('div', { 'class': 'terme-image' }, corps), nt.image);
+        var rs = (nt.refs || []).filter(function (r) { return REFS[r]; });
+        if (rs.length) {
+            var br = el('section', { 'class': 'terme-refs' }, corps);
+            el('h3', null, br, TXT.references + ' (' + rs.length + ')');
+            var ol = el('ol', { 'class': 'refs' }, br);
+            rs.forEach(function (r) { refItem(ol, REFS[r], false); });
+            el('p', { 'class': 'terme-toutes' }, br, '<a href="#references">' + TXT.toutesRefs + '</a>');
+        }
         var liens = el('div', { 'class': 'terme-liens' }, corps);
         if (t.chap && chapParId[t.chap]) {
             var c = chapParId[t.chap];
-            el('p', null, liens, 'Explained in the course: <a href="#c-' + c.id + '">' + c.num + '. ' + echap(c.titre) + '</a>');
+            el('p', null, liens, TXT.coursLib + '<a href="#c-' + c.id + '">' + c.num + '. ' + echap(c.titre) + '</a>');
         }
         var u = (C.usages[id] || []).filter(function (x) { return x.v; });
         if (u.length) {
@@ -150,19 +251,32 @@
                 var cle = x.v + '/' + x.e;
                 if (vus[cle]) return; vus[cle] = 1;
                 var href = '#v/' + x.v + (x.e >= 0 ? '/e' + (x.e + 1) : '');
-                var lib = x.e >= 0 ? parId[x.v].titre + ' · step ' + (x.e + 1) + ': ' + parId[x.v].article.etapes[x.e].titre : parId[x.v].titre;
+                var lib = x.e >= 0 ? parId[x.v].titre + TXT.etape + (x.e + 1) + TXT.dp + ' ' + parId[x.v].article.etapes[x.e].titre : parId[x.v].titre;
                 el('li', null, lst, '<a href="' + href + '">' + echap(lib) + '</a>');
             });
-            el('p', null, liens, 'Where it appears:');
+            el('p', null, liens, TXT.ouLib);
             liens.appendChild(lst);
         }
-        el('p', null, liens, '<a href="#t-' + id + '">View in the illustrated glossary</a>');
-        if (panneau.hidden) dernierFocus = document.activeElement;
-        panneau.hidden = false; voile.hidden = false;
-        document.body.classList.add('terme-ouvert');
-        requestAnimationFrame(function () { panneau.classList.add('ouvert'); });
-        panneau.scrollTop = 0; corps.scrollTop = 0;
-        document.getElementById('terme-fermer').focus({ preventScroll: true });
+        el('p', null, liens, '<a href="#t-' + id + '">' + TXT.voirLexique + '</a>');
+        montrer();
+    }
+    function ouvrirRef(id) {
+        var r = REFS[id];
+        if (!r) return;
+        vider();
+        el('span', { 'class': 'terme-famille' }, corps, echap(r.essentiel ? TXT.refFond : TXT.refOutil));
+        el('h2', { id: 'terme-titre', 'class': 'ref-h2' }, corps, echap(r.titre));
+        el('p', { 'class': 'ref-meta' }, corps, metaRef(r));
+        if (r.resume) para(corps, r.resume, 'terme-court');
+        if (r.apport) { el('h3', null, corps, echap(TXT.refApport)); para(corps, r.apport); }
+        el('p', { 'class': 'ref-ouvrir' }, corps, '<a class="bouton bouton-plein" href="' + echap(r.lien) + '" target="_blank" rel="noopener">' + TXT.lireSource + ' ↗</a>');
+        var ts = (r.termes || []).filter(function (x) { return LEX[x]; });
+        if (ts.length) { var pz = el('p', { 'class': 'puces' }, corps); el('span', { 'class': 'puces-lib' }, pz, TXT.notionsLiees); ts.forEach(function (x) { puceTerme(pz, x); }); }
+        var vs = (r.videos || []).filter(function (v) { return parId[v]; });
+        if (vs.length) { var pv = el('p', { 'class': 'puces' }, corps); el('span', { 'class': 'puces-lib' }, pv, TXT.videosLiees); vs.forEach(function (v) { el('a', { href: '#v/' + v, 'class': 'puce-video' }, pv, echap(parId[v].titre)); }); }
+        var liens = el('div', { 'class': 'terme-liens' }, corps);
+        el('p', null, liens, '<a href="#r-' + id + '">' + TXT.voirBiblio + '</a>');
+        montrer();
     }
     function fermerTerme() {
         if (panneau.hidden) return;
@@ -176,12 +290,14 @@
     voile.addEventListener('click', fermerTerme);
     corps.addEventListener('click', function (e) {
         var a = e.target.closest('a[href^="#"]');
-        if (a && !a.hasAttribute('data-terme')) fermerTerme();
+        if (a && !a.hasAttribute('data-terme') && !a.hasAttribute('data-ref')) fermerTerme();
     });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { if (!visio.hidden) { visio.hidden = true; document.body.classList.remove('fige'); } else fermerTerme(); }
     });
     document.addEventListener('click', function (e) {
+        var r = e.target.closest('a.lien-ref[data-ref], button[data-ref]');
+        if (r) { e.preventDefault(); ouvrirRef(r.getAttribute('data-ref')); return; }
         var a = e.target.closest('a.terme[data-terme], button[data-terme], .mot[data-terme]');
         if (!a) return;
         e.preventDefault();
@@ -205,11 +321,12 @@
         el('p', { 'class': 'surtitre' }, tt, 'Generative studio · 100% local');
         el('h1', { id: 'titre-page' }, tt, 'Six videos, one real cat, one laptop <span>The method explained</span>');
         el('p', { 'class': 'chapeau' }, tt, 'Mickey is a real tabby cat. In each of these videos, he takes the place of another character, cat or human, and takes over their movements, sometimes with his partner, another cat. Nothing was filmed with him: every frame was computed by AI models, on a laptop, without any online service.');
-        el('p', null, tt, 'This page explains everything: the method behind each video step by step, an animated course on the main principles, and an illustrated glossary of all the technical terms. Words with a dotted underline open their definition.');
+        el('p', null, tt, 'This page explains everything: the method behind each video step by step, an animated course on the main principles, and an illustrated glossary of all the technical terms. Words with a dotted underline open an illustrated entry: diagram, full explanation and references.');
         var cta = el('div', { 'class': 'tete-boutons' }, tt);
         el('a', { 'class': 'bouton bouton-plein', href: '#videos' }, cta, 'Watch the videos');
         el('a', { 'class': 'bouton', href: '#comprendre' }, cta, 'Understand the principles');
         el('a', { 'class': 'bouton', href: '#lexique' }, cta, 'Illustrated glossary');
+        el('a', { 'class': 'bouton', href: '#references' }, cta, TXT.boutonRefs);
         var ta = el('div', { 'class': 'tete-anim' }, tete);
         el('p', { 'class': 'tete-anim-titre' }, ta, 'The principle in 30 seconds');
         placeAnim(ta, { anim: 'a-entrees', params: { titre: 'What the video model receives, and what it renders' } });
@@ -225,14 +342,13 @@
         var sc = el('section', { 'class': 'bloc cours', id: 'comprendre', 'aria-labelledby': 'titre-cours' }, R);
         el('h2', { id: 'titre-cours' }, sc, 'Understand: the main principles, in animations');
         el('p', { 'class': 'bloc-intro' }, sc, ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'][C.cours.length] + ' short chapters, from the simplest to the most technical. Each animation can be viewed on its own: the ▶ button starts or stops it, the numbers jump to a step, the slider lets you move forward at your own pace.');
+        introCours(sc);
         var som = el('ol', { 'class': 'sommaire' }, sc);
         C.cours.forEach(function (c) {
             el('li', null, som, '<a href="#c-' + c.id + '"><span class="num">' + c.num + '</span>' + echap(c.titre) + '</a>');
         });
         C.cours.forEach(function (c) { chapitre(sc, c); });
-        var refs = el('details', { 'class': 'references' }, sc);
-        el('summary', null, refs, 'Course sources (' + C.cours_refs.length + ' references)');
-        listeRefs(refs, C.cours_refs);
+        el('p', { 'class': 'cours-sources' }, sc, TXT.coursRefs);
 
         /* --- lexique --- */
         var sl = el('section', { 'class': 'bloc lexique', id: 'lexique', 'aria-labelledby': 'titre-lexique' }, R);
@@ -263,7 +379,7 @@
                 el('span', { 'class': 'mot-famille' }, c, echap(f.titre));
                 el('h3', null, c, echap(t.mot) + (t.anim ? ' <span class="mot-anim" title="With animation">▶</span>' : ''));
                 el('p', null, c, balise(t.court).replace(/<a [^>]*>|<\/a>/g, ''));
-                el('button', { type: 'button', 'class': 'mot-plus', 'data-terme': id }, c, 'Full definition' + (t.anim ? ' and animation' : '') + ' →');
+                el('button', { type: 'button', 'class': 'mot-plus', 'data-terme': id }, c, TXT.fiche);
                 cartes.push({ id: id, el: c, f: t.famille, txt: (t.mot + ' ' + t.court + ' ' + id.replace(/-/g, ' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') });
             });
         });
@@ -278,6 +394,53 @@
         }
         champ.addEventListener('input', filtrer);
         filtrer();
+        construireReferences(R);
+    }
+
+    /* Introduction de « Comprendre » : texte, animation, carte de la méthode. */
+    function introCours(parent) {
+        var I = N.intro;
+        if (!I) return;
+        var s = el('section', { 'class': 'cours-intro', id: 'c-intro', 'aria-labelledby': 'tc-intro' }, parent);
+        el('p', { 'class': 'surtitre' }, s, echap(TXT.vueEnsemble));
+        el('h3', { id: 'tc-intro' }, s, echap(I.titre));
+        if (I.chapeau) para(s, I.chapeau, 'intro-chapeau');
+        var parties = I.sections || [];
+        parties.forEach(function (sec, k) {
+            var b = el('div', { 'class': 'intro-partie' }, s);
+            if (sec.titre) el('h4', null, b, echap(sec.titre));
+            (sec.paragraphes || []).forEach(function (p) { para(b, p); });
+            if (k === I.anim_apres_section && ANIMS['a-vue-ensemble']) {
+                var tx = I.anim_tx || null;
+                placeAnim(el('div', { 'class': 'intro-anim' }, s), { anim: 'a-vue-ensemble', params: tx ? { tx: tx, titre: tx.titre } : {} });
+            }
+        });
+        if (I.image && I.image.image) figureImage(el('div', { 'class': 'intro-image' }, s), I.image);
+        if (I.carte && I.carte.svg) schemaFig(el('div', { 'class': 'intro-carte' }, s), I.carte);
+    }
+
+    /* Section « Références » : toutes les références de la page, fondamentales d'abord, rangées par famille. */
+    function construireReferences(R) {
+        var L = N.refs || [];
+        if (!L.length) return;
+        var s = el('section', { 'class': 'bloc references-page', id: 'references', 'aria-labelledby': 'titre-refs' }, R);
+        el('h2', { id: 'titre-refs' }, s, echap(TXT.refsTitre));
+        el('p', { 'class': 'bloc-intro' }, s, L.length + TXT.refsIntro);
+        [[true, TXT.refsFond, TXT.refsFondIntro], [false, TXT.refsOutils, TXT.refsOutilsIntro]].forEach(function (g) {
+            var lst = L.filter(function (r) { return !!r.essentiel === g[0]; });
+            if (!lst.length) return;
+            var bg = el('div', { 'class': 'refs-groupe' + (g[0] ? ' fond' : '') }, s);
+            el('h3', null, bg, echap(g[1]) + ' <span>(' + lst.length + ')</span>');
+            el('p', { 'class': 'refs-groupe-intro' }, bg, echap(g[2]));
+            var fams = C.familles.map(function (f) { return f.id; });
+            C.familles.concat([{ id: '', titre: TXT.refsAutres }]).forEach(function (f) {
+                var lf = lst.filter(function (r) { return f.id ? r.famille === f.id : fams.indexOf(r.famille) < 0; });
+                if (!lf.length) return;
+                el('h4', { 'class': 'refs-famille' }, bg, echap(f.titre));
+                var ol = el('ul', { 'class': 'refs refs-biblio' }, bg);
+                lf.forEach(function (r) { refItem(ol, r, true); });
+            });
+        });
     }
 
     function carteVideo(parent, v) {
@@ -331,9 +494,13 @@
         var ol = el('ol', { 'class': 'refs' }, parent);
         refs.forEach(function (r) {
             var li = el('li', null, ol);
-            var t = r.lien ? '<a href="' + echap(r.lien) + '" target="_blank" rel="noopener">' + echap(r.titre) + '</a>' : echap(r.titre);
-            el('p', { 'class': 'ref-titre' }, li, t + ' <span>' + echap([r.auteurs, r.annee, r.lieu].filter(Boolean).join(' · ')) + '</span>');
-            if (r.role) el('p', { 'class': 'ref-role' }, li, echap(r.role));
+            var g = REFS[refParLien[normLien(r.lien)]];
+            var m = g || r;
+            var t = r.lien ? '<a href="' + echap(r.lien) + '" target="_blank" rel="noopener">' + echap(m.titre || r.titre) + '</a>' : echap(r.titre);
+            el('p', { 'class': 'ref-titre' }, li, t + ' <span>' + echap([m.auteurs, m.annee, m.lieu].filter(Boolean).join(' · ')) + '</span>');
+            if (r.role) el('p', { 'class': 'ref-role' }, li, balise(r.role));
+            var ts = g ? (g.termes || []).filter(function (id) { return LEX[id]; }).slice(0, 5) : [];
+            if (ts.length) { var pz = el('p', { 'class': 'puces ref-puces' }, li); el('span', { 'class': 'puces-lib' }, pz, TXT.notionsLiees); ts.forEach(function (id) { puceTerme(pz, id); }); }
         });
     }
 
@@ -573,7 +740,7 @@
         var c = cible && document.getElementById(cible);
         if (c) {
             allerA(c);
-            if (c.classList.contains('mot')) { c.classList.add('eclaire'); setTimeout(function () { c.classList.remove('eclaire'); }, 2200); }
+            if (c.classList.contains('mot') || c.classList.contains('ref-entree')) { c.classList.add('eclaire'); setTimeout(function () { c.classList.remove('eclaire'); }, 2200); }
         } else window.scrollTo(0, 0);
     }
     function afficherArticle(id, etapeN) {
