@@ -434,7 +434,7 @@
         creer: function (scene, P) {
             var W = 480, Hh = 300;
             var svg = U.svg(scene, W, Hh, 'Boucle en cinq étapes, avec un retour en arrière en cas d\'échec.');
-            var etapes = P.etapes || [['1 image', 'est-ce bien Mickey ?'], ['Extrait court', 'toute la chaîne'], ['Regard', 'à côté de la source'], ['Accord', 'de Julien'], ['Rendu complet', 'contrôlé par fenêtre']];
+            var etapes = P.etapes || [['1 image', 'est-ce bien Mickey ?'], ['Extrait court', 'toute la chaîne'], ['Regard', 'à côté de la source'], ['Feu vert', 'extrait jugé bon'], ['Rendu complet', 'contrôlé par fenêtre']];
             var pos = [[20, 40], [180, 40], [340, 40], [340, 190], [180, 190]];
             var bx = [];
             etapes.forEach(function (e, i) {
@@ -451,7 +451,7 @@
                     { a: 0, t: '<b>Une seule image d\'abord</b> : est-ce bien Mickey, au bon endroit, à la bonne taille ?' },
                     { a: .2, t: '<b>Puis un extrait court passé par toute la chaîne</b> : 2 ou 3 fenêtres enchaînées, la retouche, l\'export. Une fenêtre isolée ne montre pas la dérive.' },
                     { a: .4, t: '<b>Le regard</b> : l\'extrait est vu en pleine taille, à côté de la source et de la photo. Si quelque chose cloche, on revient en arrière en ne changeant qu\'un réglage à la fois, comparé à un essai témoin.' },
-                    { a: .6, t: '<b>L\'accord</b> sur l\'extrait, avant de lancer des heures de calcul.' },
+                    { a: .6, t: '<b>Le feu vert</b> sur l\'extrait, avant de lancer des heures de calcul.' },
                     { a: .78, t: '<b>Le rendu complet</b>, contrôlé fenêtre par fenêtre. Le calcul est long, le regard est rapide : on regarde d\'abord.' }
                 ],
                 rendre: function (p) {

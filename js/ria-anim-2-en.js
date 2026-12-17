@@ -435,7 +435,7 @@
         creer: function (scene, P) {
             var W = 480, Hh = 300;
             var svg = U.svg(scene, W, Hh, 'A five-step loop, with a way back in case of failure.');
-            var etapes = P.etapes || [['1 frame', 'is it really Mickey?'], ['Short clip', 'whole pipeline'], ['Review', 'next to the source'], ['Approval', 'from Julien'], ['Full render', 'window by window']];
+            var etapes = P.etapes || [['1 frame', 'is it really Mickey?'], ['Short clip', 'whole pipeline'], ['Review', 'next to the source'], ['Go-ahead', 'clip judged good'], ['Full render', 'window by window']];
             var pos = [[20, 40], [180, 40], [340, 40], [340, 190], [180, 190]];
             var bx = [];
             etapes.forEach(function (e, i) {
@@ -452,7 +452,7 @@
                     { a: 0, t: '<b>A single frame first</b>: is it really Mickey, in the right place, at the right size?' },
                     { a: .2, t: '<b>Then a short clip run through the whole pipeline</b>: 2 or 3 chained windows, the retouching, the export. A single window on its own does not show drift.' },
                     { a: .4, t: '<b>The review</b>: the clip is viewed at full size, next to the source and the photo. If something is off, the process goes back, changing only one setting at a time, compared with a control test.' },
-                    { a: .6, t: '<b>Approval</b> of the clip, before launching hours of computation.' },
+                    { a: .6, t: '<b>The go-ahead</b> for the clip, before launching hours of computation.' },
                     { a: .78, t: '<b>The full render</b>, checked window by window. The computation is long, looking is quick: looking comes first.' }
                 ],
                 rendre: function (p) {
