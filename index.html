@@ -58,6 +58,7 @@
     #neuralhero .access{top:3.19%;left:1.37%;animation-delay:.3s}
     #neuralhero .lang{top:1.82%;left:92.71%;display:flex;gap:8px;animation-delay:.3s}
     #neuralhero .cv{top:21.7%;left:76.37%;animation-delay:.7s}
+    #neuralhero .projbtn{top:calc(21.7% + 60px);left:76.37%;animation-delay:.8s}
     #neuralhero .photo{position:absolute;z-index:4;top:3%;left:80%;transform:none;
       opacity:0;animation:nh-fadein 1s .55s forwards cubic-bezier(.16,1,.3,1)}
     #neuralhero .eyebrow{font-family:var(--nh-mono);font-size:var(--fs,.72em);letter-spacing:.24em;text-transform:uppercase;color:var(--col,var(--nh-cyan));font-weight:600}
@@ -91,6 +92,12 @@
       box-shadow:0 14px 44px -12px rgba(79,210,255,.6),inset 0 1px 0 rgba(255,255,255,.7)}
     #neuralhero .btn.ghost{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border-color:rgba(190,228,255,.42)}
     #neuralhero .btn.ghost:hover{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(160,220,255,.1));border-color:rgba(160,220,255,.7)}
+    #neuralhero .btn.projets{color:#FFF1F2;border-color:rgba(255,150,160,.66);
+      background:linear-gradient(135deg,rgba(255,118,132,.44),rgba(255,165,175,.16));
+      box-shadow:0 10px 34px -12px rgba(40,0,8,.75),inset 0 1px 0 rgba(255,222,226,.6),inset 0 -10px 22px rgba(255,110,125,.18)}
+    #neuralhero .btn.projets:hover{border-color:rgba(255,178,186,.92);
+      background:linear-gradient(135deg,rgba(255,128,142,.58),rgba(255,190,198,.22));
+      box-shadow:0 14px 44px -12px rgba(255,105,120,.6),inset 0 1px 0 rgba(255,230,233,.7)}
     @media (prefers-reduced-motion:reduce){#neuralhero .el{animation:none;opacity:1}}
     @media (max-width:820px){
       #neuralhero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
@@ -106,6 +113,8 @@
       #neuralhero .cv{order:6}
       #neuralhero .actions{order:7;flex-direction:column;align-items:stretch;width:100%!important;max-width:300px;gap:10px}
       #neuralhero .actions .btn{width:100%}
+      #neuralhero .projbtn{order:8;width:100%!important;max-width:300px}
+      #neuralhero .projbtn .btn{width:100%}
       #neuralhero .access{position:absolute!important;inset:12px auto auto 12px!important}
       #neuralhero .lang{position:absolute!important;inset:14px 12px auto auto!important;gap:6px}
       #neuralhero .title h1{font-size:clamp(1.85em,8.5vw,2.5em);white-space:normal;line-height:1.05}
@@ -113,7 +122,7 @@
       #neuralhero .sub p{font-size:1em;line-height:1.5}
       #neuralhero .access .chip{font-size:.8em;padding:7px 12px}
       #neuralhero .langbtn{font-size:.8em;padding:5px 10px}
-      #neuralhero .cv .btn,#neuralhero .actions .btn{font-size:.98em;padding:13px 22px}
+      #neuralhero .cv .btn,#neuralhero .actions .btn,#neuralhero .projbtn .btn{font-size:.98em;padding:13px 22px}
       #neuralhero .photo img{width:118px;height:118px;box-shadow:0 10px 34px -12px rgba(0,10,30,.85),0 0 0 6px rgba(79,210,255,.08)}
     }
     </style>
@@ -296,6 +305,10 @@
 
       <div class="el cv" style="--etz:3deg;--fs:.95em;--col:#EAF2FF">
         <a class="btn ghost" href="assets/pdf/cv_julien_de_saint_angel_2026.pdf" download>&#8681; Télécharger le CV</a>
+      </div>
+
+      <div class="el projbtn" style="--etz:3deg;--fs:.95em;--col:#EAF2FF">
+        <a class="btn projets" href="#projets" onclick="var a=document.querySelector('.nav-sticky a[data-section=projets]');if(a){a.click();}else{var s=document.getElementById('projets');if(s)s.scrollIntoView({behavior:'smooth'});}return false;">Découvrir mes projets</a>
       </div>
 
       <div class="photo">
@@ -1466,6 +1479,7 @@
         el=q('#neuralhero .eyebrow'); if(el) el.textContent= en?'PhD in Applied Computer Science · Neural Networks':'Docteur en informatique appliquée · Réseaux de neurones';
         el=q('#neuralhero .sub p'); if(el) el.textContent= en?'I turn raw data into strategic decision levers to address concrete business challenges.':'Je transforme les données brutes en leviers de décision stratégiques pour répondre à des problématiques métiers concrètes.';
         el=q('#neuralhero .actions .btn'); if(el) el.textContent= en?'Discover my work':'Découvrir mes travaux';
+        el=q('#neuralhero .btn.projets'); if(el) el.textContent= en?'Discover my projects':'Découvrir mes projets';
         el=q('#neuralhero .access .chip'); if(el) el.textContent= en?'♿ Accessibility':'♿ Accessibilité';
         el=q('#neuralhero .cv .btn'); if(el){ el.textContent= en?'⇩ Download CV':'⇩ Télécharger le CV';
           el.setAttribute('href', en?'assets/pdf/cv_julien_de_saint_angel_2026_en.pdf':'assets/pdf/cv_julien_de_saint_angel_2026.pdf'); }
