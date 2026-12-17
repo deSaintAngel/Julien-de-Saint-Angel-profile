@@ -320,9 +320,10 @@
         el('p', { 'class': 'surtitre' }, tt, 'Studio génératif · 100 % local');
         el('h1', { id: 'titre-page' }, tt, 'Six vidéos, un vrai chat, un PC portable <span>La méthode expliquée</span>');
         el('p', { 'class': 'chapeau' }, tt, 'Mickey est un vrai chat tigré. Dans chacune de ces vidéos, il prend la place d\'un autre personnage, chat ou humain, et reprend ses gestes, parfois avec sa partenaire, un autre chat. Rien n\'a été filmé avec lui : chaque image a été calculée par des modèles d\'IA, sur un PC portable, sans service en ligne.');
-        el('p', null, tt, 'Cette page explique tout : la méthode de chaque vidéo étape par étape, un cours animé sur les grands principes, et un lexique illustré de tous les termes techniques. Les mots soulignés en pointillés ouvrent une fiche illustrée : schéma, explication complète et références.');
+        el('p', null, tt, 'Cette page explique tout : ce que le projet apporte aux modèles, la méthode de chaque vidéo étape par étape, un cours animé sur les grands principes, et un lexique illustré de tous les termes techniques. Les mots soulignés en pointillés ouvrent une fiche illustrée : schéma, explication complète et références.');
         var cta = el('div', { 'class': 'tete-boutons' }, tt);
         el('a', { 'class': 'bouton bouton-plein', href: '#videos' }, cta, 'Voir les vidéos');
+        el('a', { 'class': 'bouton', href: '#contribution' }, cta, 'Apport du projet');
         el('a', { 'class': 'bouton', href: '#comprendre' }, cta, 'Comprendre les principes');
         el('a', { 'class': 'bouton', href: '#lexique' }, cta, 'Lexique illustré');
         el('a', { 'class': 'bouton', href: '#references' }, cta, TXT.boutonRefs);
@@ -336,6 +337,7 @@
         el('p', { 'class': 'bloc-intro' }, sv, 'Choisissez une vidéo : elle s\'ouvre avec le son, suivie de son article complet (ingrédients, idées clés, méthode pas à pas, problèmes rencontrés et solutions).');
         var grille = el('div', { 'class': 'cartes' }, sv);
         VIDS.forEach(function (v) { carteVideo(grille, v); });
+        construireContribution(R);
 
         /* --- cours --- */
         var sc = el('section', { 'class': 'bloc cours', id: 'comprendre', 'aria-labelledby': 'titre-cours' }, R);
@@ -416,6 +418,74 @@
         });
         if (I.image && I.image.image) figureImage(el('div', { 'class': 'intro-image' }, s), I.image);
         if (I.carte && I.carte.svg) schemaFig(el('div', { 'class': 'intro-carte' }, s), I.carte);
+    }
+
+    /* Section « Contribution » : ce que le projet apporte aux modèles (données : window.RIA_CONTRIB). */
+    function animContrib(K, a) {
+        var tx = K.anim_tx && K.anim_tx[a.anim];
+        return { anim: a.anim, params: tx ? { tx: tx, titre: tx.titre } : (a.params || {}) };
+    }
+    function construireContribution(R) {
+        var K = window.RIA_CONTRIB;
+        if (!K || !K.parties) return;
+        var s = el('section', { 'class': 'bloc contribution', id: 'contribution', 'aria-labelledby': 'titre-contrib' }, R);
+        el('h2', { id: 'titre-contrib' }, s, echap(K.titre));
+        if (K.intro) para(s, K.intro, 'bloc-intro');
+        if (K.chiffres && K.chiffres.length) {
+            var ch = el('div', { 'class': 'contrib-chiffres' }, s);
+            K.chiffres.forEach(function (c) {
+                var d = el('div', { 'class': 'contrib-chiffre' }, ch);
+                el('strong', null, d, echap(c.valeur));
+                el('span', null, d, balise(c.texte).replace(/<a [^>]*>|<\/a>/g, ''));
+            });
+        }
+        if (K.partage) {
+            var pa = el('div', { 'class': 'contrib-partage' }, s);
+            if (K.partage.titre) el('h3', null, pa, echap(K.partage.titre));
+            var cols = el('div', { 'class': 'contrib-colonnes' }, pa);
+            [['modeles', 'ext'], ['projet', 'proj']].forEach(function (x) {
+                var c = K.partage[x[0]];
+                if (!c) return;
+                var col = el('div', { 'class': 'contrib-col ' + x[1] }, cols);
+                el('h4', null, col, echap(c.titre));
+                var ul = el('ul', null, col);
+                (c.points || []).forEach(function (p) { el('li', null, ul, balise(p)); });
+            });
+        }
+        var som = el('ol', { 'class': 'sommaire contrib-sommaire' }, s);
+        K.parties.forEach(function (p, i) {
+            el('li', null, som, '<a href="#k-' + p.id + '"><span class="num">' + (i + 1) + '</span>' + echap(p.titre) + '</a>');
+        });
+        K.parties.forEach(function (p, i) {
+            var b = el('section', { 'class': 'contrib-partie', id: 'k-' + p.id, 'aria-labelledby': 'tk-' + p.id }, s);
+            el('h3', { id: 'tk-' + p.id }, b, '<span class="num">' + (i + 1) + '</span><span>' + echap(p.titre) + '</span>');
+            var paras = p.paragraphes || [], place = false;
+            paras.forEach(function (t, k) {
+                para(b, t);
+                if (p.anim && p.anim.apres === k && ANIMS[p.anim.anim]) { placeAnim(el('div', { 'class': 'contrib-anim' }, b), animContrib(K, p.anim)); place = true; }
+            });
+            if (p.points && p.points.length) {
+                var ul = el('ul', { 'class': 'contrib-points' }, b);
+                p.points.forEach(function (x) { el('li', null, ul, balise(x)); });
+            }
+            if (p.anim && !place && ANIMS[p.anim.anim]) placeAnim(el('div', { 'class': 'contrib-anim' }, b), animContrib(K, p.anim));
+            if (p.schema && p.schema.svg) schemaFig(el('div', { 'class': 'contrib-schema' }, b), p.schema);
+            if (p.image && p.image.image) figureImage(el('div', { 'class': 'contrib-image' }, b), p.image);
+            if (p.images && p.images.length) {
+                var gi = el('div', { 'class': 'contrib-images' }, b);
+                p.images.forEach(function (im) { if (im && im.image) figureImage(gi, im); });
+            }
+        });
+        if (K.competences && K.competences.groupes) {
+            var co = el('div', { 'class': 'contrib-competences' }, s);
+            el('h3', null, co, echap(K.competences.titre || ''));
+            K.competences.groupes.forEach(function (g) {
+                var d = el('div', { 'class': 'contrib-groupe' }, co);
+                el('h4', null, d, echap(g.titre));
+                var ul = el('ul', { 'class': 'contrib-mots' }, d);
+                (g.mots || []).forEach(function (m) { el('li', null, ul, echap(m)); });
+            });
+        }
     }
 
     /* Section « Références » : toutes les références de la page, fondamentales d'abord, rangées par famille. */
